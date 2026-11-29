@@ -16,7 +16,8 @@ of linguistic identity, for three reasons:
    classifier may be recognising the genre, not the person.
 2. Penson and Ureña have one book each. Testing on chapters of the same book gives an upper
    bound, not a generalisation.
-3. With 20 permutations, no result survives correction for multiple comparisons.
+3. When the statistical test treats each book as the independent unit, the separation is
+   no longer significant (p = 0.10–0.20).
 
 The most interesting finding came from a Hostos work printed in Chile in 1872. That edition
 spells the Spanish "and" as "i" instead of "y". Methods based on the most frequent words attributed only 7% of
@@ -24,12 +25,13 @@ its fragments to Hostos; with Cosine Delta, 26 of its 28 fragments were assigned
 The distance between Hostos's own works (1.09) was similar to the distance between different
 authors (1.04).
 
-An edition's spelling can weigh as much as the writer's voice. This hypothesis is consistent
-with the data, and we are now testing it with controlled orthographic variants.
+We suspected the spelling and tested it: replacing every "i" with "y" only raised correct
+attributions from 7% to 14%. The letter did not explain the error. Edition, genre and topic
+remain on the list of suspects.
 
-What changes? Before measuring whether AI imitates someone, we need more independent works per
-author, control authors from the same genre and period, and documented normalisation
-decisions. A well-measured negative result is knowledge too.
+What changes? Before measuring whether AI imitates someone, we need an evaluator that
+recognises the author in works it has never seen. When we compared each author with others of
+the same genre and period, that signal appeared, weakly, only in the essay. A well-measured negative result is knowledge too.
 
 Next: what happens when a language model tries to write like these authors.
 
