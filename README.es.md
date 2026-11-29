@@ -165,8 +165,8 @@ doi:10.1093/llc/fqaf035; Sourati et al. (2026), doi:10.1038/s41562-026-02550-0.
 
 ## 15. Licencias
 
-Propuestas, pendientes de aprobación del propietario: Apache-2.0 para el código (`LICENSE`) y
-CC BY 4.0 para la documentación científica original (`LICENSE-docs`). Los textos históricos,
+Apache-2.0 para el código (`LICENSE`) y CC BY 4.0 para la documentación científica propia
+del proyecto (`LICENSE-docs`). Los textos históricos,
 los datasets externos, los modelos de terceros y los archivos heredados de terceros
 conservan sus propias condiciones.
 

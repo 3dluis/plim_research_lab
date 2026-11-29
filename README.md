@@ -168,8 +168,8 @@ doi:10.1093/llc/fqaf035; Sourati et al. (2026), doi:10.1038/s41562-026-02550-0.
 
 ## 15. Licences
 
-Proposed, pending owner approval: Apache-2.0 for source code (`LICENSE`) and CC BY 4.0 for
-original scientific documentation (`LICENSE-docs`). Historical texts, external datasets,
+Apache-2.0 for source code (`LICENSE`) and CC BY 4.0 for the project's original scientific
+documentation (`LICENSE-docs`). Historical texts, external datasets,
 third-party models and inherited third-party files keep their own terms.
 
 ## 16. Contributing

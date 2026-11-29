@@ -4,7 +4,6 @@ Prioridad: P1 bloquea la siguiente versión; P2 importante; P3 mejora.
 
 | ID | Prioridad | Tarea | Área |
 |---|---|---|---|
-| B-01 | P1 | Confirmar licencias propuestas (Apache-2.0 / CC BY 4.0) y la declaración de asistencia de IA | investigador |
 | B-02 | P1 | Confirmar la autoría de las muestras del perfil del investigador y aportar 2–3 muestras más por registro | investigador |
 | B-03 | P1 | Reglas de limpieza por documento (prólogos, notas, índices) en `configs/corpus_cleaning.yaml` | investigación |
 | B-04 | P1 | Script de adquisición reproducible (`plim corpus fetch`) que descargue desde el manifiesto y verifique SHA-256 | implementación |

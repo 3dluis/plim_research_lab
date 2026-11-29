@@ -1,6 +1,6 @@
 # ADR-0001: Base del repositorio, licencias y almacenamiento del corpus
 
-- Estado: propuesto (requiere aprobación del propietario para las licencias)
+- Estado: aceptado (licencias aprobadas por el propietario el 2026-11-29)
 - Fecha: 2026-11-29
 
 ## Contexto
@@ -9,7 +9,7 @@ se versionan.
 
 ## Decisión
 - Estructura de la sección 20 del protocolo, más `profiles/` y `.github/`.
-- Licencias **propuestas**: Apache-2.0 para el código (`LICENSE`), CC BY 4.0 para la
+- Licencias **aprobadas**: Apache-2.0 para el código (`LICENSE`), CC BY 4.0 para la
   documentación científica original (`LICENSE-docs`). No se aplican a textos históricos,
   datasets externos ni modelos de terceros.
 - Los textos del corpus **no** se versionan en v0.1.0. Se versionan los manifiestos con
