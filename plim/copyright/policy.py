@@ -17,7 +17,8 @@ from dataclasses import dataclass
 
 from plim.schemas import DocumentRecord
 
-# Dominican Law 65-00, art. 21: life of the author + 70 years. The rule is applied
+# Dominican Law 65-00, art. 21, as amended by Law 424-06, art. 36: life of the author + 70
+# years, counted from 1 January after death (art. 28). The original 2000 text said 50 years. The rule is applied
 # conservatively as a screening heuristic; it is not legal advice and edition-level
 # rights (prologues, notes, critical apparatus, modern translations) are checked
 # separately through ``contains_third_party_material``.

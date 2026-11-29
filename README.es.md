@@ -50,7 +50,7 @@ publicaciones: `research/literature_review.md`.
 | César Nicolás Penson | 1855–1901 | dominio público, procesado (*Cosas añejas*, 11 tradiciones) |
 | Salomé Ureña de Henríquez | 1850–1897 | dominio público, procesado (*Poesías*, 1880) |
 | Juan Pablo Duarte | 1813–1876 | dominio público; sin transcripciones fiables descargables todavía |
-| Juan Bosch | 1909–2001 | solo catálogo; protegido (Ley 65-00, vida + 70 años) |
+| Juan Bosch | 1909–2001 | solo catálogo; protegido (Ley 65-00, art. 21, modificado por la Ley 424-06, art. 36: vida + 70 años) |
 | Joaquín Balaguer | 1906–2002 | solo catálogo; protegido |
 
 Catálogo: `datasets/manifests/authors_catalog.csv` y `datasets/manifests/documents.jsonl`.

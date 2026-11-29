@@ -11,7 +11,7 @@ fidelidad de una imitación no tiene sentido.
 ## 2. Corpus
 
 - **Selección:** seis autores (`configs/authors.yaml`). Bosch y Balaguer permanecen en el
-  catálogo, pero su procesamiento está bloqueado por derechos de autor (Ley 65-00: vida +
+  catálogo, pero su procesamiento está bloqueado por derechos de autor (Ley 65-00, art. 21, modificado por la Ley 424-06, art. 36: vida +
   70 años) mientras no exista una licencia.
 - **Procedencia:** cada documento tiene un registro en `datasets/manifests/documents.jsonl`
   con fuente, repositorio, fecha de acceso, estado de derechos, autenticación, SHA-256 del

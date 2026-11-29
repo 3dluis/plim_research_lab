@@ -47,7 +47,7 @@ STAR, StyleDistance); LLM style imitation (Bhandarkar et al., 2024; Mikros, 2025
 | César Nicolás Penson | 1855–1901 | public domain, processed (*Cosas añejas*, 11 tales) |
 | Salomé Ureña de Henríquez | 1850–1897 | public domain, processed (*Poesías*, 1880) |
 | Juan Pablo Duarte | 1813–1876 | public domain; reliably attributed transcriptions still being located |
-| Juan Bosch | 1909–2001 | catalogued only; protected by copyright (Dominican Law 65-00, life + 70 years) |
+| Juan Bosch | 1909–2001 | catalogued only; protected by copyright (Dominican Law 65-00, art. 21, as amended by Law 424-06, art. 36: life + 70 years) |
 | Joaquín Balaguer | 1906–2002 | catalogued only; protected by copyright |
 
 Public catalogue: `datasets/manifests/authors_catalog.csv` and `datasets/manifests/documents.jsonl`

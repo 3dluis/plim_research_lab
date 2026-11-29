@@ -102,3 +102,10 @@ No hay Tesseract local y no se hizo OCR propio; todo el texto procede de capas o
 4. **Hostos:** faltan *La peregrinación de Bayoán* (1863 y 2.ª ed. chilena; BVMC tras Cloudflare) para el género novela y *Cartas* / *Diario* (1939; restringidos) para el epistolar. Las primeras ediciones de *Moral social* (1888) y *Lecciones* (1887) están en BNPHU, con login.
 5. **Fuentes con muros de acceso** (BNPHU con login; AGN, BDH, BVMC y HathiTrust con Cloudflare): una persona puede consultarlas legítimamente con su navegador. En esta fase no se hizo, para no eludir controles de acceso.
 6. Validar las firmas de los paratextos (prólogo de *Cosas añejas*, nota preliminar de 1880) sobre las imágenes de las páginas antes de segmentar.
+
+
+## Fe de erratas (2026-11-29, registro de ampliación)
+
+El plazo de vida + 70 años no figura en el texto original de la Ley 65-00. Su art. 21 fijaba
+50 años; la Ley 424-06, art. 36, lo elevó a 70, contados desde el 1 de enero siguiente a la
+muerte (art. 28). Las conclusiones sobre los autores de este registro no cambian.
