@@ -135,3 +135,19 @@ def test_openrouter_records_served_model_cost_and_refuses_without_authorization(
         ).run(jobs)["planned"]
         == 1
     )
+
+
+def test_variant_plans_reject_ambiguous_names():
+    from plim.experiments_plan import plan_variant_jobs
+
+    cfg = {
+        "run": {"models": ["m"]},
+        "variants": [{"name": True, "composite": True}],
+        "authors": [],
+        "content_cards": [],
+    }
+    with pytest.raises(ValueError):
+        plan_variant_jobs(cfg)
+    cfg["variants"] = [{"name": "A", "composite": True}, {"name": "A", "composite": True}]
+    with pytest.raises(ValueError):
+        plan_variant_jobs(cfg)

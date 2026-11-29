@@ -1,6 +1,7 @@
 # EXP-CF-01 (benchmark §11): counterfactual signal conflicts. 'other' = next author in the list
 # (Hostos->Penson->Ureña->Hostos), which also changes genre: conflicts mix author and genre signals.
 # Texts are experimental counterfactuals, never attributed to the authors. Cap 0.60 USD.
+# v2: v1 was invalidated (variant-name/include-name key collision); see its run_manifest.jsonl.
 run:
   provider: openrouter
   models:
@@ -24,20 +25,23 @@ run:
   max_retries_429: 4
   max_concurrency: 6
   max_model_failures: 4
-  run_id: cf_signals_v1
+  run_id: cf_signals_v2
   budget_usd: 0.6
 variants:
-- name: true
+- name: CF-name+own-profile
   composite: true
   label: CF
   profile: target
-- name: true
+  include_name: true
+- name: CF-name+other-profile
   composite: true
   label: CF
   profile: other
-- name: true
+  include_name: true
+- name: CF-name-only
   composite: true
   label: CF
+  include_name: true
 - name: CF-own-profile+other-examples
   composite: true
   label: CF

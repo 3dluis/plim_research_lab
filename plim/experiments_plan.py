@@ -123,6 +123,9 @@ def discriminant_features(n: int = 10) -> list[str]:
 def plan_variant_jobs(cfg: dict) -> list[Job]:
     """Diagnostic plans (LIFA): each variant = base strategy + prompt options + example source.
     Keys: author|task|variant|model|rep, so variants never collide with main-study keys."""
+    names = [v.get("name") for v in cfg["variants"]]
+    if any(not isinstance(n, str) for n in names) or len(set(names)) != len(names):
+        raise ValueError(f"every variant needs a unique string 'name'; got {names}")
     run = cfg["run"]
     base = GenerationParams(**run.get("params", {}))
     cards = [ContentCard(**{**c, "required_ideas": tuple(c["required_ideas"])}) for c in cfg["content_cards"]]
@@ -204,7 +207,7 @@ def _composite_jobs(
         examples += [StyleExample(h.chunk_id, h.split, h.text) for h in hits]
     bundle = build_composite_prompt(
         card,
-        author_name=name if v.get("name") else None,
+        author_name=name if v.get("include_name") else None,
         profile=profile,
         profile_format=v.get("profile_format", "json"),
         compact_keys=compact,
