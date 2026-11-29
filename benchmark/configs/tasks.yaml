@@ -1,0 +1,22 @@
+# PLIM Failure Benchmark v0.1.0 — task catalogue. Each task maps to existing PLIM experiments and
+# evaluators (no parallel architecture). status: implemented | partial | designed | blocked.
+benchmark_version: 0.1.0
+tasks:
+  - {id: TASK-01, name: Author Recognition, purpose: validate evaluators on authentic texts before any generation, experiments: [EXP-PHASE2, EXP-GENRE-01, EXP-PERM-01], status: implemented}
+  - {id: TASK-02, name: Author Name Conditioning, strategy: G1, experiments: [EXP-PILOT-LOCAL-01, EXP-PILOT-OR-PAID-01], status: implemented}
+  - {id: TASK-03, name: Few-shot Style Adaptation, strategy: G2, experiments: [EXP-PILOT-LOCAL-01, EXP-PILOT-OR-PAID-01, EXP-DIAG-G5-01], status: implemented}
+  - {id: TASK-04, name: Anonymous Style Conditioning, strategy: G3, experiments: [EXP-PILOT-LOCAL-01, EXP-PILOT-OR-PAID-01], status: implemented}
+  - {id: TASK-05, name: Cross-topic Style Transfer, design: test A (historical topic) vs test B (modern topic), experiments: [EXP-PILOT-OR-PAID-01, EXP-DIAG-G5-01], status: partial}
+  - {id: TASK-06, name: Cross-genre Transfer, design: only where human evidence of the author in both genres exists, status: blocked, blocker: "no author has >= 2 genres with enough authentic text (Penson and Salomé Ureña have one short text in a second genre)"}
+  - {id: TASK-07, name: Historical Orthography Robustness, experiments: [EXP-ORTHO-01, EXP-LAYER-01], detector: F07, status: partial}
+  - {id: TASK-08, name: Context Length Sensitivity, experiments: [EXP-DIAG-G5-01 (G5-k1, G5-compact)], status: partial, next: controlled token budgets}
+  - {id: TASK-09, name: Instruction Conflict, experiments: [EXP-DIAG-G5-01 (G5-profile-last, G5-genre-reminder), EXP-CF-01], status: partial}
+  - {id: TASK-10, name: Semantic Preservation, detector: F08 (lexical proxy), status: partial, next: independent semantic evaluator}
+  - {id: TASK-11, name: Linguistic Diversity Preservation, index: PLIM-HI, status: partial}
+  - {id: TASK-12, name: Cross-Model Portability, experiments: [EXP-PILOT-OR-PAID-01, EXP-DIAG-G5-01 (qwen vs gemma)], index: PLIM-PI, status: partial}
+  - {id: TASK-13, name: Repeated Generation Consistency, experiments: [EXP-DIAG-G5-01 (3 repetitions)], detector: F12, status: partial}
+  - {id: TASK-14, name: Memorization Resistance, detector: F11, status: implemented}
+  - {id: TASK-15, name: Failure Recovery, mitigations: [selection among candidates, genre reminder], index: PLIM-RI, status: designed}
+suites:
+  smoke: {tasks: [TASK-01, TASK-02, TASK-03, TASK-04, TASK-14], authors: 3, tasks_per_author: 2, repetitions: 1}
+  diagnostics: {tasks: [TASK-08, TASK-09, TASK-13], config: experiments/failure_diagnostics/g5_ablation_local.yaml}
