@@ -100,7 +100,9 @@ class ExperimentRunner:
     def run(self, jobs: list[Job]) -> dict[str, int | float]:
         if self.provider.paid and not self.cfg.allow_paid_calls:
             raise BudgetExceeded("paid provider requested but allow_paid_calls is false")
-        estimate = self.estimate(jobs)
+        # Only jobs without a successful generation will be called again.
+        done_before = self._existing() if self.out.exists() else {}
+        estimate = self.estimate([j for j in jobs if j.key not in done_before])
         if self.provider.paid and self.spent + estimate > self.cfg.budget_usd:
             raise BudgetExceeded(
                 f"estimated {estimate:.2f} USD + spent {self.spent:.2f} > budget {self.cfg.budget_usd}"

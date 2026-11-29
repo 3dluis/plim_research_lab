@@ -193,7 +193,8 @@ def experiment_run(
         auth = yaml.safe_load((CONFIGS / "budget.yaml").read_text(encoding="utf-8"))["authorizations"]
         cap = sum(a["authorized_total_usd"] for a in auth if a["provider"] == run["provider"])
         spent = total_spent_usd()
-        estimate = runner.estimate(jobs)
+        done = runner._existing()
+        estimate = runner.estimate([j for j in jobs if j.key not in done])
         if spent + estimate > cap:
             typer.echo(f"refused: spent {spent:.4f} + estimate {estimate:.4f} > authorized {cap:.2f} USD")
             raise typer.Exit(2)
