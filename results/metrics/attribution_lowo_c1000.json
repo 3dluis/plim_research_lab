@@ -1,0 +1,418 @@
+{
+ "design": "leave-one-work-out; authors with <2 works excluded from evaluation folds but kept in training",
+ "chunk_size_tokens": 1000,
+ "prose_only": false,
+ "n_chunks": 321,
+ "chunks_per_author": {
+  "eugenio_maria_de_hostos": 201,
+  "salome_urena": 51,
+  "cesar_nicolas_penson": 69
+ },
+ "works_per_author": {
+  "eugenio_maria_de_hostos": [
+   "hostos_lecciones_derecho_constitucional",
+   "hostos_memoria_exposicion_1872",
+   "hostos_moral_social"
+  ],
+  "salome_urena": [
+   "salome_poesias_1880"
+  ],
+  "cesar_nicolas_penson": [
+   "penson_cosas_anejas"
+  ]
+ },
+ "genres_per_author": {
+  "eugenio_maria_de_hostos": [
+   "ensayo_filosofico",
+   "ensayo_sociologico",
+   "juridico_politico"
+  ],
+  "salome_urena": [
+   "poesia"
+  ],
+  "cesar_nicolas_penson": [
+   "narrativa_costumbrista"
+  ]
+ },
+ "n_permutations": 20,
+ "results": [
+  {
+   "method": "burrows_delta",
+   "view": "mfw",
+   "accuracy": 0.7761194029850746,
+   "balanced_accuracy": 0.7761194029850746,
+   "macro_f1": 0.8739495798319328,
+   "labels": [
+    "cesar_nicolas_penson",
+    "eugenio_maria_de_hostos",
+    "salome_urena"
+   ],
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     7,
+     156,
+     38
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "n_samples": 201,
+   "n_folds": 3,
+   "permutation_null_balanced_accuracy": [
+    0.9932432432432432,
+    0.35507246376811596,
+    0.9932432432432432,
+    0.7761194029850746,
+    0.6927374301675978,
+    0.7761194029850746,
+    0.6927374301675978,
+    0.6927374301675978,
+    0.08333333333333333,
+    0.7142857142857143,
+    0.5785123966942148,
+    0.08333333333333333,
+    0.052132701421800945,
+    0.7761194029850746,
+    0.35507246376811596,
+    0.9932432432432432,
+    0.03626943005181347,
+    0.35507246376811596,
+    0.03626943005181347,
+    0.2094017094017094
+   ],
+   "permutation_p": 0.3333333333333333,
+   "per_work_accuracy": {
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional": 0.9649122807017544,
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872": 0.07142857142857142,
+    "eugenio_maria_de_hostos::hostos_moral_social": 0.7457627118644068
+   }
+  },
+  {
+   "method": "cosine_delta",
+   "view": "mfw",
+   "accuracy": 0.8606965174129353,
+   "balanced_accuracy": 0.8606965174129353,
+   "macro_f1": 0.9251336898395722,
+   "labels": [
+    "cesar_nicolas_penson",
+    "eugenio_maria_de_hostos",
+    "salome_urena"
+   ],
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     173,
+     27
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "n_samples": 201,
+   "n_folds": 3,
+   "permutation_null_balanced_accuracy": [
+    0.9527027027027027,
+    0.18840579710144928,
+    0.9527027027027027,
+    0.8606965174129353,
+    0.6424581005586593,
+    0.8606965174129353,
+    0.6424581005586593,
+    0.6424581005586593,
+    0.0,
+    0.6428571428571429,
+    0.5619834710743802,
+    0.0,
+    0.004739336492890996,
+    0.8606965174129353,
+    0.18840579710144928,
+    0.9527027027027027,
+    0.04145077720207254,
+    0.18840579710144928,
+    0.04145077720207254,
+    0.2905982905982906
+   ],
+   "permutation_p": 0.3333333333333333,
+   "per_work_accuracy": {
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional": 0.9912280701754386,
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872": 0.07142857142857142,
+    "eugenio_maria_de_hostos::hostos_moral_social": 0.9830508474576272
+   }
+  },
+  {
+   "method": "logreg",
+   "view": "mfw",
+   "accuracy": 0.945273631840796,
+   "balanced_accuracy": 0.945273631840796,
+   "macro_f1": 0.9718670076726342,
+   "labels": [
+    "cesar_nicolas_penson",
+    "eugenio_maria_de_hostos",
+    "salome_urena"
+   ],
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     190,
+     6
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "n_samples": 201,
+   "n_folds": 3,
+   "permutation_null_balanced_accuracy": [
+    0.9256756756756757,
+    0.2246376811594203,
+    0.9256756756756757,
+    0.945273631840796,
+    0.664804469273743,
+    0.945273631840796,
+    0.664804469273743,
+    0.664804469273743,
+    0.16666666666666666,
+    0.7723214285714286,
+    0.7727272727272727,
+    0.16666666666666666,
+    0.18009478672985782,
+    0.945273631840796,
+    0.2246376811594203,
+    0.9256756756756757,
+    0.13471502590673576,
+    0.2246376811594203,
+    0.13471502590673576,
+    0.5
+   ],
+   "permutation_p": 0.19047619047619047,
+   "per_work_accuracy": {
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional": 0.9912280701754386,
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872": 0.6428571428571429,
+    "eugenio_maria_de_hostos::hostos_moral_social": 1.0
+   }
+  },
+  {
+   "method": "svm",
+   "view": "char",
+   "accuracy": 1.0,
+   "balanced_accuracy": 1.0,
+   "macro_f1": 1.0,
+   "labels": [
+    "eugenio_maria_de_hostos"
+   ],
+   "confusion": [
+    [
+     201
+    ]
+   ],
+   "n_samples": 201,
+   "n_folds": 3,
+   "permutation_null_balanced_accuracy": [
+    0.8986486486486487,
+    0.2536231884057971,
+    0.8986486486486487,
+    1.0,
+    0.6703910614525139,
+    1.0,
+    0.6703910614525139,
+    0.6703910614525139,
+    0.3269230769230769,
+    0.7857142857142857,
+    0.7727272727272727,
+    0.3269230769230769,
+    0.16587677725118483,
+    1.0,
+    0.2536231884057971,
+    0.8986486486486487,
+    0.08290155440414508,
+    0.2536231884057971,
+    0.08290155440414508,
+    0.5128205128205128
+   ],
+   "permutation_p": 0.19047619047619047,
+   "per_work_accuracy": {
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional": 1.0,
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872": 1.0,
+    "eugenio_maria_de_hostos::hostos_moral_social": 1.0
+   }
+  },
+  {
+   "method": "logreg",
+   "view": "char",
+   "accuracy": 1.0,
+   "balanced_accuracy": 1.0,
+   "macro_f1": 1.0,
+   "labels": [
+    "eugenio_maria_de_hostos"
+   ],
+   "confusion": [
+    [
+     201
+    ]
+   ],
+   "n_samples": 201,
+   "n_folds": 3,
+   "permutation_null_balanced_accuracy": [
+    0.8581081081081081,
+    0.2463768115942029,
+    0.8581081081081081,
+    1.0,
+    0.6759776536312849,
+    1.0,
+    0.6759776536312849,
+    0.6759776536312849,
+    0.27564102564102566,
+    0.78125,
+    0.7396694214876033,
+    0.27564102564102566,
+    0.13270142180094788,
+    1.0,
+    0.2463768115942029,
+    0.8581081081081081,
+    0.08290155440414508,
+    0.2463768115942029,
+    0.08290155440414508,
+    0.5128205128205128
+   ],
+   "permutation_p": 0.19047619047619047,
+   "per_work_accuracy": {
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional": 1.0,
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872": 1.0,
+    "eugenio_maria_de_hostos::hostos_moral_social": 1.0
+   }
+  },
+  {
+   "method": "logreg",
+   "view": "handcrafted",
+   "accuracy": 0.9800995024875622,
+   "balanced_accuracy": 0.9800995024875622,
+   "macro_f1": 0.9899497487437185,
+   "labels": [
+    "cesar_nicolas_penson",
+    "eugenio_maria_de_hostos",
+    "salome_urena"
+   ],
+   "confusion": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     197,
+     3
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "n_samples": 201,
+   "n_folds": 3,
+   "permutation_null_balanced_accuracy": [
+    0.831081081081081,
+    0.11594202898550725,
+    0.831081081081081,
+    0.9800995024875622,
+    0.6368715083798883,
+    0.9800995024875622,
+    0.6368715083798883,
+    0.6368715083798883,
+    0.1282051282051282,
+    0.5535714285714286,
+    0.6363636363636364,
+    0.1282051282051282,
+    0.32701421800947866,
+    0.9800995024875622,
+    0.11594202898550725,
+    0.831081081081081,
+    0.22279792746113988,
+    0.11594202898550725,
+    0.22279792746113988,
+    0.44017094017094016
+   ],
+   "permutation_p": 0.19047619047619047,
+   "per_work_accuracy": {
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional": 0.9912280701754386,
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872": 0.9285714285714286,
+    "eugenio_maria_de_hostos::hostos_moral_social": 0.9830508474576272
+   }
+  },
+  {
+   "method": "random_forest",
+   "view": "handcrafted",
+   "accuracy": 0.9900497512437811,
+   "balanced_accuracy": 0.9900497512437811,
+   "macro_f1": 0.995,
+   "labels": [
+    "cesar_nicolas_penson",
+    "eugenio_maria_de_hostos"
+   ],
+   "confusion": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     199
+    ]
+   ],
+   "n_samples": 201,
+   "n_folds": 3,
+   "permutation_null_balanced_accuracy": [
+    0.8378378378378378,
+    0.057971014492753624,
+    0.8378378378378378,
+    0.9900497512437811,
+    0.6424581005586593,
+    0.9900497512437811,
+    0.6424581005586593,
+    0.6424581005586593,
+    0.20512820512820512,
+    0.6651785714285714,
+    0.7520661157024794,
+    0.20512820512820512,
+    0.3744075829383886,
+    0.9900497512437811,
+    0.057971014492753624,
+    0.8378378378378378,
+    0.2538860103626943,
+    0.057971014492753624,
+    0.2538860103626943,
+    0.5128205128205128
+   ],
+   "permutation_p": 0.19047619047619047,
+   "per_work_accuracy": {
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional": 1.0,
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872": 0.9285714285714286,
+    "eugenio_maria_de_hostos::hostos_moral_social": 1.0
+   }
+  }
+ ],
+ "unit_level": false
+}

@@ -1,0 +1,305 @@
+{
+ "author_id": "cesar_nicolas_penson",
+ "profile_version": "0.1.0",
+ "created_at": "2026-11-29",
+ "language": "es",
+ "historical_period": "siglo_xix",
+ "genres": [
+  "narrativa_costumbrista"
+ ],
+ "lexical_features": {
+  "dis_legomena_ratio": {
+   "mean": 0.0497,
+   "sd": 0.0072,
+   "ci95": null
+  },
+  "function_word_ratio": {
+   "mean": 0.4388,
+   "sd": 0.0237,
+   "ci95": null
+  },
+  "hapax_ratio": {
+   "mean": 0.4134,
+   "sd": 0.0345,
+   "ci95": null
+  },
+  "long_word_ratio": {
+   "mean": 0.2459,
+   "sd": 0.0244,
+   "ci95": null
+  },
+  "mattr": {
+   "mean": 0.8301,
+   "sd": 0.0171,
+   "ci95": null
+  },
+  "mtld": {
+   "mean": 123.0052,
+   "sd": 23.3163,
+   "ci95": null
+  },
+  "ttr": {
+   "mean": 0.5146,
+   "sd": 0.0276,
+   "ci95": null
+  },
+  "word_len_mean": {
+   "mean": 4.5803,
+   "sd": 0.1548,
+   "ci95": null
+  }
+ },
+ "syntactic_features": {
+  "conn_additive_per_k": {
+   "mean": 0.8753,
+   "sd": 1.0743,
+   "ci95": null
+  },
+  "conn_adversative_per_k": {
+   "mean": 4.2443,
+   "sd": 2.3419,
+   "ci95": null
+  },
+  "conn_causal_per_k": {
+   "mean": 3.1694,
+   "sd": 2.1586,
+   "ci95": null
+  },
+  "conn_consecutive_per_k": {
+   "mean": 0.8792,
+   "sd": 0.799,
+   "ci95": null
+  },
+  "conn_reformulative_per_k": {
+   "mean": 0.1796,
+   "sd": 0.4779,
+   "ci95": null
+  },
+  "conn_temporal_per_k": {
+   "mean": 4.1488,
+   "sd": 1.9074,
+   "ci95": null
+  },
+  "mente_adverbs_per_k": {
+   "mean": 5.2402,
+   "sd": 2.1823,
+   "ci95": null
+  },
+  "pron_1pl_per_k": {
+   "mean": 1.2466,
+   "sd": 1.2735,
+   "ci95": null
+  },
+  "pron_1sg_per_k": {
+   "mean": 3.327,
+   "sd": 4.4548,
+   "ci95": null
+  },
+  "pron_2_per_k": {
+   "mean": 1.7812,
+   "sd": 2.2799,
+   "ci95": null
+  },
+  "pron_3_per_k": {
+   "mean": 88.3483,
+   "sd": 14.1125,
+   "ci95": null
+  },
+  "se_clitic_per_k": {
+   "mean": 12.9758,
+   "sd": 3.8129,
+   "ci95": null
+  },
+  "sent_len_cv": {
+   "mean": 0.9001,
+   "sd": 0.1362,
+   "ci95": null
+  },
+  "sent_len_mean": {
+   "mean": 20.4399,
+   "sd": 4.7044,
+   "ci95": null
+  },
+  "sent_len_median": {
+   "mean": 15.1304,
+   "sd": 4.0951,
+   "ci95": null
+  },
+  "sent_len_sd": {
+   "mean": 18.3985,
+   "sd": 5.1975,
+   "ci95": null
+  },
+  "sent_long_ratio": {
+   "mean": 0.1303,
+   "sd": 0.0694,
+   "ci95": null
+  },
+  "sent_short_ratio": {
+   "mean": 0.306,
+   "sd": 0.0886,
+   "ci95": null
+  },
+  "subordinators_per_k": {
+   "mean": 47.7635,
+   "sd": 8.4204,
+   "ci95": null
+  },
+  "subordinators_per_sent": {
+   "mean": 0.9728,
+   "sd": 0.2789,
+   "ci95": null
+  }
+ },
+ "punctuation_features": {
+  "accented_char_ratio": {
+   "mean": 0.031,
+   "sd": 0.0045,
+   "ci95": null
+  },
+  "commas_per_sent": {
+   "mean": 1.5807,
+   "sd": 0.4722,
+   "ci95": null
+  },
+  "punct_colon_per_k": {
+   "mean": 5.3592,
+   "sd": 9.2265,
+   "ci95": null
+  },
+  "punct_comma_per_k": {
+   "mean": 77.0294,
+   "sd": 11.4505,
+   "ci95": null
+  },
+  "punct_dash_per_k": {
+   "mean": 8.3177,
+   "sd": 8.6069,
+   "ci95": null
+  },
+  "punct_ellipsis_per_k": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "ci95": null
+  },
+  "punct_exclamation_close_per_k": {
+   "mean": 7.1839,
+   "sd": 5.0883,
+   "ci95": null
+  },
+  "punct_exclamation_open_per_k": {
+   "mean": 4.4087,
+   "sd": 3.2605,
+   "ci95": null
+  },
+  "punct_hyphen_per_k": {
+   "mean": 4.2432,
+   "sd": 3.6878,
+   "ci95": null
+  },
+  "punct_parenthesis_per_k": {
+   "mean": 3.6593,
+   "sd": 4.3531,
+   "ci95": null
+  },
+  "punct_period_per_k": {
+   "mean": 47.5864,
+   "sd": 15.072,
+   "ci95": null
+  },
+  "punct_question_close_per_k": {
+   "mean": 4.4463,
+   "sd": 3.6814,
+   "ci95": null
+  },
+  "punct_question_open_per_k": {
+   "mean": 3.6757,
+   "sd": 3.37,
+   "ci95": null
+  },
+  "punct_quote_angle_per_k": {
+   "mean": 0.4372,
+   "sd": 0.7151,
+   "ci95": null
+  },
+  "punct_quote_double_per_k": {
+   "mean": 1.0148,
+   "sd": 1.399,
+   "ci95": null
+  },
+  "punct_semicolon_per_k": {
+   "mean": 8.2067,
+   "sd": 6.0847,
+   "ci95": null
+  },
+  "uppercase_ratio": {
+   "mean": 0.025,
+   "sd": 0.0062,
+   "ci95": null
+  }
+ },
+ "discursive_features": {
+  "dialogue_dash_lines_ratio": {
+   "mean": 0.1537,
+   "sd": 0.1579,
+   "ci95": null
+  },
+  "exclamations_per_k": {
+   "mean": 3.8331,
+   "sd": 3.1627,
+   "ci95": null
+  },
+  "numbers_per_k": {
+   "mean": 5.3438,
+   "sd": 3.5588,
+   "ci95": null
+  },
+  "para_len_cv": {
+   "mean": 0.868,
+   "sd": 0.1511,
+   "ci95": null
+  },
+  "para_len_mean": {
+   "mean": 27.2117,
+   "sd": 6.4044,
+   "ci95": null
+  },
+  "para_len_median": {
+   "mean": 20.6449,
+   "sd": 5.7835,
+   "ci95": null
+  },
+  "para_len_sd": {
+   "mean": 23.7142,
+   "sd": 7.2684,
+   "ci95": null
+  },
+  "quotes_per_k": {
+   "mean": 0.9447,
+   "sd": 0.9707,
+   "ci95": null
+  },
+  "rhetorical_questions_per_k": {
+   "mean": 3.1087,
+   "sd": 3.1418,
+   "ci95": null
+  }
+ },
+ "poetic_features": {},
+ "rhetorical_features": {},
+ "style_embeddings": {},
+ "genre_profiles": {},
+ "representative_documents": [
+  "penson_cosas_anejas_1891_harvard"
+ ],
+ "n_chunks": 69,
+ "n_works": 1,
+ "confidence_note": "ci95 = work-grouped bootstrap (1000 resamples); null when fewer than 2 works",
+ "limitations": [
+  "only 1 independent works: confidence intervals are unstable or undefined",
+  "single genre (narrativa_costumbrista): profile may encode genre rather than author"
+ ],
+ "evidence": [
+  "computed from 69 train chunks of 1 works"
+ ]
+}

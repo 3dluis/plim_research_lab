@@ -1,0 +1,28 @@
+{
+ "seed": 20261129,
+ "unit": "work_id",
+ "ratios": [
+  0.6,
+  0.2,
+  0.2
+ ],
+ "assignment": {
+  "cesar_nicolas_penson::penson_cosas_anejas": "train",
+  "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional": "train",
+  "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872": "validation",
+  "eugenio_maria_de_hostos::hostos_moral_social": "test",
+  "salome_urena::salome_poesias_1880": "train"
+ },
+ "documents": {
+  "hostos_moral_social_1906_columbia": "test",
+  "hostos_lecciones_derecho_constitucional_1908_bne": "train",
+  "hostos_memoria_certamen_1872_chile": "validation",
+  "salome_poesias_1880_ia_uc": "train",
+  "penson_cosas_anejas_1891_harvard": "train"
+ },
+ "warnings": [
+  "cesar_nicolas_penson: insufficient_works (1); all assigned to train",
+  "salome_urena: insufficient_works (1); all assigned to train"
+ ],
+ "leakage": []
+}
