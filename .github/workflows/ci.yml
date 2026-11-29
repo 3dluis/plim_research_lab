@@ -46,7 +46,7 @@ jobs:
       - name: Experimental integrity (protected files vs registry)
         run: .venv/bin/plim integrity verify
       - name: Reproducibility smoke (dry-run experiment plan, mock provider)
-        run: .venv/bin/plim experiment run --dry-run
+        run: .venv/bin/plim experiment run --config configs/experiments_ci.yaml --dry-run
 
   secrets:
     runs-on: ubuntu-latest

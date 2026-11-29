@@ -1,0 +1,19 @@
+# CI smoke plan: offline mock provider and only strategies that need no corpus texts
+# (G2/G4/G5 retrieve examples from the train split, which is not stored in the repository).
+run:
+  run_id: ci_smoke_mock
+  provider: mock
+  models: [mock-deterministic-v1]
+  repetitions: 1
+  allow_paid_calls: false
+  budget_usd: 0.0
+  params: {temperature: 0.7, top_p: 1.0, max_tokens: 600, seed: 7}
+strategies: [G0, G1, G3]
+authors:
+  - {author_id: eugenio_maria_de_hostos, display_name: Eugenio María de Hostos, genres: [ensayo]}
+content_cards:
+  - task_id: A01
+    test_type: A_historical_proximity
+    topic: La educación como fundamento del progreso social
+    genre: ensayo
+    required_ideas: [la escuela forma ciudadanos, el progreso exige instrucción pública]

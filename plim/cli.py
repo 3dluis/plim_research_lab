@@ -149,7 +149,7 @@ def experiment_run(
 
     cfg = yaml.safe_load(config.read_text(encoding="utf-8"))
     run = cfg["run"]
-    provider = get_provider(run["provider"])
+    provider = get_provider(run["provider"], **run.get("provider_options", {}))
     runner = ExperimentRunner(
         provider,
         RunConfig(run["run_id"], run.get("allow_paid_calls", False), run.get("budget_usd", 0.0), dry_run),
@@ -165,12 +165,55 @@ def experiment_run(
             "models": run["models"],
             "n_jobs": len(jobs),
         }
+        if run["provider"] == "openrouter":
+            extra["provider_options"] = run.get("provider_options", {})
+            from plim.providers.openrouter import catalogue
+
+            extra["catalogue_prices_usd_per_token"] = {
+                m: catalogue()[m]["pricing"] for m in run["models"] if m in catalogue()
+            }
         if run["provider"] == "ollama":
             from plim.providers.ollama import model_digest
 
             extra["model_digests"] = {m: model_digest(m) for m in run["models"]}
         runner.write_run_manifest(extra)
     _echo(runner.run(jobs))
+
+
+@experiment.command("budget")
+def experiment_budget(
+    config: Path = typer.Option(CONFIGS / "experiments.yaml"),
+    expected_output_tokens: int = typer.Option(506, help="mean output tokens measured in the local pilot"),
+) -> None:
+    """Cost per model before any call: upper bound (max_tokens) and expected (measured output)."""
+    from plim.experiments_plan import plan_jobs
+    from plim.providers.base import approx_tokens, get_provider
+
+    cfg = yaml.safe_load(config.read_text(encoding="utf-8"))
+    run = cfg["run"]
+    provider = get_provider(run["provider"], **run.get("provider_options", {}))
+    jobs = plan_jobs(cfg)
+    rows = {}
+    for m in run["models"]:
+        mj = [j for j in jobs if j.model_id == m]
+        tin = sum(approx_tokens(j.bundle.prompt) for j in mj)
+        rows[m] = {
+            "generations": len(mj),
+            "input_tokens_est": tin,
+            "upper_bound_usd": round(provider.estimate_cost(tin, sum(j.params.max_tokens for j in mj), m), 4),
+            "expected_usd": round(provider.estimate_cost(tin, expected_output_tokens * len(mj), m), 4),
+        }
+    total_ub = round(sum(r["upper_bound_usd"] for r in rows.values()), 4)
+    total_ex = round(sum(r["expected_usd"] for r in rows.values()), 4)
+    _echo(
+        {
+            "config": str(config),
+            "per_model": rows,
+            "total_upper_bound_usd": total_ub,
+            "total_expected_usd": total_ex,
+            "note": "input tokens use the chars/4 approximation; Spanish usually tokenizes ~20-30% higher",
+        }
+    )
 
 
 @experiment.command("evaluate")

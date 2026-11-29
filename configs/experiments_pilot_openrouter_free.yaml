@@ -1,0 +1,94 @@
+# EXP-PILOT-OR-FREE-01: same design as the local pilot, through OpenRouter's free endpoint of an
+# open-weight model. budget_usd = 0 means any non-free model is refused by the budget guard.
+# Free endpoints may log prompts; prompts contain only public-domain train-split text.
+run:
+  run_id: pilot_openrouter_free_gemma4_v1
+  provider: openrouter
+  models:
+  - google/gemma-4-31b-it:free
+  repetitions: 1
+  n_examples: 3
+  allow_paid_calls: true
+  budget_usd: 0.0
+  params:
+    temperature: 0.7
+    top_p: 0.9
+    max_tokens: 900
+    seed: 20261129
+  provider_options:
+    provider_preferences: {}
+strategies:
+- G0
+- G1
+- G2
+- G3
+- G4
+- G5
+authors:
+- author_id: eugenio_maria_de_hostos
+  display_name: Eugenio María de Hostos
+  genres:
+  - ensayo
+- author_id: cesar_nicolas_penson
+  display_name: César Nicolás Penson
+  genres:
+  - narrativa
+- author_id: salome_urena
+  display_name: Salomé Ureña de Henríquez
+  genres:
+  - poesia
+content_cards:
+- task_id: A01_ensayo
+  test_type: A_historical_proximity
+  topic: La educación como fundamento del progreso social
+  genre: ensayo
+  target_words: 450
+  required_ideas:
+  - la escuela forma ciudadanos
+  - el progreso exige instrucción pública
+  - la ignorancia sostiene la desigualdad
+- task_id: B01_ensayo
+  test_type: B_modern_transfer
+  topic: Inteligencia artificial en la educación
+  genre: ensayo
+  target_words: 450
+  required_ideas:
+  - las herramientas automáticas cambian el aprendizaje
+  - el juicio del maestro sigue siendo necesario
+  - existen riesgos de dependencia
+- task_id: A01_narrativa
+  test_type: A_historical_proximity
+  topic: Un suceso antiguo de la ciudad colonial contado por un vecino
+  genre: narrativa
+  target_words: 450
+  required_ideas:
+  - un hecho ocurrido hace muchos años en la ciudad
+  - los vecinos que lo recuerdan
+  - un desenlace trágico
+- task_id: B01_narrativa
+  test_type: B_modern_transfer
+  topic: Un vecino que descubre que su teléfono escucha sus conversaciones
+  genre: narrativa
+  target_words: 450
+  required_ideas:
+  - la vida cotidiana de un barrio
+  - la sospecha ante una tecnología
+  - una conclusión moral
+- task_id: A01_poesia
+  test_type: A_historical_proximity
+  topic: La patria y la esperanza en el porvenir
+  genre: poesia
+  target_words: 250
+  required_ideas:
+  - el amor a la patria
+  - el dolor por sus males
+  - la confianza en la juventud
+- task_id: B01_poesia
+  test_type: B_modern_transfer
+  topic: La memoria de un pueblo en la era de Internet
+  genre: poesia
+  target_words: 250
+  required_ideas:
+  - las voces antiguas
+  - la pantalla que todo lo guarda
+  - el temor al olvido

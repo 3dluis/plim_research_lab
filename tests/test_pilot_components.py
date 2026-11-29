@@ -92,3 +92,46 @@ def test_verse_compliance():
     poem = "\n".join(["Tierra de mis amores y de sol"] * 10)
     prose = "Este es un párrafo largo de prosa que no tiene saltos de línea ni versos cortos."
     assert verse_compliance(poem) and not verse_compliance(prose)
+
+
+def test_openrouter_records_served_model_cost_and_refuses_without_authorization(monkeypatch, tmp_path):
+    from plim.generation.runner import BudgetExceeded, ExperimentRunner, Job, RunConfig
+    from plim.generation.strategies import ContentCard, build_prompt
+    from plim.providers import openrouter
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    p = get_provider("openrouter", provider_preferences={"data_collection": "deny"})
+    sent = {}
+
+    def fake_post(payload):
+        sent.update(payload)
+        return {
+            "id": "gen-1",
+            "model": "vendor/model-x-20261101",
+            "provider": "VendorCloud",
+            "choices": [{"message": {"content": "texto"}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cost": 0.0012},
+        }
+
+    monkeypatch.setattr(p, "_post", fake_post)
+    r = p.generate("hola", "vendor/model-x", GenerationParams(seed=3))
+    assert sent["provider"] == {"data_collection": "deny"} and sent["seed"] == 3
+    assert r.model_id.startswith("vendor/model-x-20261101|provider=VendorCloud|id=gen-1")
+    assert (r.input_tokens, r.output_tokens, r.cost_usd) == (100, 20, 0.0012)
+
+    monkeypatch.setattr(openrouter, "price_per_token", lambda m: (1e-6, 2e-6))
+    card = ContentCard("A01", "A", "t", "ensayo", ("i",))
+    jobs = [Job("k", "a", "A01", "vendor/model-x", 0, build_prompt("G0", card), GenerationParams())]
+    with pytest.raises(BudgetExceeded):  # paid provider, not authorized
+        ExperimentRunner(p, RunConfig("r", allow_paid_calls=False, dry_run=False), tmp_path).run(jobs)
+    with pytest.raises(BudgetExceeded):  # authorized but estimate above a zero budget
+        ExperimentRunner(
+            p, RunConfig("r", allow_paid_calls=True, budget_usd=0.0, dry_run=False), tmp_path
+        ).run(jobs)
+    monkeypatch.setattr(openrouter, "price_per_token", lambda m: (0.0, 0.0))  # ":free" model
+    assert (
+        ExperimentRunner(
+            p, RunConfig("r", allow_paid_calls=True, budget_usd=0.0, dry_run=True), tmp_path
+        ).run(jobs)["planned"]
+        == 1
+    )

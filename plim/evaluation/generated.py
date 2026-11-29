@@ -29,6 +29,9 @@ from plim.pipeline import build_samples
 from plim.preprocessing.text import tokens
 from plim.stylometry.delta import ZScaler, cosine_delta, mfw_vocabulary, relative_frequencies
 
+# v1: cross-genre evaluators (results/metrics/generated_eval_<run>.json, kept unchanged).
+# v2: adds genre-controlled evaluators (target + same-genre control authors).
+EVALUATOR_VERSION = 2
 EVAL_VIEWS = [("fw", "cosine_delta"), ("mfw", "cosine_delta"), ("char", "svm"), ("handcrafted", "logreg")]
 
 
@@ -73,6 +76,36 @@ def evaluate_run(run_id: str, chunk_size: int = 500) -> dict:
         )
     preds = {f"{v}/{m}": _fold_fn(v, m, 300)(human, gens) for v, m in EVAL_VIEWS}
 
+    # Genre-controlled evaluators: each generation competes only with authors of its own genre
+    # (target + control authors), fitted on human texts of that genre. This removes the trivial
+    # "an essay looks like Hostos" effect seen with the cross-genre evaluator.
+    from plim.analysis import GENRE_GROUPS
+
+    group_of = {a: g for g, members in GENRE_GROUPS.items() for a in members}
+    pool = [s for _, s in build_samples(chunk_size, roles=("primary", "control"))]
+    preds_genre: dict[str, list[str]] = {f"{v}/{m}": [""] * len(gens) for v, m in EVAL_VIEWS}
+    for grp, members in GENRE_GROUPS.items():
+        idx = [i for i, r in enumerate(recs) if group_of.get(r["author_id"]) == grp]
+        if not idx:
+            continue
+        want_verse = grp == "poesia"
+        train = [s for s in pool if s.author in members and s.genre.startswith("poesia") == want_verse]
+        gkeys = set.intersection(*[set(s.features) for s in train]) & keys
+        train = [Sample(s.text, s.author, s.work, s.genre, {k: s.features[k] for k in gkeys}) for s in train]
+        gsub = [
+            Sample(
+                gens[i].text,
+                gens[i].author,
+                gens[i].work,
+                "generated",
+                {k: gens[i].features.get(k, 0.0) for k in gkeys},
+            )
+            for i in idx
+        ]
+        for v, m in EVAL_VIEWS:
+            for i, pred in zip(idx, _fold_fn(v, m, 300)(train, gsub), strict=True):
+                preds_genre[f"{v}/{m}"][i] = pred
+
     vocab = mfw_vocabulary([s.text for s in human], 300)
     sc = ZScaler.fit(relative_frequencies([s.text for s in human], vocab))
     zh = sc.transform(relative_frequencies([s.text for s in human], vocab))
@@ -102,6 +135,7 @@ def evaluate_run(run_id: str, chunk_size: int = 500) -> dict:
                 "genre_requested": "poesia" if r["task_id"].endswith("poesia") else "prosa",
                 "verse_compliant": verse_compliance(g.text) if r["task_id"].endswith("poesia") else None,
                 "predicted": {k: v[i] for k, v in preds.items()},
+                "predicted_genre_controlled": {k: v[i] for k, v in preds_genre.items()},
                 "cosine_delta_to": d,
                 "target_rank": sorted(d, key=lambda a: d[a]).index(r["author_id"]) + 1,
                 "longest_shared_ngram": longest_shared_ngram(gt, corpus_ng[r["author_id"]]),
@@ -128,6 +162,10 @@ def evaluate_run(run_id: str, chunk_size: int = 500) -> dict:
             "target_attribution_rate": {
                 k: float(np.mean([r["predicted"][k] == r["author_id"] for r in sub])) for k in preds
             },
+            "target_attribution_rate_genre_controlled": {
+                k: float(np.mean([r["predicted_genre_controlled"][k] == r["author_id"] for r in sub]))
+                for k in preds
+            },
             "mean_cosine_delta_to_target": float(
                 np.mean([r["cosine_delta_to"][r["author_id"]] for r in sub])
             ),
@@ -153,11 +191,13 @@ def evaluate_run(run_id: str, chunk_size: int = 500) -> dict:
         "by_strategy": by_strategy,
         "generations": rows,
         "caveats": [
-            "each author writes one genre in the corpus, so attribution of a generated essay to Hostos may reflect genre, not author",
+            "the cross-genre evaluator ('target_attribution_rate') rewards genre: each primary author writes one genre; use 'target_attribution_rate_genre_controlled', where a text competes only with same-genre authors (target + controls)",
             "generated texts (~250-450 words) are shorter than the human chunks used to fit evaluators (500 words)",
             "content preservation and factual consistency are not evaluated in this version",
         ],
     }
-    dest: Path = RESULTS / "metrics" / f"generated_eval_{run_id}.json"
+    # Evaluations are versioned: a new evaluator never overwrites a published metrics file.
+    out["evaluator_version"] = EVALUATOR_VERSION
+    dest: Path = RESULTS / "metrics" / f"generated_eval_{run_id}_evalv{EVALUATOR_VERSION}.json"
     dest.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     return out

@@ -84,7 +84,11 @@ def approx_tokens(text: str) -> int:
 PROVIDERS: dict[str, type[LLMProvider]] = {"mock": MockProvider}
 
 
-def get_provider(name: str) -> LLMProvider:
+def get_provider(name: str, **options) -> LLMProvider:
+    if name == "openrouter":
+        from plim.providers.openrouter import OpenRouterProvider
+
+        return OpenRouterProvider(**options)
     if name == "ollama":
         from plim.providers.ollama import OllamaProvider
 
