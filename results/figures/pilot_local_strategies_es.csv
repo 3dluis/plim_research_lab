@@ -1,0 +1,7 @@
+strategy,n,target_rate_fw_cosine_delta,target_rate_char_svm,between_author_distance_generated,between_author_distance_human
+G0,6,1.0,1.0,0.933,1.438
+G1,6,0.833,1.0,0.795,1.438
+G2,6,0.833,1.0,0.954,1.438
+G3,6,0.833,1.0,0.831,1.438
+G4,6,0.667,1.0,0.951,1.438
+G5,6,0.667,1.0,0.743,1.438
