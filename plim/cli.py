@@ -1,0 +1,210 @@
+"""`plim` command-line interface."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import typer
+import yaml
+
+from plim import pipeline
+from plim.integrity import registry
+from plim.paths import CONFIGS, DOCUMENTS_MANIFEST, GENERATED, RESULTS, ROOT
+from plim.provenance.manifest import load_manifest, validate_manifest
+
+app = typer.Typer(help="PLIM Research Lab command-line interface.", no_args_is_help=True)
+research = typer.Typer(help="Literature and research registry.")
+corpus = typer.Typer(help="Historical corpus management.")
+features = typer.Typer(help="Linguistic feature extraction.")
+profiles = typer.Typer(help="Linguistic identity profiles.")
+authors = typer.Typer(help="Authorship attribution on authentic texts.")
+experiment = typer.Typer(help="LLM generation experiments.")
+statistics = typer.Typer(help="Statistical analysis.")
+report = typer.Typer(help="Reports.")
+dashboard = typer.Typer(help="Dashboard.")
+integrity = typer.Typer(help="Experimental integrity registry.")
+for name, sub in [
+    ("research", research),
+    ("corpus", corpus),
+    ("features", features),
+    ("profiles", profiles),
+    ("authors", authors),
+    ("experiment", experiment),
+    ("statistics", statistics),
+    ("report", report),
+    ("dashboard", dashboard),
+    ("integrity", integrity),
+]:
+    app.add_typer(sub, name=name)
+
+
+def _echo(obj: object) -> None:
+    typer.echo(json.dumps(obj, indent=1, ensure_ascii=False, default=str))
+
+
+@research.command("discover")
+def research_discover() -> None:
+    """Summarize the literature matrix (verification status counts)."""
+    import csv
+
+    p = ROOT / "research" / "literature_matrix.csv"
+    if not p.exists():
+        typer.echo("research/literature_matrix.csv not found")
+        raise typer.Exit(1)
+    rows = list(csv.DictReader(p.open(encoding="utf-8")))
+    counts: dict[str, int] = {}
+    for r in rows:
+        counts[r.get("verification_status", "?")] = counts.get(r.get("verification_status", "?"), 0) + 1
+    _echo({"publications": len(rows), "by_verification_status": counts})
+
+
+@corpus.command("discover")
+def corpus_discover(author: str = typer.Option(None, help="author_id filter")) -> None:
+    """List manifest entries (catalogued sources) for an author."""
+    recs = [r for r in load_manifest() if author is None or r.author_id == author]
+    _echo(
+        [
+            {
+                k: getattr(r, k)
+                for k in ("document_id", "title", "copyright_status", "processing_status", "word_count")
+            }
+            for r in recs
+        ]
+    )
+
+
+@corpus.command("validate")
+def corpus_validate() -> None:
+    problems = validate_manifest(load_manifest())
+    _echo({"manifest": str(DOCUMENTS_MANIFEST.relative_to(ROOT)), "problems": problems})
+    if problems:
+        raise typer.Exit(1)
+
+
+@corpus.command("ingest")
+def corpus_ingest() -> None:
+    """Build diplomatic and normalized texts for allowed documents."""
+    _echo(pipeline.ingest_and_normalize())
+
+
+@corpus.command("normalize")
+def corpus_normalize() -> None:
+    """Alias of ingest: normalization is always regenerated from the diplomatic layer."""
+    _echo(pipeline.ingest_and_normalize())
+
+
+@corpus.command("split")
+def corpus_split(seed: int = 20261129) -> None:
+    data = pipeline.run_split(seed)
+    _echo({"warnings": data["warnings"], "leakage": data["leakage"], "documents": data["documents"]})
+    if data["leakage"]:
+        raise typer.Exit(1)
+
+
+@features.command("extract")
+def features_extract(chunk_size: int = 1000) -> None:
+    typer.echo(str(pipeline.extract_features(chunk_size)))
+
+
+@profiles.command("build")
+def profiles_build(chunk_size: int = 1000) -> None:
+    for p in pipeline.build_profiles(chunk_size):
+        typer.echo(str(p.relative_to(ROOT)))
+
+
+@authors.command("classify")
+def authors_classify(
+    chunk_size: int = 1000, permutations: int = 20, prose_only: bool = False, unit_level: bool = False
+) -> None:
+    s = pipeline.classify(chunk_size, permutations, prose_only, unit_level)
+    _echo(
+        {
+            "n_chunks": s["n_chunks"],
+            "chunks_per_author": s["chunks_per_author"],
+            "results": [
+                {
+                    k: r[k]
+                    for k in ("view", "method", "balanced_accuracy", "macro_f1", "permutation_p", "n_folds")
+                }
+                for r in s["results"]
+            ],
+        }
+    )
+
+
+@experiment.command("run")
+def experiment_run(
+    config: Path = typer.Option(CONFIGS / "experiments.yaml"),
+    dry_run: bool = typer.Option(True, "--dry-run/--execute"),
+) -> None:
+    """Plan (default) or execute generations. Only the offline mock provider is wired."""
+    from plim.experiments_plan import plan_jobs
+    from plim.generation.runner import ExperimentRunner, RunConfig
+    from plim.providers.base import get_provider
+
+    cfg = yaml.safe_load(config.read_text(encoding="utf-8"))
+    run = cfg["run"]
+    provider = get_provider(run["provider"])
+    runner = ExperimentRunner(
+        provider,
+        RunConfig(run["run_id"], run.get("allow_paid_calls", False), run.get("budget_usd", 0.0), dry_run),
+        GENERATED,
+    )
+    jobs = plan_jobs(cfg)
+    _echo(runner.run(jobs))
+
+
+@experiment.command("evaluate")
+def experiment_evaluate() -> None:
+    typer.echo("No real generations exist yet (phase 3 requires an approved budget). Nothing to evaluate.")
+
+
+@statistics.command("analyze")
+def statistics_analyze() -> None:
+    p = RESULTS / "metrics" / "attribution_lounit_c1000.json"
+    if not p.exists():
+        typer.echo("run `plim authors classify` first")
+        raise typer.Exit(1)
+    s = json.loads(p.read_text(encoding="utf-8"))
+    _echo([{k: r[k] for k in ("view", "method", "balanced_accuracy", "permutation_p")} for r in s["results"]])
+
+
+@statistics.command("distances")
+def statistics_distances(chunk_size: int = 1000) -> None:
+    """Cosine Delta between unit centroids: within-author vs between-author."""
+    s = pipeline.unit_distances(chunk_size)
+    _echo({k: s[k] for k in ("n_units", "within_author_mean", "between_authors_mean", "between_authors_min")})
+
+
+@report.command("generate")
+def report_generate() -> None:
+    from plim.reporting import write_phase2_report
+
+    typer.echo(str(write_phase2_report()))
+
+
+@dashboard.command("start")
+def dashboard_start() -> None:
+    subprocess.run(
+        [sys.executable, "-m", "streamlit", "run", str(ROOT / "dashboard" / "app.py")], check=False
+    )
+
+
+@integrity.command("snapshot")
+def integrity_snapshot() -> None:
+    _echo({"files": len(registry.snapshot())})
+
+
+@integrity.command("verify")
+def integrity_verify() -> None:
+    res = registry.verify()
+    _echo(res)
+    if res["modified"] or res["missing"]:
+        raise typer.Exit(1)
+
+
+if __name__ == "__main__":
+    app()
