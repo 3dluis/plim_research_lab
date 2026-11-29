@@ -1,0 +1,949 @@
+{
+ "run_id": "cf_signals_v2",
+ "experiment_id": "EXP-CF-01",
+ "reference": "CF-name-only",
+ "models": {
+  "openai/gpt-6-luna": {
+   "CF-name+own-profile": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7777777777777778,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.4444444444444444,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.05555555555555556,
+     "ci95": [
+      -0.27777777777777773,
+      0.3333333333333334
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.16666666666666666,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.0,
+      0.5
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      -0.16666666666666666,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.38888888888888884,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.05555555555555557,
+     "ci95": [
+      -0.2222222222222222,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.16666666666666666,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 9.25185853854297e-18,
+     "ci95": [
+      -0.16666666666666666,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.4444444444444444,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.05555555555555557,
+     "ci95": [
+      -0.22222222222222224,
+      0.1111111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.38888888888888884,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.1111111111111111,
+     "ci95": [
+      0.0,
+      0.2222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.0,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 2476.0
+   },
+   "CF-name+other-profile": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.8333333333333334,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.11111111111111112,
+     "ci95": [
+      0.0,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.38888888888888884,
+    "diff_vs_ref__attr_fw": {
+     "mean": 1.850371707708594e-17,
+     "ci95": [
+      -0.27777777777777773,
+      0.22222222222222224
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.16666666666666666,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.0,
+      0.38888888888888884
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.611111111111111,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.27777777777777785,
+     "ci95": [
+      -0.05555555555555555,
+      0.6111111111111112
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.05555555555555555,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.1111111111111111,
+     "ci95": [
+      -0.2222222222222222,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.5,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.2222222222222222,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.1111111111111111,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 2476.0
+   },
+   "CF-name-only": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7222222222222222,
+    "attr_fw": 0.38888888888888884,
+    "fail_F01_lexical": 0.0,
+    "fail_F02_punctuation": 0.05555555555555555,
+    "fail_F02_syntactic": 0.3333333333333333,
+    "fail_F03_rhetorical": 0.16666666666666666,
+    "fail_F04_discourse": 0.5,
+    "fail_F07_historical_orthography": 1.0,
+    "fail_F08_idea_coverage_proxy": 0.27777777777777773,
+    "fail_F11_literal_reproduction": 0.0,
+    "fail_F16_genre_form": 0.0,
+    "fail_F21_formulaic_or_markup": 0.05555555555555555,
+    "input_tokens": 123.66666666666667
+   },
+   "CF-own-profile+other-examples": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.611111111111111,
+    "diff_vs_ref__attr_char": {
+     "mean": -0.11111111111111112,
+     "ci95": [
+      -0.22222222222222224,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.38888888888888884,
+    "diff_vs_ref__attr_fw": {
+     "mean": 1.850371707708594e-17,
+     "ci95": [
+      -0.27777777777777773,
+      0.22222222222222224
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.38888888888888884,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 0.38888888888888884,
+     "ci95": [
+      0.1111111111111111,
+      0.7222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.3333333333333333,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 1.850371707708594e-17,
+     "ci95": [
+      -0.3333333333333333,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.1111111111111111,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.49999999999999994,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": 0.0,
+     "ci95": [
+      -0.16666666666666666,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.8333333333333333,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.16666666666666669,
+     "ci95": [
+      -0.33333333333333337,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.3333333333333333,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.05555555555555557,
+     "ci95": [
+      -0.2222222222222222,
+      0.4444444444444445
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.05555555555555555,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.0,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 4005.6666666666665
+   },
+   "CF-other-profile+own-examples": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7222222222222222,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.7222222222222222,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.3333333333333334,
+     "ci95": [
+      -0.1111111111111111,
+      0.7777777777777778
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.2222222222222222,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 0.2222222222222222,
+     "ci95": [
+      0.0,
+      0.5555555555555555
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.3333333333333333,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.0,
+     "ci95": [
+      -0.2222222222222222,
+      0.2222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.2222222222222222,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.05555555555555556,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.4444444444444444,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.8333333333333333,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.16666666666666669,
+     "ci95": [
+      -0.33333333333333337,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.27777777777777773,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.05555555555555555,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 4005.6666666666665
+   }
+  },
+  "google/gemma-4-31b-it": {
+   "CF-name+own-profile": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.6666666666666666,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.1666666666666667,
+     "ci95": [
+      -0.2222222222222222,
+      0.5555555555555557
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.3333333333333333,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.2777777777777778,
+     "ci95": [
+      0.0,
+      0.6111111111111112
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.1111111111111111,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.3333333333333333,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.4444444444444444,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.2222222222222222,
+     "ci95": [
+      0.05555555555555555,
+      0.4444444444444444
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.27777777777777773,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.6666666666666666,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.16666666666666666,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.2222222222222222,
+      0.11111111111111112
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.3888888888888889,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": -0.16666666666666666,
+     "ci95": [
+      -0.4444444444444445,
+      0.11111111111111112
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 3187.222222222222
+   },
+   "CF-name+other-profile": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7777777777777777,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.2777777777777778,
+     "ci95": [
+      -0.05555555555555555,
+      0.6666666666666666
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.3333333333333333,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.2777777777777778,
+     "ci95": [
+      0.0,
+      0.6111111111111112
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.05555555555555555,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.1111111111111111,
+     "ci95": [
+      -0.38888888888888884,
+      0.1111111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.27777777777777773,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.27777777777777773,
+     "ci95": [
+      0.0,
+      0.611111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.5,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.2777777777777778,
+     "ci95": [
+      -0.11111111111111112,
+      0.7222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.1111111111111111,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.16666666666666666,
+     "ci95": [
+      -0.5555555555555556,
+      0.2222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.6666666666666666,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.1111111111111111,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": -0.1111111111111111,
+     "ci95": [
+      -0.2222222222222222,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.3333333333333333,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.3333333333333333,
+     "ci95": [
+      0.0,
+      0.6666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.3888888888888889,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": -0.16666666666666666,
+     "ci95": [
+      -0.5555555555555555,
+      0.11111111111111112
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 3187.444444444445
+   },
+   "CF-name-only": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.5000000000000001,
+    "attr_fw": 0.05555555555555555,
+    "fail_F01_lexical": 0.16666666666666666,
+    "fail_F02_punctuation": 0.0,
+    "fail_F02_syntactic": 0.2222222222222222,
+    "fail_F03_rhetorical": 0.27777777777777773,
+    "fail_F04_discourse": 0.6666666666666666,
+    "fail_F07_historical_orthography": 1.0,
+    "fail_F08_idea_coverage_proxy": 0.2222222222222222,
+    "fail_F11_literal_reproduction": 0.0,
+    "fail_F16_genre_form": 0.0,
+    "fail_F21_formulaic_or_markup": 0.5555555555555555,
+    "input_tokens": 136.88888888888889
+   },
+   "CF-own-profile+other-examples": {
+    "n_generations": 17,
+    "n_cells": 6,
+    "attr_char": 0.611111111111111,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.11111111111111112,
+     "ci95": [
+      -0.2222222222222222,
+      0.5
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.3333333333333333,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.2777777777777778,
+     "ci95": [
+      0.0,
+      0.6111111111111112
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.16666666666666666,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 0.0,
+     "ci95": [
+      -0.3333333333333333,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.5,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.2777777777777778,
+     "ci95": [
+      -0.05555555555555555,
+      0.5555555555555556
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.08333333333333333,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.19444444444444442,
+     "ci95": [
+      -0.5277777777777778,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.5277777777777778,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.1388888888888889,
+     "ci95": [
+      -0.3055555555555556,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.0,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": -0.2222222222222222,
+     "ci95": [
+      -0.3333333333333333,
+      -0.1111111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.3333333333333333,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": -0.2222222222222222,
+     "ci95": [
+      -0.611111111111111,
+      0.11111111111111112
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 4777.083333333333
+   },
+   "CF-other-profile+own-examples": {
+    "n_generations": 17,
+    "n_cells": 6,
+    "attr_char": 0.861111111111111,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.3611111111111111,
+     "ci95": [
+      0.08333333333333333,
+      0.6666666666666666
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.2222222222222222,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.0,
+      0.38888888888888884
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.2222222222222222,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      -0.2222222222222222,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.3333333333333333,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.3333333333333333,
+     "ci95": [
+      0.0,
+      0.6666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.3055555555555555,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.08333333333333333,
+     "ci95": [
+      -0.3055555555555555,
+      0.47222222222222215
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.05555555555555555,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.22222222222222224,
+     "ci95": [
+      -0.4444444444444445,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.611111111111111,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.05555555555555556,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.8333333333333333,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.16666666666666669,
+     "ci95": [
+      -0.33333333333333337,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.27777777777777773,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.05555555555555557,
+     "ci95": [
+      -0.2222222222222222,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.27777777777777773,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": -0.27777777777777773,
+     "ci95": [
+      -0.611111111111111,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 4777.277777777778
+   }
+  }
+ }
+}

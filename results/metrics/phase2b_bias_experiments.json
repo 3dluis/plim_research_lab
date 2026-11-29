@@ -1,0 +1,828 @@
+{
+ "orthography": {
+  "experiment": "EXP-ORTHO-01",
+  "memoir_conjunction_replacements": 1017,
+  "configs": {
+   "mfw/cosine_delta/original": {
+    "balanced_accuracy": 0.9535655058043119,
+    "macro_f1": 0.9028790398846201,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9912280701754386,
+     "hostos_memoria_exposicion_1872": 0.07142857142857142,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 1.0,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19,
+    "memoir_accuracy": 0.07142857142857142
+   },
+   "mfw/cosine_delta/i_to_y_variant": {
+    "balanced_accuracy": 0.956882255389718,
+    "macro_f1": 0.9089354751748945,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9912280701754386,
+     "hostos_memoria_exposicion_1872": 0.14285714285714285,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 1.0,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19,
+    "memoir_accuracy": 0.14285714285714285
+   },
+   "mfw/burrows_delta/original": {
+    "balanced_accuracy": 0.9205422164539621,
+    "macro_f1": 0.8472660931985088,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 0.5,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9649122807017544,
+     "hostos_memoria_exposicion_1872": 0.07142857142857142,
+     "hostos_moral_social": 0.7457627118644068,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 1.0,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19,
+    "memoir_accuracy": 0.07142857142857142
+   },
+   "mfw/burrows_delta/i_to_y_variant": {
+    "balanced_accuracy": 0.9303482587064676,
+    "macro_f1": 0.8607270826695287,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9736842105263158,
+     "hostos_memoria_exposicion_1872": 0.07142857142857142,
+     "hostos_moral_social": 0.7796610169491526,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 1.0,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19,
+    "memoir_accuracy": 0.07142857142857142
+   },
+   "mfw_noortho/cosine_delta/original": {
+    "balanced_accuracy": 0.956882255389718,
+    "macro_f1": 0.9086963863559608,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9824561403508771,
+     "hostos_memoria_exposicion_1872": 0.17857142857142858,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 1.0,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19,
+    "memoir_accuracy": 0.17857142857142858
+   }
+  },
+  "note": "The i->y variant is an in-memory derived text used only for this sensitivity analysis; authentic and normalized files are unchanged."
+ },
+ "layers": {
+  "experiment": "EXP-LAYER-01",
+  "configs": {
+   "mfw/cosine_delta/diplomatic": {
+    "balanced_accuracy": 0.9463095807428662,
+    "macro_f1": 0.8946595038149606,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9830508474576272,
+     "hostos_memoria_exposicion_1872": 0.03571428571428571,
+     "hostos_moral_social": 1.0,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.9090909090909091,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "mfw/burrows_delta/diplomatic": {
+    "balanced_accuracy": 0.9205736224028908,
+    "macro_f1": 0.8466444070470915,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 0.5,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9745762711864406,
+     "hostos_memoria_exposicion_1872": 0.03571428571428571,
+     "hostos_moral_social": 0.7288135593220338,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 1.0,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "fw/cosine_delta/diplomatic": {
+    "balanced_accuracy": 0.9528136457835167,
+    "macro_f1": 0.9091561784059693,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9745762711864406,
+     "hostos_memoria_exposicion_1872": 0.21428571428571427,
+     "hostos_moral_social": 1.0,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.9090909090909091,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "fw/logreg/diplomatic": {
+    "balanced_accuracy": 0.957844465699559,
+    "macro_f1": 0.9550872528721354,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 0.9411764705882353,
+     "hostos_lecciones_derecho_constitucional": 0.9661016949152542,
+     "hostos_memoria_exposicion_1872": 0.9285714285714286,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.6363636363636364,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "handcrafted/logreg/diplomatic": {
+    "balanced_accuracy": 0.9673521441096763,
+    "macro_f1": 0.9629584839668873,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 1.0,
+     "hostos_memoria_exposicion_1872": 0.8928571428571429,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.6363636363636364,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "mfw/cosine_delta/normalized": {
+    "balanced_accuracy": 0.9535655058043119,
+    "macro_f1": 0.9028790398846201,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9912280701754386,
+     "hostos_memoria_exposicion_1872": 0.07142857142857142,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 1.0,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "mfw/burrows_delta/normalized": {
+    "balanced_accuracy": 0.9205422164539621,
+    "macro_f1": 0.8472660931985088,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 0.5,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9649122807017544,
+     "hostos_memoria_exposicion_1872": 0.07142857142857142,
+     "hostos_moral_social": 0.7457627118644068,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 1.0,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "fw/cosine_delta/normalized": {
+    "balanced_accuracy": 0.9521488889737163,
+    "macro_f1": 0.9125016287857636,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 0.9375,
+     "hostos_lecciones_derecho_constitucional": 0.9736842105263158,
+     "hostos_memoria_exposicion_1872": 0.32142857142857145,
+     "hostos_moral_social": 1.0,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.9090909090909091,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "fw/logreg/normalized": {
+    "balanced_accuracy": 0.9559024994380186,
+    "macro_f1": 0.9545539906103286,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 0.8,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 0.9375,
+     "hostos_lecciones_derecho_constitucional": 0.9736842105263158,
+     "hostos_memoria_exposicion_1872": 0.9642857142857143,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.6363636363636364,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "handcrafted/logreg/normalized": {
+    "balanced_accuracy": 0.9737586576919325,
+    "macro_f1": 0.9706302521008402,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9912280701754386,
+     "hostos_memoria_exposicion_1872": 0.9285714285714286,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.7272727272727273,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   }
+  }
+ },
+ "topic": {
+  "experiment": "EXP-TOPIC-01",
+  "configs": {
+   "fw/cosine_delta": {
+    "balanced_accuracy": 0.9521488889737163,
+    "macro_f1": 0.9125016287857636,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 0.9375,
+     "hostos_lecciones_derecho_constitucional": 0.9736842105263158,
+     "hostos_memoria_exposicion_1872": 0.32142857142857145,
+     "hostos_moral_social": 1.0,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.9090909090909091,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "fw/logreg": {
+    "balanced_accuracy": 0.9559024994380186,
+    "macro_f1": 0.9545539906103286,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 0.8,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 0.9375,
+     "hostos_lecciones_derecho_constitucional": 0.9736842105263158,
+     "hostos_memoria_exposicion_1872": 0.9642857142857143,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.6363636363636364,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "mfw/cosine_delta": {
+    "balanced_accuracy": 0.9535655058043119,
+    "macro_f1": 0.9028790398846201,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 0.9912280701754386,
+     "hostos_memoria_exposicion_1872": 0.07142857142857142,
+     "hostos_moral_social": 0.9830508474576272,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 1.0,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   },
+   "char/svm": {
+    "balanced_accuracy": 0.9803921568627452,
+    "macro_f1": 0.9874298540965207,
+    "per_unit_accuracy": {
+     "penson_cosas_anejas#bajo_cabello": 1.0,
+     "penson_cosas_anejas#barriga_verde": 1.0,
+     "penson_cosas_anejas#drama_horrendo": 1.0,
+     "penson_cosas_anejas#entre_dos_miedos": 1.0,
+     "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+     "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+     "penson_cosas_anejas#muerte_padre_canales": 1.0,
+     "penson_cosas_anejas#muerte_por_muerte": 1.0,
+     "penson_cosas_anejas#profanacion": 1.0,
+     "penson_cosas_anejas#santo_y_colmena": 1.0,
+     "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+     "hostos_lecciones_derecho_constitucional": 1.0,
+     "hostos_memoria_exposicion_1872": 1.0,
+     "hostos_moral_social": 1.0,
+     "salome_poesias_1880#anacaona_1": 1.0,
+     "salome_poesias_1880#anacaona_2": 1.0,
+     "salome_poesias_1880#block_1": 0.7272727272727273,
+     "salome_poesias_1880#block_2": 1.0,
+     "salome_poesias_1880#block_3": 1.0
+    },
+    "n_folds": 19
+   }
+  }
+ },
+ "editorial": {
+  "experiment": "EXP-EDIT-01",
+  "n_tratado_chunks": 61,
+  "configs": {
+   "mfw/cosine_delta": {
+    "share_attributed_to_hostos": 1.0,
+    "predictions": {
+     "eugenio_maria_de_hostos": 61
+    }
+   },
+   "mfw/burrows_delta": {
+    "share_attributed_to_hostos": 0.9016393442622951,
+    "predictions": {
+     "eugenio_maria_de_hostos": 55,
+     "cesar_nicolas_penson": 5,
+     "salome_urena": 1
+    }
+   },
+   "fw/cosine_delta": {
+    "share_attributed_to_hostos": 1.0,
+    "predictions": {
+     "eugenio_maria_de_hostos": 61
+    }
+   },
+   "fw/logreg": {
+    "share_attributed_to_hostos": 1.0,
+    "predictions": {
+     "eugenio_maria_de_hostos": 61
+    }
+   },
+   "handcrafted/logreg": {
+    "share_attributed_to_hostos": 1.0,
+    "predictions": {
+     "eugenio_maria_de_hostos": 61
+    }
+   },
+   "char/svm": {
+    "share_attributed_to_hostos": 1.0,
+    "predictions": {
+     "eugenio_maria_de_hostos": 61
+    }
+   }
+  },
+  "cosine_delta_tratado_to": {
+   "eugenio_maria_de_hostos|hostos_moral_social": 0.5367315020801731,
+   "eugenio_maria_de_hostos|hostos_lecciones_derecho_constitucional": 0.6433694155173029,
+   "eugenio_maria_de_hostos|hostos_memoria_exposicion_1872": 0.9779668431766072,
+   "salome_urena|salome_poesias_1880": 1.4471702747190942,
+   "cesar_nicolas_penson|penson_cosas_anejas": 1.4308730281349455
+  }
+ },
+ "permutation_exact_books": [
+  {
+   "view": "mfw",
+   "method": "cosine_delta",
+   "books": [
+    "cesar_nicolas_penson::penson_cosas_anejas",
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional",
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872",
+    "eugenio_maria_de_hostos::hostos_moral_social",
+    "salome_urena::salome_poesias_1880"
+   ],
+   "observed_balanced_accuracy": 0.9535655058043119,
+   "n_distinct_assignments": 20,
+   "null": [
+    0.9535655058043119,
+    0.5233160621761658,
+    0.8214285714285714,
+    0.7210144927536232,
+    0.6664781297134238,
+    0.9527027027027027,
+    0.6703910614525139,
+    0.7830578512396694,
+    0.4829059829059829,
+    0.511523092649382,
+    0.511523092649382,
+    0.4829059829059829,
+    0.7830578512396694,
+    0.6703910614525139,
+    0.9527027027027027,
+    0.6664781297134238,
+    0.7210144927536232,
+    0.8214285714285714,
+    0.5233160621761658,
+    0.9535655058043119
+   ],
+   "p_exact": 0.1,
+   "p_floor": 0.05
+  },
+  {
+   "view": "mfw",
+   "method": "burrows_delta",
+   "books": [
+    "cesar_nicolas_penson::penson_cosas_anejas",
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional",
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872",
+    "eugenio_maria_de_hostos::hostos_moral_social",
+    "salome_urena::salome_poesias_1880"
+   ],
+   "observed_balanced_accuracy": 0.9205422164539621,
+   "n_distinct_assignments": 20,
+   "null": [
+    0.9205422164539621,
+    0.5181347150259067,
+    0.8571428571428572,
+    0.6956521739130435,
+    0.5673076923076923,
+    0.9932432432432432,
+    0.7318435754189944,
+    0.7892561983471074,
+    0.5042735042735043,
+    0.5260663507109005,
+    0.5260663507109005,
+    0.5042735042735043,
+    0.7892561983471074,
+    0.7318435754189944,
+    0.9932432432432432,
+    0.5673076923076923,
+    0.6956521739130435,
+    0.8571428571428572,
+    0.5181347150259067,
+    0.9205422164539621
+   ],
+   "p_exact": 0.2,
+   "p_floor": 0.05
+  },
+  {
+   "view": "fw",
+   "method": "cosine_delta",
+   "books": [
+    "cesar_nicolas_penson::penson_cosas_anejas",
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional",
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872",
+    "eugenio_maria_de_hostos::hostos_moral_social",
+    "salome_urena::salome_poesias_1880"
+   ],
+   "observed_balanced_accuracy": 0.9521488889737163,
+   "n_distinct_assignments": 20,
+   "null": [
+    0.9521488889737163,
+    0.6321243523316062,
+    0.7991071428571428,
+    0.6956521739130435,
+    0.6792986425339367,
+    0.8851351351351351,
+    0.6536312849162011,
+    0.8476340949602981,
+    0.5,
+    0.6032896570950655,
+    0.6032896570950655,
+    0.5,
+    0.8476340949602981,
+    0.6536312849162011,
+    0.8851351351351351,
+    0.6792986425339367,
+    0.6956521739130435,
+    0.7991071428571428,
+    0.6321243523316062,
+    0.9521488889737162
+   ],
+   "p_exact": 0.1,
+   "p_floor": 0.05
+  },
+  {
+   "view": "fw",
+   "method": "logreg",
+   "books": [
+    "cesar_nicolas_penson::penson_cosas_anejas",
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional",
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872",
+    "eugenio_maria_de_hostos::hostos_moral_social",
+    "salome_urena::salome_poesias_1880"
+   ],
+   "observed_balanced_accuracy": 0.9559024994380186,
+   "n_distinct_assignments": 20,
+   "null": [
+    0.9559024994380186,
+    0.6756777051888563,
+    0.9559394409937889,
+    0.644927536231884,
+    0.6595022624434389,
+    0.777027027027027,
+    0.6368715083798883,
+    0.9525198509155728,
+    0.5256410256410257,
+    0.7119691478487129,
+    0.7119691478487129,
+    0.5256410256410257,
+    0.9525198509155728,
+    0.6368715083798883,
+    0.777027027027027,
+    0.6595022624434389,
+    0.644927536231884,
+    0.9559394409937889,
+    0.6756777051888563,
+    0.9559024994380186
+   ],
+   "p_exact": 0.2,
+   "p_floor": 0.05
+  },
+  {
+   "view": "handcrafted",
+   "method": "logreg",
+   "books": [
+    "cesar_nicolas_penson::penson_cosas_anejas",
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional",
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872",
+    "eugenio_maria_de_hostos::hostos_moral_social",
+    "salome_urena::salome_poesias_1880"
+   ],
+   "observed_balanced_accuracy": 0.9737586576919325,
+   "n_distinct_assignments": 20,
+   "null": [
+    0.9737586576919325,
+    0.7134865209882105,
+    0.865521480331263,
+    0.7101449275362319,
+    0.7300150829562594,
+    0.8243243243243243,
+    0.6536312849162011,
+    0.9091314211635066,
+    0.49145299145299143,
+    0.7688411857634049,
+    0.7688411857634049,
+    0.49145299145299143,
+    0.9091314211635066,
+    0.6536312849162011,
+    0.8243243243243243,
+    0.7300150829562594,
+    0.7101449275362319,
+    0.865521480331263,
+    0.7134865209882105,
+    0.9737586576919325
+   ],
+   "p_exact": 0.1,
+   "p_floor": 0.05
+  }
+ ],
+ "permutation_units": [
+  {
+   "view": "mfw",
+   "method": "cosine_delta",
+   "observed_balanced_accuracy": 0.9535655058043119,
+   "n_permutations": 999,
+   "null_mean": 0.4106387647977199,
+   "null_q95": 0.7668719313642179,
+   "null_max": 0.8897535667963683,
+   "p_monte_carlo": 0.001,
+   "caveat": "units of one book are exchangeable here although they are not independent; read together with the exact book-level test"
+  },
+  {
+   "view": "fw",
+   "method": "cosine_delta",
+   "observed_balanced_accuracy": 0.9492400634191679,
+   "n_permutations": 999,
+   "null_mean": 0.3747002577805225,
+   "null_q95": 0.7373520595990349,
+   "null_max": 0.851994851994852,
+   "p_monte_carlo": 0.001,
+   "caveat": "units of one book are exchangeable here although they are not independent; read together with the exact book-level test"
+  }
+ ],
+ "editorial_genre_controlled": {
+  "experiment": "EXP-EDIT-01b",
+  "n_tratado_chunks": 61,
+  "configs": {
+   "mfw/cosine_delta": {
+    "share_attributed_to_hostos": 0.9180327868852459,
+    "predictions": {
+     "eugenio_maria_de_hostos": 56,
+     "americo_lugo": 5
+    }
+   },
+   "mfw/burrows_delta": {
+    "share_attributed_to_hostos": 0.8688524590163934,
+    "predictions": {
+     "eugenio_maria_de_hostos": 53,
+     "americo_lugo": 8
+    }
+   },
+   "fw/cosine_delta": {
+    "share_attributed_to_hostos": 0.8524590163934426,
+    "predictions": {
+     "eugenio_maria_de_hostos": 52,
+     "americo_lugo": 4,
+     "emiliano_tejera": 5
+    }
+   },
+   "fw/logreg": {
+    "share_attributed_to_hostos": 0.9672131147540983,
+    "predictions": {
+     "eugenio_maria_de_hostos": 59,
+     "americo_lugo": 1,
+     "emiliano_tejera": 1
+    }
+   },
+   "handcrafted/logreg": {
+    "share_attributed_to_hostos": 1.0,
+    "predictions": {
+     "eugenio_maria_de_hostos": 61
+    }
+   },
+   "char/svm": {
+    "share_attributed_to_hostos": 1.0,
+    "predictions": {
+     "eugenio_maria_de_hostos": 61
+    }
+   }
+  }
+ }
+}

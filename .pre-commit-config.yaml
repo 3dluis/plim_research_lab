@@ -1,0 +1,22 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: .venv/bin/ruff check
+        language: system
+        types: [python]
+      - id: repository-quality-gate
+        name: Repository Publication Quality Gate
+        entry: .venv/bin/python scripts/repository_quality_gate.py
+        language: system
+        pass_filenames: true
+      - id: repository-quality-gate-commit-msg
+        name: Quality Gate (commit message)
+        entry: .venv/bin/python scripts/repository_quality_gate.py --commit-msg
+        language: system
+        stages: [commit-msg]
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks

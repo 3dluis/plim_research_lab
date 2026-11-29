@@ -1,0 +1,17 @@
+model,condition,attr_char_genre_controlled,input_tokens_mean,n_generations
+openai/gpt-6-luna,ABL-none,0.778,124,18
+openai/gpt-6-luna,ABL-examples,0.833,1670,18
+openai/gpt-6-luna,ABL-rag,0.778,1678,18
+openai/gpt-6-luna,ABL-profile,0.722,2476,18
+openai/gpt-6-luna,ABL-examples+rag,0.833,3217,18
+openai/gpt-6-luna,ABL-profile+examples,0.722,4024,18
+openai/gpt-6-luna,ABL-profile+rag,0.722,4030,18
+openai/gpt-6-luna,ABL-full,0.722,5570,18
+google/gemma-4-31b-it,ABL-none,0.389,137,18
+google/gemma-4-31b-it,ABL-examples,0.833,1739,18
+google/gemma-4-31b-it,ABL-rag,0.667,1749,18
+google/gemma-4-31b-it,ABL-profile,0.722,3188,18
+google/gemma-4-31b-it,ABL-examples+rag,0.833,3344,18
+google/gemma-4-31b-it,ABL-profile+examples,0.833,4789,18
+google/gemma-4-31b-it,ABL-profile+rag,0.778,4798,16
+google/gemma-4-31b-it,ABL-full,0.778,6394,18

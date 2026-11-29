@@ -1,0 +1,7 @@
+group,label,observed,null_mean,p,test
+ensayo,"Ensayo (Hostos, Lugo, Tejera) · fw/cosine_delta",0.899,0.523,0.0429,exact
+ensayo,"Ensayo (Hostos, Lugo, Tejera) · handcrafted/logreg",0.814,0.519,0.0429,exact
+narrativa,"Narración (Penson, Palma, Angulo, Galván) · fw/cosine_delta",0.796,0.794,0.5,exact
+narrativa,"Narración (Penson, Palma, Angulo, Galván) · handcrafted/logreg",0.732,0.81,0.8,exact
+poesia,"Poesía (Ureña, Pérez, Avellaneda, Gautier) · fw/cosine_delta",0.84,0.732,0.065,restricted Monte Carlo (199 book-level assignments)
+poesia,"Poesía (Ureña, Pérez, Avellaneda, Gautier) · handcrafted/logreg",0.916,0.87,0.245,restricted Monte Carlo (199 book-level assignments)

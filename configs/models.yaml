@@ -1,0 +1,28 @@
+# Model registry. Identifiers must be exact and verified against the provider's current
+# model list on the execution date; do not invent identifiers. Every real provider stays
+# disabled until a budget is approved (see configs/experiments.yaml: allow_paid_calls).
+providers:
+  mock:
+    enabled: true
+    paid: false
+    models: [mock-deterministic-v1]
+  openai:
+    enabled: false
+    paid: true
+    api_key_env: OPENAI_API_KEY
+    models: []   # fill with exact identifiers on the execution date
+  anthropic:
+    enabled: false
+    paid: true
+    api_key_env: ANTHROPIC_API_KEY
+    models: []
+  google:
+    enabled: false
+    paid: true
+    api_key_env: GOOGLE_API_KEY
+    models: []
+  local_openai_compatible:   # Llama / Qwen served locally (llama.cpp, vLLM, Ollama)
+    enabled: false
+    paid: false
+    base_url_env: LOCAL_LLM_BASE_URL
+    models: []

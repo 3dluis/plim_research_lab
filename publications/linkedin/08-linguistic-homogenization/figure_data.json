@@ -1,0 +1,95 @@
+{
+ "data": {
+  "source": "results/metrics/generated_eval_pilot_openrouter_paid_v2_evalv2.json",
+  "experiment_id": "EXP-PILOT-OR-PAID-01",
+  "human_mean_between_author_distance": 1.4392056770479986,
+  "rows": [
+   {
+    "strategy": "G0",
+    "D_generated": 0.6782510059373658,
+    "D_human": 1.4392056770479986,
+    "PLIM_HI": 0.5287323995771416,
+    "n": 48
+   },
+   {
+    "strategy": "G1",
+    "D_generated": 0.7560581223347463,
+    "D_human": 1.4392056770479986,
+    "PLIM_HI": 0.4746698582474177,
+    "n": 46
+   },
+   {
+    "strategy": "G2",
+    "D_generated": 0.8207312200971854,
+    "D_human": 1.4392056770479986,
+    "PLIM_HI": 0.4297331971476004,
+    "n": 46
+   },
+   {
+    "strategy": "G3",
+    "D_generated": 0.7346269669991767,
+    "D_human": 1.4392056770479986,
+    "PLIM_HI": 0.4895608190581947,
+    "n": 44
+   },
+   {
+    "strategy": "G4",
+    "D_generated": 0.8926330818253518,
+    "D_human": 1.4392056770479986,
+    "PLIM_HI": 0.3797737904590117,
+    "n": 46
+   },
+   {
+    "strategy": "G5",
+    "D_generated": 0.875877344914383,
+    "D_human": 1.4392056770479986,
+    "PLIM_HI": 0.39141614094316013,
+    "n": 44
+   }
+  ]
+ },
+ "figures": [
+  {
+   "figure_id": "P08-F1",
+   "part": 8,
+   "lang": "es",
+   "kind": "data",
+   "experiment_id": "EXP-PILOT-OR-PAID-01",
+   "data_source": "results/metrics/generated_eval_pilot_openrouter_paid_v2_evalv2.json",
+   "data_commit": "2401eea",
+   "model": "8 models pooled",
+   "sample_size": "44-48 generations per strategy",
+   "metric": "mean Cosine Delta between author centroids; PLIM-HI",
+   "unit": "Cosine Delta (0-2); index",
+   "method": "300 MFW z-scored on human texts; centroids per author and strategy",
+   "limitations": "length and composition not matched; pooled models; index not validated",
+   "generated_at": "2026-11-29T16:36:57+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/08-linguistic-homogenization/infographic.es.png",
+    "publications/linkedin/08-linguistic-homogenization/infographic.es.svg"
+   ]
+  },
+  {
+   "figure_id": "P08-F1",
+   "part": 8,
+   "lang": "en",
+   "kind": "data",
+   "experiment_id": "EXP-PILOT-OR-PAID-01",
+   "data_source": "results/metrics/generated_eval_pilot_openrouter_paid_v2_evalv2.json",
+   "data_commit": "2401eea",
+   "model": "8 models pooled",
+   "sample_size": "44-48 generations per strategy",
+   "metric": "mean Cosine Delta between author centroids; PLIM-HI",
+   "unit": "Cosine Delta (0-2); index",
+   "method": "300 MFW z-scored on human texts; centroids per author and strategy",
+   "limitations": "length and composition not matched; pooled models; index not validated",
+   "generated_at": "2026-11-29T16:36:58+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/08-linguistic-homogenization/infographic.en.png",
+    "publications/linkedin/08-linguistic-homogenization/infographic.en.svg"
+   ]
+  }
+ ]
+}

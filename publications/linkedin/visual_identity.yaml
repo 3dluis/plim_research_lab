@@ -1,0 +1,24 @@
+# Visual identity of the series. Renderer: plim/publications/cards.py
+name: PLIM Research Lab
+series:
+  es: El ADN lingüístico humano en la era de la inteligencia artificial
+  en: Human Linguistic DNA in the Age of Artificial Intelligence
+format: {width_px: 1080, height_px: 1350, aspect: "4:5", outputs: [png, svg], languages: [es, en]}
+palette:
+  background: "#0B1729"      # navy
+  text_primary: "#FFFFFF"
+  text_secondary: "#94A3B8"  # TEXT ONLY (see accessibility)
+  data_focal: "#00B8D9"      # cyan: the series the card is about
+  data_context: "#64748B"    # slate: context / comparison series
+  gridlines: "#1E2A3D"
+accessibility:
+  - "#94A3B8 vs #00B8D9 failed the categorical palette check on navy: ΔE 5.1 under deuteranopia (floor 8), normal-vision ΔE 10.5 (floor 15). #94A3B8 is therefore never used to encode data."
+  - "#00B8D9 vs #64748B passed: CVD ΔE 16.8, normal ΔE 19.5, both ≥ 3:1 against #0B1729 (cyan 7.58:1, slate passes)."
+  - "Every data mark carries a direct value label; colour never carries identity alone."
+  - "Spanish cards use decimal comma; English cards use decimal point."
+elements: [project name, part number N/10, title, main chart or diagram, readable labels, data source, experiment id, limitation note]
+conceptual_label:
+  es: "Infografía conceptual (no muestra datos experimentales)"
+  en: "Conceptual infographic (no experimental data shown)"
+forbidden: [tool logos, promotional signatures, decorative watermarks, AI-generated statistical images]
+carousel: "Use a 4–6 page PDF only when one card cannot carry the evidence."

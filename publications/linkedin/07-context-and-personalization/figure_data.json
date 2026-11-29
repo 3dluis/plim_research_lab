@@ -1,0 +1,330 @@
+{
+ "data": {
+  "sources": [
+   "results/benchmark/diagnostics/diagnostics_abl_components_v1.json",
+   "results/benchmark/diagnostics/diagnostics_diag_g5_gemma4_31b_v1.json",
+   "results/benchmark/diagnostics/diagnostics_cf_signals_v2.json"
+  ],
+  "ablation": [
+   {
+    "model": "openai/gpt-6-luna",
+    "condition": "ABL-none",
+    "attr_char": 0.7777777777777777,
+    "input_tokens": 123.66666666666667,
+    "n_generations": 18,
+    "diff_vs_none": null,
+    "diff_ci95": null
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "condition": "ABL-examples",
+    "attr_char": 0.8333333333333334,
+    "input_tokens": 1670.4444444444443,
+    "n_generations": 18,
+    "diff_vs_none": 0.05555555555555557,
+    "diff_ci95": [
+     -0.16666666666666666,
+     0.3333333333333333
+    ]
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "condition": "ABL-rag",
+    "attr_char": 0.7777777777777777,
+    "input_tokens": 1678.0,
+    "n_generations": 18,
+    "diff_vs_none": 0.0,
+    "diff_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "condition": "ABL-profile",
+    "attr_char": 0.7222222222222222,
+    "input_tokens": 2476.0,
+    "n_generations": 18,
+    "diff_vs_none": -0.05555555555555555,
+    "diff_ci95": [
+     -0.16666666666666666,
+     0.0
+    ]
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "condition": "ABL-examples+rag",
+    "attr_char": 0.8333333333333334,
+    "input_tokens": 3217.3333333333335,
+    "n_generations": 18,
+    "diff_vs_none": 0.05555555555555557,
+    "diff_ci95": [
+     -0.16666666666666666,
+     0.3333333333333333
+    ]
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "condition": "ABL-profile+examples",
+    "attr_char": 0.7222222222222222,
+    "input_tokens": 4024.3333333333335,
+    "n_generations": 18,
+    "diff_vs_none": -0.05555555555555555,
+    "diff_ci95": [
+     -0.16666666666666666,
+     0.0
+    ]
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "condition": "ABL-profile+rag",
+    "attr_char": 0.7222222222222222,
+    "input_tokens": 4030.3333333333335,
+    "n_generations": 18,
+    "diff_vs_none": -0.05555555555555555,
+    "diff_ci95": [
+     -0.16666666666666666,
+     0.0
+    ]
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "condition": "ABL-full",
+    "attr_char": 0.7222222222222222,
+    "input_tokens": 5569.666666666667,
+    "n_generations": 18,
+    "diff_vs_none": -0.05555555555555555,
+    "diff_ci95": [
+     -0.16666666666666666,
+     0.0
+    ]
+   },
+   {
+    "model": "google/gemma-4-31b-it",
+    "condition": "ABL-none",
+    "attr_char": 0.3888888888888889,
+    "input_tokens": 136.94444444444443,
+    "n_generations": 18,
+    "diff_vs_none": null,
+    "diff_ci95": null
+   },
+   {
+    "model": "google/gemma-4-31b-it",
+    "condition": "ABL-examples",
+    "attr_char": 0.8333333333333334,
+    "input_tokens": 1738.8333333333333,
+    "n_generations": 18,
+    "diff_vs_none": 0.4444444444444445,
+    "diff_ci95": [
+     0.11111111111111112,
+     0.7777777777777778
+    ]
+   },
+   {
+    "model": "google/gemma-4-31b-it",
+    "condition": "ABL-rag",
+    "attr_char": 0.6666666666666666,
+    "input_tokens": 1748.7222222222224,
+    "n_generations": 18,
+    "diff_vs_none": 0.27777777777777773,
+    "diff_ci95": [
+     0.1111111111111111,
+     0.4444444444444445
+    ]
+   },
+   {
+    "model": "google/gemma-4-31b-it",
+    "condition": "ABL-profile",
+    "attr_char": 0.7222222222222222,
+    "input_tokens": 3187.5,
+    "n_generations": 18,
+    "diff_vs_none": 0.3333333333333333,
+    "diff_ci95": [
+     0.05555555555555555,
+     0.6666666666666666
+    ]
+   },
+   {
+    "model": "google/gemma-4-31b-it",
+    "condition": "ABL-examples+rag",
+    "attr_char": 0.8333333333333334,
+    "input_tokens": 3343.6666666666665,
+    "n_generations": 18,
+    "diff_vs_none": 0.4444444444444445,
+    "diff_ci95": [
+     0.11111111111111112,
+     0.7777777777777778
+    ]
+   },
+   {
+    "model": "google/gemma-4-31b-it",
+    "condition": "ABL-profile+examples",
+    "attr_char": 0.8333333333333331,
+    "input_tokens": 4789.38888888889,
+    "n_generations": 18,
+    "diff_vs_none": 0.4444444444444444,
+    "diff_ci95": [
+     0.1111111111111111,
+     0.7777777777777777
+    ]
+   },
+   {
+    "model": "google/gemma-4-31b-it",
+    "condition": "ABL-profile+rag",
+    "attr_char": 0.7777777777777778,
+    "input_tokens": 4797.555555555556,
+    "n_generations": 16,
+    "diff_vs_none": 0.3888888888888889,
+    "diff_ci95": [
+     0.1111111111111111,
+     0.7222222222222222
+    ]
+   },
+   {
+    "model": "google/gemma-4-31b-it",
+    "condition": "ABL-full",
+    "attr_char": 0.7777777777777778,
+    "input_tokens": 6394.0,
+    "n_generations": 18,
+    "diff_vs_none": 0.3888888888888889,
+    "diff_ci95": [
+     0.1111111111111111,
+     0.7222222222222222
+    ]
+   }
+  ],
+  "g5_variants_gemma": {
+   "G2": {
+    "attr_char": 0.7777777777777777,
+    "input_tokens": 1675.6111111111113,
+    "n": 18,
+    "diff_vs_G5": 0.27777777777777773,
+    "ci95": [
+     0.0,
+     0.611111111111111
+    ]
+   },
+   "G4": {
+    "attr_char": 0.6666666666666666,
+    "input_tokens": 1733.833333333333,
+    "n": 18,
+    "diff_vs_G5": 0.16666666666666666,
+    "ci95": [
+     0.0,
+     0.38888888888888884
+    ]
+   },
+   "G5": {
+    "attr_char": 0.5,
+    "input_tokens": 4781.888888888889,
+    "n": 18,
+    "diff_vs_G5": null,
+    "ci95": null
+   },
+   "G5-k1": {
+    "attr_char": 0.6111111111111112,
+    "input_tokens": 3726.8333333333335,
+    "n": 18,
+    "diff_vs_G5": 0.1111111111111111,
+    "ci95": [
+     0.0,
+     0.2222222222222222
+    ]
+   },
+   "G5-compact": {
+    "attr_char": 0.7777777777777777,
+    "input_tokens": 1884.5,
+    "n": 18,
+    "diff_vs_G5": 0.27777777777777773,
+    "ci95": [
+     0.0,
+     0.611111111111111
+    ]
+   },
+   "G5-natural": {
+    "attr_char": 0.6111111111111112,
+    "input_tokens": 1884.7777777777776,
+    "n": 18,
+    "diff_vs_G5": 0.1111111111111111,
+    "ci95": [
+     0.0,
+     0.2222222222222222
+    ]
+   },
+   "G5-profile-last": {
+    "attr_char": 0.6666666666666666,
+    "input_tokens": 4782.722222222222,
+    "n": 18,
+    "diff_vs_G5": 0.16666666666666666,
+    "ci95": [
+     0.0,
+     0.38888888888888884
+    ]
+   },
+   "G5-genre-reminder": {
+    "attr_char": 0.5555555555555556,
+    "input_tokens": 4798.444444444444,
+    "n": 18,
+    "diff_vs_G5": 0.05555555555555555,
+    "ci95": [
+     0.0,
+     0.16666666666666666
+    ]
+   },
+   "G5-random-examples": {
+    "attr_char": 0.7222222222222222,
+    "input_tokens": 4717.500000000001,
+    "n": 18,
+    "diff_vs_G5": 0.2222222222222222,
+    "ci95": [
+     0.0,
+     0.4444444444444444
+    ]
+   }
+  }
+ },
+ "figures": [
+  {
+   "figure_id": "P07-F1",
+   "part": 7,
+   "lang": "es",
+   "kind": "data",
+   "experiment_id": "EXP-ABL-01",
+   "data_source": "results/benchmark/diagnostics/diagnostics_abl_components_v1.json",
+   "data_commit": "2401eea",
+   "model": "google/gemma-4-31b-it; openai/gpt-6-luna",
+   "sample_size": "16-18 generations per point",
+   "metric": "share attributed to the target author (genre-controlled char n-gram SVM)",
+   "unit": "proportion",
+   "method": "one component added or removed per condition; paired cell bootstrap vs. no conditioning",
+   "limitations": "6 cells; evaluator with high baseline for GPT-6 Luna; two models only",
+   "generated_at": "2026-11-29T16:36:30+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/07-context-and-personalization/infographic.es.png",
+    "publications/linkedin/07-context-and-personalization/infographic.es.svg"
+   ]
+  },
+  {
+   "figure_id": "P07-F1",
+   "part": 7,
+   "lang": "en",
+   "kind": "data",
+   "experiment_id": "EXP-ABL-01",
+   "data_source": "results/benchmark/diagnostics/diagnostics_abl_components_v1.json",
+   "data_commit": "2401eea",
+   "model": "google/gemma-4-31b-it; openai/gpt-6-luna",
+   "sample_size": "16-18 generations per point",
+   "metric": "share attributed to the target author (genre-controlled char n-gram SVM)",
+   "unit": "proportion",
+   "method": "one component added or removed per condition; paired cell bootstrap vs. no conditioning",
+   "limitations": "6 cells; evaluator with high baseline for GPT-6 Luna; two models only",
+   "generated_at": "2026-11-29T16:36:30+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/07-context-and-personalization/infographic.en.png",
+    "publications/linkedin/07-context-and-personalization/infographic.en.svg"
+   ]
+  }
+ ]
+}

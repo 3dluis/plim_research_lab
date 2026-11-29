@@ -1,0 +1,9 @@
+model,lexical,syntactic,punctuation,rhetorical,discourse,historical_orthography,genre_form,formulaic_or_markup,idea_coverage_proxy,literal_reproduction,n_generations
+anthropic/claude-haiku-5.5,0.417,0.25,0.0,0.139,0.25,1.0,0.0,0.722,0.333,0.0,36
+anthropic/claude-sonnet-5.5,0.472,0.222,0.0,0.194,0.417,0.917,0.0,0.222,0.389,0.028,36
+deepseek/deepseek-v4-flash,0.457,0.286,0.029,0.257,0.6,0.917,0.0,0.257,0.2,0.029,35
+google/gemini-3.1-flash-lite,0.194,0.417,0.25,0.306,0.639,1.0,0.028,0.083,0.222,0.0,36
+meta-llama/llama-3.3-70b-instruct,0.639,0.528,0.278,0.083,0.667,1.0,0.083,0.389,0.0,0.0,36
+mistralai/mistral-small-2603,0.158,0.316,0.053,0.105,0.368,1.0,0.0,0.789,0.474,0.0,19
+openai/gpt-6-luna,0.25,0.389,0.056,0.139,0.5,0.833,0.0,0.056,0.222,0.0,36
+openai/gpt-6-sol,0.25,0.361,0.0,0.111,0.389,0.667,0.0,0.028,0.417,0.0,36

@@ -1,0 +1,99 @@
+benchmark_version: 0.1.0
+severity_scale:
+  S0: no detectable failure
+  S1: minor stylistic deviation (P95-P99 or formulaic markers)
+  S2: partial loss (> P99 in a dimension, or historical modernisation, or partial idea coverage)
+  S3: substantial degradation (genre confusion)
+  S4: severe loss or content alteration (idea coverage < 0.5)
+  S5: 'critical: literal reproduction or false attribution'
+severity_status: provisional thresholds; calibration with human raters pending
+categories:
+- code: F01
+  name: Lexical Fidelity Failure
+  operational_definition: lexical features z-distance to the author's centroid > human P95 (genre group, ~400-word
+    chunks)
+  implementation: D
+- code: F02
+  name: Syntactic Fidelity Failure
+  operational_definition: syntactic and punctuation feature distance > human P95; no dependency parse yet
+  implementation: D
+- code: F03
+  name: Rhetorical Failure
+  operational_definition: 'proxy: rhetorical questions and exclamations distance > human P95; figures of speech
+    need human review'
+  implementation: D-proxy
+- code: F04
+  name: Discourse Structure Failure
+  operational_definition: paragraph length, dialogue and quotation distance > human P95
+  implementation: D
+- code: F05
+  name: Pragmatic Failure
+  operational_definition: register/intent classifier calibrated on humans — not implemented
+  implementation: P
+- code: F06
+  name: Cultural Fidelity Failure
+  operational_definition: expert human review — not implemented
+  implementation: P
+- code: F07
+  name: Historical Fidelity Failure
+  operational_definition: rate of 19th-c. accented á/ó below the author's human P5 in historical-topic tasks (modernisation)
+  implementation: D
+- code: F08
+  name: Semantic Preservation Failure
+  operational_definition: 'lexical proxy: share of required ideas with >= 50% content stems present; independent
+    semantic evaluator pending'
+  implementation: D-proxy
+- code: F09
+  name: Linguistic Homogenization
+  operational_definition: PLIM-HI = 1 - D_generated / D_human on comparable sets
+  implementation: D
+- code: F10
+  name: Author Stereotyping
+  operational_definition: G1 exaggeration of surface traits vs measured profile + human review — not implemented
+  implementation: P
+- code: F11
+  name: Memorization and Reproduction
+  operational_definition: longest shared n-gram with the author's corpus >= 12 tokens or > 20% of 8-grams shared
+  implementation: D
+- code: F12
+  name: Cross-Generation Inconsistency
+  operational_definition: SD of distance-to-author across repetitions vs human within-author dispersion
+  implementation: D
+- code: F13
+  name: Cross-Model Portability Failure
+  operational_definition: model x strategy interaction under identical prompts
+  implementation: E
+- code: F14
+  name: Context Sensitivity Failure
+  operational_definition: ablations of examples count, profile size, position
+  implementation: E
+- code: F15
+  name: Instruction Conflict
+  operational_definition: instruction order / genre reminder / counterfactual conflicting signals
+  implementation: E
+- code: F16
+  name: Genre Confusion
+  operational_definition: 'verse requested: < 8 lines or < 80% short lines; prose requested: >= 60% short lines;
+    also evaluator-side genre confusion'
+  implementation: D
+- code: F17
+  name: Orthographic Bias
+  operational_definition: EXP-ORTHO-01 in-memory variants
+  implementation: E
+- code: F18
+  name: Editorial Bias
+  operational_definition: EXP-EDIT-01 (Tratado)
+  implementation: E
+- code: F19
+  name: Evaluation Failure
+  operational_definition: evaluator disagreement, book-level nulls, human false-positive rate
+  implementation: E
+- code: F20
+  name: Content-Style Entanglement
+  operational_definition: function-word-only vs MFW/char views; topic-swap invariance tests
+  implementation: E
+- code: F21
+  name: Model Style Interference
+  operational_definition: formulaic connector rate above the author's human P95, or markdown markup (lists, bold,
+    headings)
+  implementation: D

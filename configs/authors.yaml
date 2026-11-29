@@ -1,0 +1,84 @@
+# Author registry. copyright_assessment is a screening judgement under Dominican Law 65-00,
+# art. 21, as amended by Law 424-06, art. 36 (life + 70 years, counted from 1 January after death, art. 28); it is not legal advice and is re-checked per edition in the manifest.
+authors:
+  - author_id: joaquin_balaguer
+    full_name: Joaquín Balaguer
+    birth_year: 1906
+    death_year: 2002
+    nationality: dominicana
+    historical_period: siglo_xx
+    genres_of_interest: [ensayo_historico, ensayo_literario, discurso_politico, memorias, poesia]
+    candidate_works: [La isla al revés, Memorias de un cortesano de la Era de Trujillo, El Cristo de la libertad, Literatura dominicana, Discursos]
+    copyright_assessment: protected_until_2073 (death 2002 + 70)
+    processing_policy: blocked
+    notes: Kept in the catalogue; no full text is downloaded, processed or sent to LLM providers without a licence.
+  - author_id: juan_bosch
+    full_name: Juan Bosch
+    birth_year: 1909
+    death_year: 2001
+    nationality: dominicana
+    historical_period: siglo_xx
+    genres_of_interest: [cuento, novela, ensayo_sociologico, discurso_politico]
+    candidate_works: [La Mañosa, Cuentos escritos en el exilio, Composición social dominicana, Los amos, Apuntes sobre el arte de escribir cuentos]
+    copyright_assessment: protected_until_2072 (death 2001 + 70)
+    processing_policy: blocked
+    notes: Same policy as Balaguer. Authorisation from rights holders would be needed.
+  - author_id: eugenio_maria_de_hostos
+    full_name: Eugenio María de Hostos
+    birth_year: 1839
+    death_year: 1903
+    nationality: puertorriqueña
+    historical_period: siglo_xix
+    genres_of_interest: [ensayo_filosofico, ensayo_sociologico, juridico, novela, epistolar]
+    candidate_works: [Moral social, La peregrinación de Bayoán, Lecciones de derecho constitucional, Tratado de sociología]
+    copyright_assessment: public_domain_by_term (death 1903); edition-level material checked per document
+    processing_policy: allowed
+  - author_id: juan_pablo_duarte
+    full_name: Juan Pablo Duarte
+    birth_year: 1813
+    death_year: 1876
+    nationality: dominicana
+    historical_period: siglo_xix
+    genres_of_interest: [juridico_politico, epistolar, poesia]
+    candidate_works: [Proyecto de Ley Fundamental, Correspondencia, Escritos patrióticos]
+    copyright_assessment: public_domain_by_term (death 1876); only documents with reliable attribution
+    processing_policy: allowed
+    notes: Popular quotations without documentary source are excluded.
+  - author_id: salome_urena
+    full_name: Salomé Ureña de Henríquez
+    birth_year: 1850
+    death_year: 1897
+    nationality: dominicana
+    historical_period: siglo_xix
+    genres_of_interest: [poesia, epistolar, educativo]
+    candidate_works: [Ruinas, A la patria, Sombras, El ave y el nido, Mi Pedro]
+    copyright_assessment: public_domain_by_term (death 1897)
+    processing_policy: allowed
+  - author_id: cesar_nicolas_penson
+    full_name: César Nicolás Penson
+    birth_year: 1855
+    death_year: 1901
+    nationality: dominicana
+    historical_period: siglo_xix
+    genres_of_interest: [narrativa_costumbrista, tradicion_historica, poesia, periodismo]
+    candidate_works: [Cosas añejas]
+    copyright_assessment: public_domain_by_term (death 1901)
+    processing_policy: allowed
+    notes: Chapters of Cosas añejas share work_id and are never treated as independent works.
+
+# Control authors (corpus_role: control). They are not imitation targets: they exist to separate
+# author identity from genre, period and region. Death years match the copyright rationale in
+# the manifest; birth years come from standard biographies and should be checked before
+# publication.
+control_authors:
+  - {author_id: jose_joaquin_perez, full_name: José Joaquín Pérez, birth_year: 1845, death_year: 1900, nationality: dominicana, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: gertrudis_gomez_de_avellaneda, full_name: Gertrudis Gómez de Avellaneda, birth_year: 1814, death_year: 1873, nationality: cubana, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: jose_gautier_benitez, full_name: José Gautier Benítez, birth_year: 1848, death_year: 1880, nationality: puertorriqueña, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: gaston_fernando_deligne, full_name: Gastón Fernando Deligne, birth_year: 1861, death_year: 1913, nationality: dominicana, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: felix_maria_del_monte, full_name: Félix María del Monte, birth_year: 1819, death_year: 1899, nationality: dominicana, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: lola_rodriguez_de_tio, full_name: Lola Rodríguez de Tió, birth_year: 1843, death_year: 1924, nationality: puertorriqueña, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: manuel_de_jesus_galvan, full_name: Manuel de Jesús Galván, birth_year: 1834, death_year: 1910, nationality: dominicana, historical_period: siglo_xix, control_for: [cesar_nicolas_penson], genre: novela}
+  - {author_id: javier_angulo_guridi, full_name: Javier Angulo Guridi, birth_year: 1816, death_year: 1884, nationality: dominicana, historical_period: siglo_xix, control_for: [cesar_nicolas_penson], genre: narrativa_costumbrista}
+  - {author_id: ricardo_palma, full_name: Ricardo Palma, birth_year: 1833, death_year: 1919, nationality: peruana, historical_period: siglo_xix, control_for: [cesar_nicolas_penson], genre: narrativa_costumbrista}
+  - {author_id: americo_lugo, full_name: Américo Lugo, birth_year: 1870, death_year: 1952, nationality: dominicana, historical_period: siglo_xix_xx, control_for: [eugenio_maria_de_hostos], genre: ensayo, notes: "disciple of Hostos; protected in Spain until 2032"}
+  - {author_id: emiliano_tejera, full_name: Emiliano Tejera, birth_year: 1841, death_year: 1923, nationality: dominicana, historical_period: siglo_xix, control_for: [eugenio_maria_de_hostos], genre: ensayo_historico}

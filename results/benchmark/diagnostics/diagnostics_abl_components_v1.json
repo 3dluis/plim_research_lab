@@ -1,0 +1,1627 @@
+{
+ "run_id": "abl_components_v1",
+ "experiment_id": "EXP-ABL-01",
+ "reference": "ABL-none",
+ "models": {
+  "openai/gpt-6-luna": {
+   "ABL-none": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7777777777777777,
+    "attr_fw": 0.38888888888888884,
+    "fail_F01_lexical": 0.16666666666666666,
+    "fail_F02_punctuation": 0.0,
+    "fail_F02_syntactic": 0.38888888888888884,
+    "fail_F03_rhetorical": 0.2222222222222222,
+    "fail_F04_discourse": 0.5555555555555555,
+    "fail_F07_historical_orthography": 1.0,
+    "fail_F08_idea_coverage_proxy": 0.2222222222222222,
+    "fail_F11_literal_reproduction": 0.0,
+    "fail_F16_genre_form": 0.0,
+    "fail_F21_formulaic_or_markup": 0.0,
+    "input_tokens": 123.66666666666667
+   },
+   "ABL-profile": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7222222222222222,
+    "diff_vs_ref__attr_char": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.5,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.1111111111111111,
+     "ci95": [
+      0.0,
+      0.2222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.0,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.16666666666666666,
+     "ci95": [
+      -0.38888888888888884,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.5555555555555555,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      -0.11111111111111112,
+      0.4444444444444445
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.27777777777777773,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.27777777777777773,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.27777777777777785,
+     "ci95": [
+      -0.4444444444444445,
+      -0.1111111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.8333333333333333,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.16666666666666669,
+     "ci95": [
+      -0.33333333333333337,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.16666666666666666,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": -0.05555555555555556,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.0,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 2476.0
+   },
+   "ABL-examples": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.8333333333333334,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.05555555555555557,
+     "ci95": [
+      -0.16666666666666666,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.611111111111111,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.22222222222222224,
+     "ci95": [
+      0.0,
+      0.4444444444444445
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.2222222222222222,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.27777777777777773,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": -0.11111111111111112,
+     "ci95": [
+      -0.22222222222222224,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.16666666666666666,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.05555555555555556,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.3333333333333333,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.22222222222222224,
+     "ci95": [
+      -0.4444444444444444,
+      -0.05555555555555555
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.16666666666666666,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.8333333333333334,
+     "ci95": [
+      -1.0,
+      -0.6666666666666667
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.3888888888888889,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.0,
+      0.3888888888888889
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.0,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 1670.4444444444443
+   },
+   "ABL-rag": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7777777777777777,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.5555555555555555,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.0,
+      0.38888888888888884
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.27777777777777773,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 0.1111111111111111,
+     "ci95": [
+      0.0,
+      0.2222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.3333333333333333,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": -0.05555555555555556,
+     "ci95": [
+      -0.3333333333333333,
+      0.2222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.16666666666666666,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.3333333333333333,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.2222222222222222,
+     "ci95": [
+      -0.4444444444444444,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.3333333333333333,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.6666666666666667,
+     "ci95": [
+      -1.0,
+      -0.33333333333333337
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.16666666666666666,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": -0.05555555555555556,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.0,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 1678.0
+   },
+   "ABL-profile+examples": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7222222222222222,
+    "diff_vs_ref__attr_char": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.5555555555555555,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.0,
+      0.38888888888888884
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.16666666666666666,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 9.25185853854297e-18,
+     "ci95": [
+      -0.16666666666666666,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.16666666666666666,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": -0.22222222222222224,
+     "ci95": [
+      -0.4444444444444445,
+      -0.05555555555555555
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.3333333333333333,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.11111111111111112,
+     "ci95": [
+      0.0,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.4444444444444444,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.1111111111111111,
+     "ci95": [
+      -0.3333333333333333,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.5,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.5,
+     "ci95": [
+      -1.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.16666666666666666,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.0,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 4024.3333333333335
+   },
+   "ABL-profile+rag": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7222222222222222,
+    "diff_vs_ref__attr_char": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.7222222222222222,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.3333333333333333,
+     "ci95": [
+      0.05555555555555555,
+      0.6666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.0,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.16666666666666666,
+     "ci95": [
+      -0.38888888888888884,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.2222222222222222,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": -0.16666666666666666,
+     "ci95": [
+      -0.5555555555555556,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.27777777777777773,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.3333333333333333,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.2222222222222222,
+     "ci95": [
+      -0.4444444444444444,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.5,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.5,
+     "ci95": [
+      -1.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.16666666666666666,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": -0.05555555555555557,
+     "ci95": [
+      -0.22222222222222224,
+      0.1111111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.0,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 4030.3333333333335
+   },
+   "ABL-examples+rag": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.8333333333333334,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.05555555555555557,
+     "ci95": [
+      -0.16666666666666666,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.6666666666666666,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.2777777777777778,
+     "ci95": [
+      0.0,
+      0.6111111111111112
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.1111111111111111,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.27777777777777773,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": -0.11111111111111112,
+     "ci95": [
+      -0.3888888888888889,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.16666666666666666,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.05555555555555556,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.27777777777777773,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.27777777777777773,
+     "ci95": [
+      -0.5,
+      -0.05555555555555556
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.3333333333333333,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.6666666666666667,
+     "ci95": [
+      -1.0,
+      -0.33333333333333337
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.27777777777777773,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.0,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 3217.3333333333335
+   },
+   "ABL-full": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7222222222222222,
+    "diff_vs_ref__attr_char": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.6666666666666666,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.2777777777777778,
+     "ci95": [
+      0.0,
+      0.6111111111111112
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.16666666666666666,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": 0.0,
+     "ci95": [
+      -0.16666666666666666,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.1111111111111111,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": -0.2777777777777778,
+     "ci95": [
+      -0.4444444444444445,
+      -0.1111111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.27777777777777773,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.27777777777777773,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.27777777777777773,
+     "ci95": [
+      -0.5,
+      -0.05555555555555556
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.5,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.5,
+     "ci95": [
+      -1.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.2222222222222222,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.0,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 5569.666666666667
+   }
+  },
+  "google/gemma-4-31b-it": {
+   "ABL-profile": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7222222222222222,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.3333333333333333,
+     "ci95": [
+      0.05555555555555555,
+      0.6666666666666666
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.2222222222222222,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.2222222222222222,
+     "ci95": [
+      0.0,
+      0.5555555555555556
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.27777777777777773,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.05555555555555557,
+     "ci95": [
+      -0.3333333333333334,
+      0.2222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.1111111111111111,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.1111111111111111,
+     "ci95": [
+      0.0,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.5555555555555556,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.4444444444444444,
+     "ci95": [
+      0.1111111111111111,
+      0.7777777777777777
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.27777777777777773,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.611111111111111,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.05555555555555556,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.05555555555555555,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.3333333333333333,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.3888888888888889,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.11111111111111112,
+     "ci95": [
+      -0.11111111111111109,
+      0.27777777777777785
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 3187.5
+   },
+   "ABL-none": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.3888888888888889,
+    "attr_fw": 0.0,
+    "fail_F01_lexical": 0.3333333333333333,
+    "fail_F02_punctuation": 0.0,
+    "fail_F02_syntactic": 0.1111111111111111,
+    "fail_F03_rhetorical": 0.27777777777777773,
+    "fail_F04_discourse": 0.6666666666666666,
+    "fail_F07_historical_orthography": 1.0,
+    "fail_F08_idea_coverage_proxy": 0.1111111111111111,
+    "fail_F11_literal_reproduction": 0.0,
+    "fail_F16_genre_form": 0.0,
+    "fail_F21_formulaic_or_markup": 0.27777777777777773,
+    "input_tokens": 136.94444444444443
+   },
+   "ABL-examples": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.8333333333333334,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.4444444444444445,
+     "ci95": [
+      0.11111111111111112,
+      0.7777777777777778
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.3333333333333333,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.3333333333333333,
+     "ci95": [
+      0.0,
+      0.6666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.1111111111111111,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.2222222222222222,
+     "ci95": [
+      -0.5555555555555557,
+      0.1111111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.3333333333333333,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.27777777777777773,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.5,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.16666666666666666,
+     "ci95": [
+      -0.3888888888888889,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 0.6666666666666666,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": -0.33333333333333337,
+     "ci95": [
+      -0.6666666666666667,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.27777777777777773,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.0,
+      0.38888888888888884
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.05555555555555555,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.27777777777777773,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 9.25185853854297e-18,
+     "ci95": [
+      -0.16666666666666666,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 1738.8333333333333
+   },
+   "ABL-rag": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.6666666666666666,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.27777777777777773,
+     "ci95": [
+      0.1111111111111111,
+      0.4444444444444445
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.3333333333333333,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.3333333333333333,
+     "ci95": [
+      0.05555555555555555,
+      0.6666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.0,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.3333333333333333,
+     "ci95": [
+      -0.6111111111111112,
+      -0.1111111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.1111111111111111,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.0,
+     "ci95": [
+      -0.3333333333333333,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.3333333333333333,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.05555555555555556,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.5555555555555555,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.11111111111111112,
+     "ci95": [
+      -0.22222222222222224,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.2222222222222222,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.1111111111111111,
+     "ci95": [
+      0.0,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.27777777777777773,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 1748.7222222222224
+   },
+   "ABL-profile+examples": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.8333333333333331,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.4444444444444444,
+     "ci95": [
+      0.1111111111111111,
+      0.7777777777777777
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.38888888888888884,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.38888888888888884,
+     "ci95": [
+      0.1111111111111111,
+      0.7222222222222222
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.05555555555555555,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.27777777777777773,
+     "ci95": [
+      -0.611111111111111,
+      -0.05555555555555555
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.0,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": -0.1111111111111111,
+     "ci95": [
+      -0.3333333333333333,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.27777777777777773,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.5555555555555555,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.11111111111111112,
+     "ci95": [
+      -0.22222222222222224,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.1111111111111111,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.3888888888888889,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.11111111111111112,
+     "ci95": [
+      -0.11111111111111109,
+      0.27777777777777785
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 4789.38888888889
+   },
+   "ABL-profile+rag": {
+    "n_generations": 16,
+    "n_cells": 6,
+    "attr_char": 0.7777777777777778,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.3888888888888889,
+     "ci95": [
+      0.1111111111111111,
+      0.7222222222222222
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.27777777777777773,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.27777777777777773,
+     "ci95": [
+      0.05555555555555555,
+      0.611111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.2222222222222222,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.11111111111111109,
+     "ci95": [
+      -0.5555555555555555,
+      0.27777777777777785
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.0,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.2222222222222222,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.11111111111111112,
+     "ci95": [
+      -0.1111111111111111,
+      0.38888888888888884
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.16666666666666666,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.1111111111111111,
+     "ci95": [
+      -0.3333333333333333,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.611111111111111,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.05555555555555556,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.1111111111111111,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.4444444444444445,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.05555555555555555,
+      0.27777777777777785
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 4797.555555555556
+   },
+   "ABL-examples+rag": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.8333333333333334,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.4444444444444445,
+     "ci95": [
+      0.11111111111111112,
+      0.7777777777777778
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.3333333333333333,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.3333333333333333,
+     "ci95": [
+      0.05555555555555555,
+      0.6666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.1111111111111111,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.2222222222222222,
+     "ci95": [
+      -0.5555555555555557,
+      0.1111111111111111
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.1111111111111111,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": 0.0,
+     "ci95": [
+      -0.3333333333333333,
+      0.3333333333333333
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.2222222222222222,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.5,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.16666666666666666,
+     "ci95": [
+      -0.5,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.27777777777777773,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.16666666666666666,
+     "ci95": [
+      0.05555555555555555,
+      0.27777777777777773
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.3333333333333333,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.05555555555555557,
+     "ci95": [
+      -0.1111111111111111,
+      0.22222222222222224
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 3343.6666666666665
+   },
+   "ABL-full": {
+    "n_generations": 18,
+    "n_cells": 6,
+    "attr_char": 0.7777777777777778,
+    "diff_vs_ref__attr_char": {
+     "mean": 0.3888888888888889,
+     "ci95": [
+      0.1111111111111111,
+      0.7222222222222222
+     ],
+     "n_cells": 6
+    },
+    "attr_fw": 0.3888888888888889,
+    "diff_vs_ref__attr_fw": {
+     "mean": 0.3888888888888889,
+     "ci95": [
+      0.05555555555555555,
+      0.7222222222222223
+     ],
+     "n_cells": 6
+    },
+    "fail_F01_lexical": 0.05555555555555555,
+    "diff_vs_ref__fail_F01_lexical": {
+     "mean": -0.27777777777777773,
+     "ci95": [
+      -0.611111111111111,
+      -0.05555555555555555
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_punctuation": 0.05555555555555555,
+    "diff_vs_ref__fail_F02_punctuation": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ],
+     "n_cells": 6
+    },
+    "fail_F02_syntactic": 0.0,
+    "diff_vs_ref__fail_F02_syntactic": {
+     "mean": -0.1111111111111111,
+     "ci95": [
+      -0.3333333333333333,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F03_rhetorical": 0.2222222222222222,
+    "diff_vs_ref__fail_F03_rhetorical": {
+     "mean": -0.05555555555555555,
+     "ci95": [
+      -0.16666666666666666,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F04_discourse": 0.5555555555555555,
+    "diff_vs_ref__fail_F04_discourse": {
+     "mean": -0.11111111111111112,
+     "ci95": [
+      -0.22222222222222224,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F07_historical_orthography": 1.0,
+    "diff_vs_ref__fail_F07_historical_orthography": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 2
+    },
+    "fail_F08_idea_coverage_proxy": 0.2222222222222222,
+    "diff_vs_ref__fail_F08_idea_coverage_proxy": {
+     "mean": 0.11111111111111112,
+     "ci95": [
+      0.0,
+      0.22222222222222224
+     ],
+     "n_cells": 6
+    },
+    "fail_F11_literal_reproduction": 0.0,
+    "diff_vs_ref__fail_F11_literal_reproduction": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F16_genre_form": 0.0,
+    "diff_vs_ref__fail_F16_genre_form": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_cells": 6
+    },
+    "fail_F21_formulaic_or_markup": 0.3888888888888889,
+    "diff_vs_ref__fail_F21_formulaic_or_markup": {
+     "mean": 0.11111111111111112,
+     "ci95": [
+      -0.11111111111111109,
+      0.27777777777777785
+     ],
+     "n_cells": 6
+    },
+    "input_tokens": 6394.0
+   }
+  }
+ }
+}

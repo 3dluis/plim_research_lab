@@ -1,0 +1,5 @@
+comparison,mean_cosine_delta,author
+"within Salomé Ureña (5 blocks, one book)",0.334,salome_urena
+"within Penson (11 tales, one book)",0.527,cesar_nicolas_penson
+within Hostos (3 works),1.09,eugenio_maria_de_hostos
+between authors,1.041,

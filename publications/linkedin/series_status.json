@@ -1,0 +1,219 @@
+{
+ "series": {
+  "es": "El ADN lingüístico humano en la era de la inteligencia artificial",
+  "en": "Human Linguistic DNA in the Age of Artificial Intelligence"
+ },
+ "states": [
+  "PLANNED",
+  "WAITING_FOR_EVIDENCE",
+  "RESEARCH_IN_PROGRESS",
+  "DRAFT_READY",
+  "FIGURES_READY",
+  "SCIENTIFIC_REVIEW",
+  "EDITORIAL_REVIEW",
+  "HUMAN_APPROVAL",
+  "READY_TO_PUBLISH",
+  "PUBLISHED"
+ ],
+ "rule": "PUBLISHED only after explicit confirmation by the researcher; nothing is posted automatically.",
+ "reference_commit": "2401eea",
+ "parts": {
+  "01": {
+   "dir": "01-human-linguistic-identity",
+   "title_es": "El ADN lingüístico humano",
+   "title_en": "Human linguistic DNA",
+   "status": "DRAFT_READY",
+   "chars_es": 2253,
+   "chars_en": 2210,
+   "tasks": [],
+   "experiments": [
+    "catálogo de autores",
+    "manifiesto documental"
+   ],
+   "failure_categories": []
+  },
+  "02": {
+   "dir": "02-how-llms-learn-style",
+   "title_es": "¿Los LLM aprenden nuestro estilo o simplemente lo imitan?",
+   "title_en": "Do LLMs learn our style or merely imitate it?",
+   "status": "DRAFT_READY",
+   "chars_es": 2174,
+   "chars_en": 2032,
+   "tasks": [
+    "TASK-14"
+   ],
+   "experiments": [
+    "EXP-PILOT-OR-PAID-01"
+   ],
+   "failure_categories": [
+    "F11"
+   ]
+  },
+  "03": {
+   "dir": "03-mathematics-of-writing",
+   "title_es": "¿Podemos medir realmente la identidad lingüística?",
+   "title_en": "Can we really measure linguistic identity?",
+   "status": "FIGURES_READY",
+   "chars_es": 2227,
+   "chars_en": 2028,
+   "tasks": [
+    "TASK-01"
+   ],
+   "experiments": [
+    "EXP-GENRE-01 (rasgos)"
+   ],
+   "failure_categories": [
+    "F19"
+   ]
+  },
+  "04": {
+   "dir": "04-author-versus-genre",
+   "title_es": "Cuando una exactitud del 98 % puede resultar engañosa",
+   "title_en": "When 98% accuracy can be misleading",
+   "status": "FIGURES_READY",
+   "chars_es": 2173,
+   "chars_en": 2058,
+   "tasks": [
+    "TASK-01"
+   ],
+   "experiments": [
+    "Fase 2",
+    "EXP-PERM-01",
+    "EXP-GENRE-01"
+   ],
+   "failure_categories": [
+    "F16",
+    "F19"
+   ]
+  },
+  "05": {
+   "dir": "05-linguistic-identity-evolution",
+   "title_es": "Los sesgos invisibles de la identidad lingüística",
+   "title_en": "The invisible biases of linguistic identity",
+   "status": "FIGURES_READY",
+   "chars_es": 2234,
+   "chars_en": 2072,
+   "tasks": [
+    "TASK-07"
+   ],
+   "experiments": [
+    "EXP-ORTHO-01",
+    "EXP-TOPIC-01",
+    "EXP-LAYER-01",
+    "EXP-EDIT-01"
+   ],
+   "failure_categories": [
+    "F17",
+    "F18",
+    "F19"
+   ]
+  },
+  "06": {
+   "dir": "06-first-llm-experiment",
+   "title_es": "¿En qué fallan los grandes modelos de lenguaje?",
+   "title_en": "Where do large language models fail?",
+   "status": "FIGURES_READY",
+   "chars_es": 2139,
+   "chars_en": 2016,
+   "tasks": [
+    "TASK-02",
+    "TASK-03",
+    "TASK-04",
+    "TASK-14"
+   ],
+   "experiments": [
+    "EXP-PILOT-OR-PAID-01",
+    "EXP-PILOT-LOCAL-01"
+   ],
+   "failure_categories": [
+    "F01",
+    "F02",
+    "F04",
+    "F07",
+    "F11",
+    "F14",
+    "F21"
+   ]
+  },
+  "07": {
+   "dir": "07-context-and-personalization",
+   "title_es": "Más información no siempre significa mejores resultados",
+   "title_en": "More information does not always mean better results",
+   "status": "FIGURES_READY",
+   "chars_es": 2088,
+   "chars_en": 2094,
+   "tasks": [
+    "TASK-04",
+    "TASK-08",
+    "TASK-09"
+   ],
+   "experiments": [
+    "EXP-ABL-01",
+    "EXP-DIAG-G5-01 (Gemma 4 31B)",
+    "EXP-CF-01"
+   ],
+   "failure_categories": [
+    "F14",
+    "F15",
+    "F19"
+   ]
+  },
+  "08": {
+   "dir": "08-linguistic-homogenization",
+   "title_es": "¿Está la IA borrando nuestra diversidad lingüística?",
+   "title_en": "Is AI erasing our linguistic diversity?",
+   "status": "FIGURES_READY",
+   "chars_es": 2136,
+   "chars_en": 2019,
+   "tasks": [
+    "TASK-11"
+   ],
+   "experiments": [
+    "EXP-PILOT-OR-PAID-01"
+   ],
+   "failure_categories": [
+    "F09"
+   ]
+  },
+  "09": {
+   "dir": "09-llm-benchmark",
+   "title_es": "No todos los LLM fallan de la misma manera",
+   "title_en": "Not all LLMs fail in the same way",
+   "status": "FIGURES_READY",
+   "chars_es": 2120,
+   "chars_en": 2019,
+   "tasks": [
+    "TASK-02",
+    "TASK-03",
+    "TASK-04",
+    "TASK-12",
+    "TASK-14"
+   ],
+   "experiments": [
+    "EXP-PILOT-OR-PAID-01"
+   ],
+   "failure_categories": [
+    "F07",
+    "F13",
+    "F19",
+    "F21"
+   ]
+  },
+  "10": {
+   "dir": "10-plim-framework",
+   "title_es": "Hacia una inteligencia artificial que preserve nuestra identidad",
+   "title_en": "Towards an AI that preserves our identity",
+   "status": "WAITING_FOR_EVIDENCE",
+   "chars_es": null,
+   "chars_en": null,
+   "tasks": [
+    "TASK-12",
+    "TASK-15"
+   ],
+   "experiments": [
+    "pendientes: mitigaciones (TASK-15), benchmark ampliado"
+   ],
+   "failure_categories": []
+  }
+ }
+}

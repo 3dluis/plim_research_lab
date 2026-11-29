@@ -1,0 +1,49 @@
+{
+ "data": {
+  "kind": "conceptual"
+ },
+ "figures": [
+  {
+   "figure_id": "P10-F1",
+   "part": 10,
+   "lang": "es",
+   "kind": "conceptual",
+   "experiment_id": "",
+   "data_source": "",
+   "data_commit": "2401eea",
+   "model": "",
+   "sample_size": "",
+   "metric": "",
+   "unit": "",
+   "method": "",
+   "limitations": "",
+   "generated_at": "2026-11-29T16:36:58+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/10-plim-framework/infographic.es.png",
+    "publications/linkedin/10-plim-framework/infographic.es.svg"
+   ]
+  },
+  {
+   "figure_id": "P10-F1",
+   "part": 10,
+   "lang": "en",
+   "kind": "conceptual",
+   "experiment_id": "",
+   "data_source": "",
+   "data_commit": "2401eea",
+   "model": "",
+   "sample_size": "",
+   "metric": "",
+   "unit": "",
+   "method": "",
+   "limitations": "",
+   "generated_at": "2026-11-29T16:36:59+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/10-plim-framework/infographic.en.png",
+    "publications/linkedin/10-plim-framework/infographic.en.svg"
+   ]
+  }
+ ]
+}

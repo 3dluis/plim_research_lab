@@ -1,0 +1,142 @@
+{
+ "data": {
+  "rows": [
+   {
+    "group": "ensayo",
+    "author_id": "eugenio_maria_de_hostos",
+    "n_chunks": 201,
+    "sent_len_mean": 30.466280851005532,
+    "punct_semicolon_per_k": 8.589760058410938,
+    "mattr": 0.7560430164244702
+   },
+   {
+    "group": "ensayo",
+    "author_id": "americo_lugo",
+    "n_chunks": 45,
+    "sent_len_mean": 25.321422534238156,
+    "punct_semicolon_per_k": 7.985401913901806,
+    "mattr": 0.7846245989599937
+   },
+   {
+    "group": "ensayo",
+    "author_id": "emiliano_tejera",
+    "n_chunks": 48,
+    "sent_len_mean": 24.742409995213965,
+    "punct_semicolon_per_k": 7.421739338898797,
+    "mattr": 0.7875484838751851
+   },
+   {
+    "group": "narrativa",
+    "author_id": "cesar_nicolas_penson",
+    "n_chunks": 69,
+    "sent_len_mean": 20.439932920097593,
+    "punct_semicolon_per_k": 8.206674203403757,
+    "mattr": 0.8300707767949221
+   },
+   {
+    "group": "narrativa",
+    "author_id": "manuel_de_jesus_galvan",
+    "n_chunks": 154,
+    "sent_len_mean": 29.768332575189856,
+    "punct_semicolon_per_k": 11.274278081526633,
+    "mattr": 0.8379090740090605
+   },
+   {
+    "group": "narrativa",
+    "author_id": "javier_angulo_guridi",
+    "n_chunks": 26,
+    "sent_len_mean": 21.935043179287643,
+    "punct_semicolon_per_k": 14.492965206797013,
+    "mattr": 0.8657747333738599
+   },
+   {
+    "group": "narrativa",
+    "author_id": "ricardo_palma",
+    "n_chunks": 186,
+    "sent_len_mean": 22.234915770396867,
+    "punct_semicolon_per_k": 4.952114667811258,
+    "mattr": 0.8096322103167475
+   },
+   {
+    "group": "poesia",
+    "author_id": "salome_urena",
+    "n_chunks": 52,
+    "sent_len_mean": 11.047442271968057,
+    "punct_semicolon_per_k": 11.582841244742193,
+    "mattr": 0.8302000042799532
+   },
+   {
+    "group": "poesia",
+    "author_id": "jose_joaquin_perez",
+    "n_chunks": 49,
+    "sent_len_mean": 13.638679098088447,
+    "punct_semicolon_per_k": 11.895595850171057,
+    "mattr": 0.8344981487216506
+   },
+   {
+    "group": "poesia",
+    "author_id": "gertrudis_gomez_de_avellaneda",
+    "n_chunks": 40,
+    "sent_len_mean": 8.904867995348038,
+    "punct_semicolon_per_k": 4.643587511362925,
+    "mattr": 0.8324751623712207
+   },
+   {
+    "group": "poesia",
+    "author_id": "jose_gautier_benitez",
+    "n_chunks": 39,
+    "sent_len_mean": 12.937577846861886,
+    "punct_semicolon_per_k": 14.054669094468583,
+    "mattr": 0.8001359227295145
+   }
+  ],
+  "chunk_size_tokens": {
+   "prose": 1000,
+   "verse": 500
+  }
+ },
+ "figures": [
+  {
+   "figure_id": "P03-F1",
+   "part": 3,
+   "lang": "es",
+   "kind": "data",
+   "experiment_id": "EXP-GENRE-01 corpus (features)",
+   "data_source": "datasets/manifests/documents.jsonl; plim.analysis._group_samples",
+   "data_commit": "2401eea",
+   "model": "",
+   "sample_size": "909 chunks, 11 authors",
+   "metric": "mean words per sentence; semicolons per 1,000 words",
+   "unit": "words; count per 1,000 words",
+   "method": "per-chunk features averaged per author",
+   "limitations": "raw OCR punctuation; verse vs prose not comparable",
+   "generated_at": "2026-11-29T16:36:22+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/03-mathematics-of-writing/infographic.es.png",
+    "publications/linkedin/03-mathematics-of-writing/infographic.es.svg"
+   ]
+  },
+  {
+   "figure_id": "P03-F1",
+   "part": 3,
+   "lang": "en",
+   "kind": "data",
+   "experiment_id": "EXP-GENRE-01 corpus (features)",
+   "data_source": "datasets/manifests/documents.jsonl; plim.analysis._group_samples",
+   "data_commit": "2401eea",
+   "model": "",
+   "sample_size": "909 chunks, 11 authors",
+   "metric": "mean words per sentence; semicolons per 1,000 words",
+   "unit": "words; count per 1,000 words",
+   "method": "per-chunk features averaged per author",
+   "limitations": "raw OCR punctuation; verse vs prose not comparable",
+   "generated_at": "2026-11-29T16:36:23+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/03-mathematics-of-writing/infographic.en.png",
+    "publications/linkedin/03-mathematics-of-writing/infographic.en.svg"
+   ]
+  }
+ ]
+}

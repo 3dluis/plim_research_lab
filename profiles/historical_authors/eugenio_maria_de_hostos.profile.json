@@ -1,0 +1,305 @@
+{
+ "author_id": "eugenio_maria_de_hostos",
+ "profile_version": "0.1.0",
+ "created_at": "2026-11-29",
+ "language": "es",
+ "historical_period": "siglo_xix",
+ "genres": [
+  "juridico_politico"
+ ],
+ "lexical_features": {
+  "dis_legomena_ratio": {
+   "mean": 0.0537,
+   "sd": 0.007,
+   "ci95": null
+  },
+  "function_word_ratio": {
+   "mean": 0.4758,
+   "sd": 0.0182,
+   "ci95": null
+  },
+  "hapax_ratio": {
+   "mean": 0.2924,
+   "sd": 0.0329,
+   "ci95": null
+  },
+  "long_word_ratio": {
+   "mean": 0.321,
+   "sd": 0.0223,
+   "ci95": null
+  },
+  "mattr": {
+   "mean": 0.7629,
+   "sd": 0.0209,
+   "ci95": null
+  },
+  "mtld": {
+   "mean": 64.0325,
+   "sd": 10.4853,
+   "ci95": null
+  },
+  "ttr": {
+   "mean": 0.4078,
+   "sd": 0.0305,
+   "ci95": null
+  },
+  "word_len_mean": {
+   "mean": 5.0532,
+   "sd": 0.1601,
+   "ci95": null
+  }
+ },
+ "syntactic_features": {
+  "conn_additive_per_k": {
+   "mean": 1.2802,
+   "sd": 1.2122,
+   "ci95": null
+  },
+  "conn_adversative_per_k": {
+   "mean": 5.0973,
+   "sd": 2.2191,
+   "ci95": null
+  },
+  "conn_causal_per_k": {
+   "mean": 3.5388,
+   "sd": 2.2722,
+   "ci95": null
+  },
+  "conn_consecutive_per_k": {
+   "mean": 0.675,
+   "sd": 0.9198,
+   "ci95": null
+  },
+  "conn_reformulative_per_k": {
+   "mean": 0.3219,
+   "sd": 0.6146,
+   "ci95": null
+  },
+  "conn_temporal_per_k": {
+   "mean": 1.7383,
+   "sd": 1.4447,
+   "ci95": null
+  },
+  "mente_adverbs_per_k": {
+   "mean": 7.0554,
+   "sd": 2.6559,
+   "ci95": null
+  },
+  "pron_1pl_per_k": {
+   "mean": 1.3515,
+   "sd": 1.9189,
+   "ci95": null
+  },
+  "pron_1sg_per_k": {
+   "mean": 0.149,
+   "sd": 0.3912,
+   "ci95": null
+  },
+  "pron_2_per_k": {
+   "mean": 0.0517,
+   "sd": 0.2202,
+   "ci95": null
+  },
+  "pron_3_per_k": {
+   "mean": 107.6544,
+   "sd": 13.0521,
+   "ci95": null
+  },
+  "se_clitic_per_k": {
+   "mean": 10.4983,
+   "sd": 3.6118,
+   "ci95": null
+  },
+  "sent_len_cv": {
+   "mean": 0.778,
+   "sd": 0.1298,
+   "ci95": null
+  },
+  "sent_len_mean": {
+   "mean": 30.886,
+   "sd": 5.3882,
+   "ci95": null
+  },
+  "sent_len_median": {
+   "mean": 26.6096,
+   "sd": 5.9265,
+   "ci95": null
+  },
+  "sent_len_sd": {
+   "mean": 23.9088,
+   "sd": 5.2866,
+   "ci95": null
+  },
+  "sent_long_ratio": {
+   "mean": 0.2973,
+   "sd": 0.0937,
+   "ci95": null
+  },
+  "sent_short_ratio": {
+   "mean": 0.1947,
+   "sd": 0.0767,
+   "ci95": null
+  },
+  "subordinators_per_k": {
+   "mean": 53.2951,
+   "sd": 8.3889,
+   "ci95": null
+  },
+  "subordinators_per_sent": {
+   "mean": 1.6492,
+   "sd": 0.3901,
+   "ci95": null
+  }
+ },
+ "punctuation_features": {
+  "accented_char_ratio": {
+   "mean": 0.0248,
+   "sd": 0.0035,
+   "ci95": null
+  },
+  "commas_per_sent": {
+   "mean": 2.6167,
+   "sd": 0.5686,
+   "ci95": null
+  },
+  "punct_colon_per_k": {
+   "mean": 3.8931,
+   "sd": 2.6271,
+   "ci95": null
+  },
+  "punct_comma_per_k": {
+   "mean": 84.7383,
+   "sd": 11.3947,
+   "ci95": null
+  },
+  "punct_dash_per_k": {
+   "mean": 3.1077,
+   "sd": 3.3939,
+   "ci95": null
+  },
+  "punct_ellipsis_per_k": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "ci95": null
+  },
+  "punct_exclamation_close_per_k": {
+   "mean": 0.1375,
+   "sd": 0.3667,
+   "ci95": null
+  },
+  "punct_exclamation_open_per_k": {
+   "mean": 0.2435,
+   "sd": 0.4874,
+   "ci95": null
+  },
+  "punct_hyphen_per_k": {
+   "mean": 2.4461,
+   "sd": 1.7233,
+   "ci95": null
+  },
+  "punct_parenthesis_per_k": {
+   "mean": 0.4492,
+   "sd": 1.0373,
+   "ci95": null
+  },
+  "punct_period_per_k": {
+   "mean": 29.7653,
+   "sd": 17.1802,
+   "ci95": null
+  },
+  "punct_question_close_per_k": {
+   "mean": 0.6364,
+   "sd": 1.1337,
+   "ci95": null
+  },
+  "punct_question_open_per_k": {
+   "mean": 0.6192,
+   "sd": 1.0819,
+   "ci95": null
+  },
+  "punct_quote_angle_per_k": {
+   "mean": 1.0467,
+   "sd": 1.6905,
+   "ci95": null
+  },
+  "punct_quote_double_per_k": {
+   "mean": 0.2192,
+   "sd": 0.6913,
+   "ci95": null
+  },
+  "punct_semicolon_per_k": {
+   "mean": 6.3891,
+   "sd": 4.1267,
+   "ci95": null
+  },
+  "uppercase_ratio": {
+   "mean": 0.0196,
+   "sd": 0.0076,
+   "ci95": null
+  }
+ },
+ "discursive_features": {
+  "dialogue_dash_lines_ratio": {
+   "mean": 0.0045,
+   "sd": 0.0155,
+   "ci95": null
+  },
+  "exclamations_per_k": {
+   "mean": 0.0171,
+   "sd": 0.1283,
+   "ci95": null
+  },
+  "numbers_per_k": {
+   "mean": 8.2673,
+   "sd": 16.0465,
+   "ci95": null
+  },
+  "para_len_cv": {
+   "mean": 0.9155,
+   "sd": 0.2105,
+   "ci95": null
+  },
+  "para_len_mean": {
+   "mean": 50.5961,
+   "sd": 14.1785,
+   "ci95": null
+  },
+  "para_len_median": {
+   "mean": 39.7368,
+   "sd": 15.5849,
+   "ci95": null
+  },
+  "para_len_sd": {
+   "mean": 45.8639,
+   "sd": 15.2849,
+   "ci95": null
+  },
+  "quotes_per_k": {
+   "mean": 1.2248,
+   "sd": 1.8081,
+   "ci95": null
+  },
+  "rhetorical_questions_per_k": {
+   "mean": 0.4504,
+   "sd": 0.9533,
+   "ci95": null
+  }
+ },
+ "poetic_features": {},
+ "rhetorical_features": {},
+ "style_embeddings": {},
+ "genre_profiles": {},
+ "representative_documents": [
+  "hostos_lecciones_derecho_constitucional_1908_bne"
+ ],
+ "n_chunks": 114,
+ "n_works": 1,
+ "confidence_note": "ci95 = work-grouped bootstrap (1000 resamples); null when fewer than 2 works",
+ "limitations": [
+  "only 1 independent works: confidence intervals are unstable or undefined",
+  "single genre (juridico_politico): profile may encode genre rather than author"
+ ],
+ "evidence": [
+  "computed from 114 train chunks of 1 works"
+ ]
+}

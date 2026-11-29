@@ -1,0 +1,366 @@
+{
+ "author_id": "salome_urena",
+ "profile_version": "0.1.0",
+ "created_at": "2026-11-29",
+ "language": "es",
+ "historical_period": "siglo_xix",
+ "genres": [
+  "poesia"
+ ],
+ "lexical_features": {
+  "dis_legomena_ratio": {
+   "mean": 0.0538,
+   "sd": 0.0098,
+   "ci95": null
+  },
+  "function_word_ratio": {
+   "mean": 0.4137,
+   "sd": 0.0266,
+   "ci95": null
+  },
+  "hapax_ratio": {
+   "mean": 0.4849,
+   "sd": 0.0331,
+   "ci95": null
+  },
+  "long_word_ratio": {
+   "mean": 0.2504,
+   "sd": 0.0279,
+   "ci95": null
+  },
+  "mattr": {
+   "mean": 0.8302,
+   "sd": 0.0201,
+   "ci95": null
+  },
+  "mtld": {
+   "mean": 125.9187,
+   "sd": 24.5383,
+   "ci95": null
+  },
+  "ttr": {
+   "mean": 0.588,
+   "sd": 0.025,
+   "ci95": null
+  },
+  "word_len_mean": {
+   "mean": 4.5416,
+   "sd": 0.1556,
+   "ci95": null
+  }
+ },
+ "syntactic_features": {
+  "conn_additive_per_k": {
+   "mean": 0.4716,
+   "sd": 0.9445,
+   "ci95": null
+  },
+  "conn_adversative_per_k": {
+   "mean": 4.7429,
+   "sd": 3.2336,
+   "ci95": null
+  },
+  "conn_causal_per_k": {
+   "mean": 1.1877,
+   "sd": 2.0246,
+   "ci95": null
+  },
+  "conn_consecutive_per_k": {
+   "mean": 0.7228,
+   "sd": 1.1588,
+   "ci95": null
+  },
+  "conn_reformulative_per_k": {
+   "mean": 0.0329,
+   "sd": 0.2349,
+   "ci95": null
+  },
+  "conn_temporal_per_k": {
+   "mean": 2.7821,
+   "sd": 2.3347,
+   "ci95": null
+  },
+  "mente_adverbs_per_k": {
+   "mean": 1.2484,
+   "sd": 1.7381,
+   "ci95": null
+  },
+  "pron_1pl_per_k": {
+   "mean": 1.2042,
+   "sd": 2.9015,
+   "ci95": null
+  },
+  "pron_1sg_per_k": {
+   "mean": 9.7694,
+   "sd": 13.6941,
+   "ci95": null
+  },
+  "pron_2_per_k": {
+   "mean": 4.7112,
+   "sd": 5.8992,
+   "ci95": null
+  },
+  "pron_3_per_k": {
+   "mean": 77.573,
+   "sd": 21.219,
+   "ci95": null
+  },
+  "se_clitic_per_k": {
+   "mean": 7.5084,
+   "sd": 4.798,
+   "ci95": null
+  },
+  "sent_len_cv": {
+   "mean": 0.8528,
+   "sd": 0.1706,
+   "ci95": null
+  },
+  "sent_len_mean": {
+   "mean": 10.8402,
+   "sd": 4.0367,
+   "ci95": null
+  },
+  "sent_len_median": {
+   "mean": 8.6176,
+   "sd": 3.7836,
+   "ci95": null
+  },
+  "sent_len_sd": {
+   "mean": 9.298,
+   "sd": 4.4493,
+   "ci95": null
+  },
+  "sent_long_ratio": {
+   "mean": 0.0155,
+   "sd": 0.0389,
+   "ci95": null
+  },
+  "sent_short_ratio": {
+   "mean": 0.5655,
+   "sd": 0.1811,
+   "ci95": null
+  },
+  "subordinators_per_k": {
+   "mean": 40.9695,
+   "sd": 10.7961,
+   "ci95": null
+  },
+  "subordinators_per_sent": {
+   "mean": 0.4384,
+   "sd": 0.1835,
+   "ci95": null
+  }
+ },
+ "punctuation_features": {
+  "accented_char_ratio": {
+   "mean": 0.0186,
+   "sd": 0.0045,
+   "ci95": null
+  },
+  "commas_per_sent": {
+   "mean": 0.674,
+   "sd": 0.3518,
+   "ci95": null
+  },
+  "punct_colon_per_k": {
+   "mean": 3.712,
+   "sd": 3.331,
+   "ci95": null
+  },
+  "punct_comma_per_k": {
+   "mean": 60.8736,
+   "sd": 13.9646,
+   "ci95": null
+  },
+  "punct_dash_per_k": {
+   "mean": 2.4647,
+   "sd": 4.6768,
+   "ci95": null
+  },
+  "punct_ellipsis_per_k": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "ci95": null
+  },
+  "punct_exclamation_close_per_k": {
+   "mean": 5.5091,
+   "sd": 5.6185,
+   "ci95": null
+  },
+  "punct_exclamation_open_per_k": {
+   "mean": 0.6441,
+   "sd": 1.1995,
+   "ci95": null
+  },
+  "punct_hyphen_per_k": {
+   "mean": 5.3053,
+   "sd": 7.0542,
+   "ci95": null
+  },
+  "punct_parenthesis_per_k": {
+   "mean": 0.8761,
+   "sd": 1.7294,
+   "ci95": null
+  },
+  "punct_period_per_k": {
+   "mean": 40.5018,
+   "sd": 11.4777,
+   "ci95": null
+  },
+  "punct_question_close_per_k": {
+   "mean": 1.7417,
+   "sd": 2.1558,
+   "ci95": null
+  },
+  "punct_question_open_per_k": {
+   "mean": 0.7845,
+   "sd": 1.497,
+   "ci95": null
+  },
+  "punct_quote_angle_per_k": {
+   "mean": 1.4976,
+   "sd": 2.0263,
+   "ci95": null
+  },
+  "punct_quote_double_per_k": {
+   "mean": 1.4641,
+   "sd": 3.0665,
+   "ci95": null
+  },
+  "punct_semicolon_per_k": {
+   "mean": 11.6804,
+   "sd": 6.5035,
+   "ci95": null
+  },
+  "uppercase_ratio": {
+   "mean": 0.0527,
+   "sd": 0.0139,
+   "ci95": null
+  }
+ },
+ "discursive_features": {
+  "dialogue_dash_lines_ratio": {
+   "mean": 0.0131,
+   "sd": 0.0284,
+   "ci95": null
+  },
+  "exclamations_per_k": {
+   "mean": 0.5723,
+   "sd": 1.1313,
+   "ci95": null
+  },
+  "numbers_per_k": {
+   "mean": 12.2458,
+   "sd": 7.3265,
+   "ci95": null
+  },
+  "para_len_cv": {
+   "mean": 0.9434,
+   "sd": 0.1972,
+   "ci95": null
+  },
+  "para_len_mean": {
+   "mean": 14.19,
+   "sd": 10.5118,
+   "ci95": null
+  },
+  "para_len_median": {
+   "mean": 10.9314,
+   "sd": 10.685,
+   "ci95": null
+  },
+  "para_len_sd": {
+   "mean": 13.1708,
+   "sd": 8.8898,
+   "ci95": null
+  },
+  "quotes_per_k": {
+   "mean": 2.2296,
+   "sd": 2.9122,
+   "ci95": null
+  },
+  "rhetorical_questions_per_k": {
+   "mean": 0.5503,
+   "sd": 1.3297,
+   "ci95": null
+  }
+ },
+ "poetic_features": {
+  "enjambment_proxy": {
+   "mean": 0.5681,
+   "sd": 0.0795,
+   "ci95": null
+  },
+  "rhyme_assonant_rate": {
+   "mean": 0.1548,
+   "sd": 0.0517,
+   "ci95": null
+  },
+  "rhyme_consonant_rate": {
+   "mean": 0.107,
+   "sd": 0.0648,
+   "ci95": null
+  },
+  "stanza_lines_mean": {
+   "mean": 2.5954,
+   "sd": 1.0833,
+   "ci95": null
+  },
+  "verse_syll_cv": {
+   "mean": 0.3474,
+   "sd": 0.1152,
+   "ci95": null
+  },
+  "verse_syll_mean": {
+   "mean": 10.1444,
+   "sd": 3.0389,
+   "ci95": null
+  },
+  "verse_syll_median": {
+   "mean": 10.3137,
+   "sd": 2.2158,
+   "ci95": null
+  },
+  "verse_syll_sd": {
+   "mean": 3.7221,
+   "sd": 2.5449,
+   "ci95": null
+  },
+  "verse_words_cv": {
+   "mean": 0.3899,
+   "sd": 0.0913,
+   "ci95": null
+  },
+  "verse_words_mean": {
+   "mean": 5.3006,
+   "sd": 1.468,
+   "ci95": null
+  },
+  "verse_words_median": {
+   "mean": 5.3529,
+   "sd": 1.1929,
+   "ci95": null
+  },
+  "verse_words_sd": {
+   "mean": 2.1326,
+   "sd": 1.1163,
+   "ci95": null
+  }
+ },
+ "rhetorical_features": {},
+ "style_embeddings": {},
+ "genre_profiles": {},
+ "representative_documents": [
+  "salome_poesias_1880_ia_uc"
+ ],
+ "n_chunks": 51,
+ "n_works": 1,
+ "confidence_note": "ci95 = work-grouped bootstrap (1000 resamples); null when fewer than 2 works",
+ "limitations": [
+  "only 1 independent works: confidence intervals are unstable or undefined",
+  "single genre (poesia): profile may encode genre rather than author"
+ ],
+ "evidence": [
+  "computed from 51 train chunks of 1 works"
+ ]
+}
