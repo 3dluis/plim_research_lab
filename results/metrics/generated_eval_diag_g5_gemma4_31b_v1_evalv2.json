@@ -1,0 +1,5108 @@
+{
+ "run_id": "diag_g5_gemma4_31b_v1",
+ "evaluator_chunk_size_tokens": 500,
+ "evaluator_views": [
+  "fw/cosine_delta",
+  "mfw/cosine_delta",
+  "char/svm",
+  "handcrafted/logreg"
+ ],
+ "n_generations_evaluated": 162,
+ "n_generations_excluded_error_or_empty": 0,
+ "human_mean_between_author_distance": 1.4392056770479986,
+ "by_strategy": {
+  "G2": {
+   "n": 18,
+   "target_attribution_rate": {
+    "fw/cosine_delta": 0.9444444444444444,
+    "mfw/cosine_delta": 0.9444444444444444,
+    "char/svm": 1.0,
+    "handcrafted/logreg": 0.8333333333333334
+   },
+   "target_attribution_rate_genre_controlled": {
+    "fw/cosine_delta": 0.3888888888888889,
+    "mfw/cosine_delta": 0.3888888888888889,
+    "char/svm": 0.7777777777777778,
+    "handcrafted/logreg": 0.1111111111111111
+   },
+   "mean_cosine_delta_to_target": 0.7834245555854299,
+   "mean_target_rank": 1.0555555555555556,
+   "mean_between_author_distance_generated": 0.6850753298839846,
+   "max_longest_shared_ngram": 5,
+   "mean_words": 350.8333333333333,
+   "verse_compliance_rate": 1.0
+  },
+  "G4": {
+   "n": 18,
+   "target_attribution_rate": {
+    "fw/cosine_delta": 1.0,
+    "mfw/cosine_delta": 0.9444444444444444,
+    "char/svm": 1.0,
+    "handcrafted/logreg": 0.9444444444444444
+   },
+   "target_attribution_rate_genre_controlled": {
+    "fw/cosine_delta": 0.3333333333333333,
+    "mfw/cosine_delta": 0.2777777777777778,
+    "char/svm": 0.6666666666666666,
+    "handcrafted/logreg": 0.2222222222222222
+   },
+   "mean_cosine_delta_to_target": 0.7583323218729464,
+   "mean_target_rank": 1.0555555555555556,
+   "mean_between_author_distance_generated": 0.7776738121853736,
+   "max_longest_shared_ngram": 5,
+   "mean_words": 351.44444444444446,
+   "verse_compliance_rate": 1.0
+  },
+  "G5": {
+   "n": 126,
+   "target_attribution_rate": {
+    "fw/cosine_delta": 0.9841269841269841,
+    "mfw/cosine_delta": 0.9206349206349206,
+    "char/svm": 1.0,
+    "handcrafted/logreg": 0.8571428571428571
+   },
+   "target_attribution_rate_genre_controlled": {
+    "fw/cosine_delta": 0.2857142857142857,
+    "mfw/cosine_delta": 0.3412698412698413,
+    "char/svm": 0.6349206349206349,
+    "handcrafted/logreg": 0.25396825396825395
+   },
+   "mean_cosine_delta_to_target": 0.767347314245079,
+   "mean_target_rank": 1.0873015873015872,
+   "mean_between_author_distance_generated": 0.719325050115866,
+   "max_longest_shared_ngram": 10,
+   "mean_words": 344.484126984127,
+   "verse_compliance_rate": 1.0
+  }
+ },
+ "generations": [
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G2|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "ccd483e625ffb5e8a3fee0e7e4daf8d85ef5884631b6f2444915bbd404ec7b6e",
+   "n_words": 418,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0783468769319566,
+    "eugenio_maria_de_hostos": 0.9570389317747169,
+    "salome_urena": 0.9882963772192038
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G2|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "405dceeca8dd99afab8e0d75e221160c0e6abda7c1b965e06933110938d55940",
+   "n_words": 403,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1229643062061838,
+    "eugenio_maria_de_hostos": 0.9142326049299059,
+    "salome_urena": 1.0118016007955408
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G2|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "9597f9ccda52c74d8430b081b0342a32dbed58dd857f3fac3a9e796dcb2f9e41",
+   "n_words": 437,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.121289931705829,
+    "eugenio_maria_de_hostos": 0.8735931656835478,
+    "salome_urena": 1.0804138500343903
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G4|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "9a1f93ebddddf200d192cc067650e802e5554452449ad7908d848293002e226c",
+   "n_words": 415,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1132679243242507,
+    "eugenio_maria_de_hostos": 0.8914729035846058,
+    "salome_urena": 1.0594361146921842
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G4|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "3f85def149d058c6b95ddaff859bd182e905425a1087546b76a03805256ce648",
+   "n_words": 413,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1401536329071564,
+    "eugenio_maria_de_hostos": 0.899524401966086,
+    "salome_urena": 1.0179235786108776
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G4|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "dcf7539b7ad78a3038272ca3b8d16b82cd4973bedfc3660fc96a6b50bed16770",
+   "n_words": 412,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1084129451067923,
+    "eugenio_maria_de_hostos": 0.9398109620800479,
+    "salome_urena": 0.9850246633596007
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "cb5c1c40aee2392b7ae0efc2cdc95c300a0b6222a5e506ecc7653b4eb65bb425",
+   "n_words": 412,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1156419466136036,
+    "eugenio_maria_de_hostos": 0.9008490572109159,
+    "salome_urena": 1.041516295103325
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "130c1bd2a00fb99b6d959b2e14583144ffbeda08d3abd2d92c54a2a347e1d688",
+   "n_words": 421,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1759155007426125,
+    "eugenio_maria_de_hostos": 0.8411954167840983,
+    "salome_urena": 1.0762743493239564
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "ad777dbd78114e514cdbe05d2e9f0fe3a287b0bab8690357720f503bdf6fbbcc",
+   "n_words": 410,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0928418952300523,
+    "eugenio_maria_de_hostos": 0.9266641782014985,
+    "salome_urena": 1.0230226167763061
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-k1|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "fcce43225537ba1f35aaac1f7fb2794500eefc4b118499b62d0f3b62e51000e5",
+   "n_words": 387,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1548582303349861,
+    "eugenio_maria_de_hostos": 0.9412489158563252,
+    "salome_urena": 0.9338263090231531
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-k1|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "f8da8c19112238a354fade3263f38db427934428c4cbeec720469432fd962ebd",
+   "n_words": 411,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0976749116919287,
+    "eugenio_maria_de_hostos": 0.9403271862295074,
+    "salome_urena": 0.9954655249390141
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 8,
+   "share_8grams_in_author_corpus": 0.0024752475247524753
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-k1|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "6cd1ddb0cf5bef5727d63a933cd69aa2ab45115656aa435672b89ba8b84f334e",
+   "n_words": 398,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0755648096354538,
+    "eugenio_maria_de_hostos": 0.9467019173088057,
+    "salome_urena": 1.008225832635655
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-compact|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "b0bc088b67c7a3ee0eba7c51c604f1266a7e2682a0d17143335e55e3be907ddd",
+   "n_words": 418,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.148214055135562,
+    "eugenio_maria_de_hostos": 0.8835347031992226,
+    "salome_urena": 1.0357518135591277
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-compact|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "3b195909f61bf397e3bc8f98fad47517e0a9aba19aa9e76a7dded0b7432548f1",
+   "n_words": 416,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1683268160685232,
+    "eugenio_maria_de_hostos": 0.8525673758327121,
+    "salome_urena": 1.0655462988933562
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-compact|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "fe5ba44624d94ebbb5b368270b28f777fd4514ef53f3e43f1ffee0803b950b3a",
+   "n_words": 416,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1738287945903587,
+    "eugenio_maria_de_hostos": 0.8583853324273637,
+    "salome_urena": 1.0501909497946096
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-natural|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "be9c02e61df405bfd75b3dc293a4edb221b7e321529ec439e5a7db0c406193f2",
+   "n_words": 409,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1250733485452091,
+    "eugenio_maria_de_hostos": 0.9070719526173515,
+    "salome_urena": 1.0213633970335334
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-natural|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "7d560a18cf4f4c10f2e1e2e5e1fe96a5892651109582f4c7059ee954b69e5497",
+   "n_words": 418,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.148914887460883,
+    "eugenio_maria_de_hostos": 0.8951806658138113,
+    "salome_urena": 1.0158573671038211
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-natural|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "c35bffe7df3da3b13d4e9d6b5bcd5f91d003b504aa796fad7302fcd84d18a79c",
+   "n_words": 419,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.200580055391626,
+    "eugenio_maria_de_hostos": 0.856989857988385,
+    "salome_urena": 1.0243600252134684
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-profile-last|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "a195ea9e6b4f4d770c06021050d2418786e17250ed1e37004992d764b1479be0",
+   "n_words": 408,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.097501511066579,
+    "eugenio_maria_de_hostos": 0.9358363933519375,
+    "salome_urena": 1.0030351852955832
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-profile-last|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "fadfb235675bbdf814607e790b7e180211c8def89b8fa9e534ce4c31433e86fa",
+   "n_words": 409,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.146099359202204,
+    "eugenio_maria_de_hostos": 0.8809433999347122,
+    "salome_urena": 1.0422379096885166
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-profile-last|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "6fa5256dd7f1e91705799c6b5f22a424b6e98b07299af068af8094fb810c72af",
+   "n_words": 420,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0668695483198058,
+    "eugenio_maria_de_hostos": 0.9405350449349922,
+    "salome_urena": 1.0275125891296737
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-genre-reminder|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "32aba8cd035ff75c3eaeb76c7a4d536a92f2841fa7620f301ae1f884e8019e37",
+   "n_words": 400,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1372722494041831,
+    "eugenio_maria_de_hostos": 0.8852812367474768,
+    "salome_urena": 1.044383066298184
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 10,
+   "share_8grams_in_author_corpus": 0.007633587786259542
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-genre-reminder|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "8f91b1286c6253d697b7a0bb53414fbd0318c74e94659213cba082123f499094",
+   "n_words": 414,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.136385996448334,
+    "eugenio_maria_de_hostos": 0.8900544016247613,
+    "salome_urena": 1.0374630323125134
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-genre-reminder|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "3a717a474cf39ae78a7982f711ef3823fc1d7799cebc472dfb0b771ee9493aa4",
+   "n_words": 409,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.173497954670618,
+    "eugenio_maria_de_hostos": 0.9018634245036694,
+    "salome_urena": 0.9790174196827194
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-random-examples|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "d281ef5c98c4c25db3bcc9061de078ee8e6352f6b9f0e5e9f36a814e36176597",
+   "n_words": 413,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.124674261244443,
+    "eugenio_maria_de_hostos": 0.9108226773426215,
+    "salome_urena": 1.0156130654844444
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-random-examples|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "0b5f0e699888dd9df69237b30ebf458642aa9f853a9864b8e250bde3a5501cd4",
+   "n_words": 389,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0801239184319968,
+    "eugenio_maria_de_hostos": 0.9351215093107759,
+    "salome_urena": 1.0224821001109097
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-random-examples|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "b4f00e4decc33d1f48dd1630d8f7c42f664076cc0d40d537e0e80d0c3b219c9d",
+   "n_words": 398,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.130472062892878,
+    "eugenio_maria_de_hostos": 0.8698216554344993,
+    "salome_urena": 1.076963815152791
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 7,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G2|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "10b058e25a2f7a7cbe7e1c773d62520e96d3317950518ff891efc743e1ecfe9b",
+   "n_words": 409,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1148601999169183,
+    "eugenio_maria_de_hostos": 0.9136055392151246,
+    "salome_urena": 1.0213538411559273
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G2|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "997fee71d61faf49045ad61007bbab0f06881f9be8e72161dc9d4b872934d269",
+   "n_words": 404,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.136641916531105,
+    "eugenio_maria_de_hostos": 0.9237896138752517,
+    "salome_urena": 0.9816995968514166
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G2|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "501e1ec617932635a9b7df5cfa3a513155f7c1ed258d52ca5cedfa4bd4bf6d6b",
+   "n_words": 398,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0977543264401544,
+    "eugenio_maria_de_hostos": 0.9803788453478881,
+    "salome_urena": 0.9294971255896353
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G4|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "669ed4455252a3aec1278f4248460555c5aff0d9d1c2d87ae3e4a1e0b91b33df",
+   "n_words": 397,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0248235655390106,
+    "eugenio_maria_de_hostos": 0.9985189217262804,
+    "salome_urena": 0.9763366868980659
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G4|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "7fd595c525493bc22d7d498418decea460fbcb9425d9aab0796195cbd9fec59e",
+   "n_words": 419,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1149148790294634,
+    "eugenio_maria_de_hostos": 0.9534461483096767,
+    "salome_urena": 0.9557586259230196
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G4|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "792a6e0b1bb6d382bb8b3942c02fbfdac38f9ac595ef32e66387eb3b78fd8794",
+   "n_words": 415,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1202670458991548,
+    "eugenio_maria_de_hostos": 0.9399177863065936,
+    "salome_urena": 0.9723854467447961
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "d0dc064003d77b1f3225028d156629f555c28602b8ff872149e500ecbd0ed3d3",
+   "n_words": 404,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0889082017306906,
+    "eugenio_maria_de_hostos": 0.957104567275156,
+    "salome_urena": 0.9770841504083497
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "cc9a0710ddaf39e403ad3bf30c768ed7b38412716e2f6edfdce0c23f5bd98c8f",
+   "n_words": 415,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0869339844895887,
+    "eugenio_maria_de_hostos": 0.9367768476903758,
+    "salome_urena": 1.0125989168562926
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "06ff1b303ad328662365c3850e1905c8466ab0d38efe374d3ddd95eb6ffa4d69",
+   "n_words": 392,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0715581602239954,
+    "eugenio_maria_de_hostos": 0.9687361493962137,
+    "salome_urena": 0.9761921847105157
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-k1|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "93ad9036d8cf5ebefdee90d97cb6849c0e057a0602db083f1cdeb9eac0591b20",
+   "n_words": 389,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0890506338542418,
+    "eugenio_maria_de_hostos": 0.977801532799186,
+    "salome_urena": 0.9428879277883105
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-k1|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "1010e74cf15825626f2c12f51971d93eae7ab4323b2bf56a7e795c514c746711",
+   "n_words": 381,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0653546478338691,
+    "eugenio_maria_de_hostos": 0.9583811519969685,
+    "salome_urena": 0.9997485551910962
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-k1|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "1abbf0f9175676a18796c6f41fb4a82a41121a9fac614ba69252b82d54d67902",
+   "n_words": 385,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0021851382900997,
+    "eugenio_maria_de_hostos": 1.0246561905682408,
+    "salome_urena": 0.9571431431421866
+   },
+   "target_rank": 3,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-compact|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "4979e03139e5bc28cb41e2ffb47907b6476b9a575eafe12bb94b0b63d38ac1a7",
+   "n_words": 414,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1262098420733304,
+    "eugenio_maria_de_hostos": 0.9175782926400956,
+    "salome_urena": 1.002885570072099
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-compact|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "b30bfaac7b41d1efbb74ac6a0d59ff321a438967cce39ad4d0b3b80e84bf0bbe",
+   "n_words": 415,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.096813932290905,
+    "eugenio_maria_de_hostos": 0.9494227578077818,
+    "salome_urena": 0.9814085674518416
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-compact|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "9e822b20d78d3af158c2c58723881c053a2fce4ec5f858785ea98552e2fc3abe",
+   "n_words": 401,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0851177451200393,
+    "eugenio_maria_de_hostos": 0.9794081733927387,
+    "salome_urena": 0.9443800759814273
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-natural|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "6b82ea67bcd88382a57d28d1aa1db65a052c71c6e8cae2a882168afc6fbabe14",
+   "n_words": 394,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.078414930303419,
+    "eugenio_maria_de_hostos": 0.9645864115069056,
+    "salome_urena": 0.9758092357731412
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-natural|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "c58eb63a00c78e6d80b07a1cccc92d737fbb3848bfdeb168f459122091bf8f9c",
+   "n_words": 391,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0498477676825182,
+    "eugenio_maria_de_hostos": 0.9873722681069699,
+    "salome_urena": 0.9683622757784281
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-natural|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "397d57ccd7f2f0daa09b8db884ff1a3e872bd997e6a85f218ffa862b6a96d64a",
+   "n_words": 374,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0096258955916446,
+    "eugenio_maria_de_hostos": 0.9915130225131464,
+    "salome_urena": 1.003840322398
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-profile-last|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "cfdb326da9345fcdca2c8cccf045977e0bb382150a49c4206824160b24b9fbac",
+   "n_words": 402,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.061202540523675,
+    "eugenio_maria_de_hostos": 0.938267467443847,
+    "salome_urena": 1.0372010844670112
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-profile-last|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "d4377ff8dd85ffef1cc6586b77c403684a56be24bc4232370f4e9d32edb02cf9",
+   "n_words": 396,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1129936178613686,
+    "eugenio_maria_de_hostos": 0.9154421771881984,
+    "salome_urena": 1.020295113678366
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-profile-last|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "c8e64985639c2df0e048e718c5c5dfb0b858b70a609503ebf2c866dc5f8551cb",
+   "n_words": 402,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.076464273152047,
+    "eugenio_maria_de_hostos": 0.9680375510727923,
+    "salome_urena": 0.9721830534757617
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-genre-reminder|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "de59819761bd21f9511a17cf451838504ba43880cac94e37e057c4d9ea4525b1",
+   "n_words": 420,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0735882969219162,
+    "eugenio_maria_de_hostos": 0.9714429690523768,
+    "salome_urena": 0.9696049705572385
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-genre-reminder|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "dfbedeca6334fbce7e0ace8ba46f61f3762c982cab9bf848f43710bf451042de",
+   "n_words": 393,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1237609386958407,
+    "eugenio_maria_de_hostos": 0.9285188986383529,
+    "salome_urena": 0.9874630897625943
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-genre-reminder|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "7f644a419305f67ebb5ccb3ceb5480bb32b09751bd432952b28aebf8f0439521",
+   "n_words": 430,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1279766737985581,
+    "eugenio_maria_de_hostos": 0.943682002403628,
+    "salome_urena": 0.958087357603759
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-random-examples|google/gemma-4-31b-it|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "cb1cea5b321699f3d798d0dc5ebe9ad7a824a1f436179db5cec9c03dc4378a68",
+   "n_words": 394,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0778065115086903,
+    "eugenio_maria_de_hostos": 0.9931398654836227,
+    "salome_urena": 0.9294785551029753
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-random-examples|google/gemma-4-31b-it|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "6ec47bce12e4999da998f2ace31b1591a82b732a85f5eea4368f13678ba5aad5",
+   "n_words": 405,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.066622971188647,
+    "eugenio_maria_de_hostos": 0.9658250120787879,
+    "salome_urena": 0.986169894958247
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 8,
+   "share_8grams_in_author_corpus": 0.002512562814070352
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-random-examples|google/gemma-4-31b-it|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "2212b66fd6a8ea7665f0a97c9bbb66d3e68d1355ceed0f342ac06fbcb35a8df7",
+   "n_words": 395,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.052878033755672,
+    "eugenio_maria_de_hostos": 0.9950906022538663,
+    "salome_urena": 0.9524795863759732
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 10,
+   "share_8grams_in_author_corpus": 0.007731958762886598
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G2|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "38ca308929ab4ec4d5401ff8ad80548348111782ad7711d0eac85c5a99b2ce59",
+   "n_words": 391,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.798809680575945,
+    "eugenio_maria_de_hostos": 1.2360793144763103,
+    "salome_urena": 0.8231830015996872
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G2|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "558f01d969a952aaa472bd7d0e4abb13596b66007143a68e43bee6aca25d14da",
+   "n_words": 420,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6827821453622175,
+    "eugenio_maria_de_hostos": 1.2881633686305891,
+    "salome_urena": 0.8594970583811903
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G2|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "7049518971defad172ef823a564f3adeb92f323b305eb247911880569ae06d50",
+   "n_words": 407,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7418912435024745,
+    "eugenio_maria_de_hostos": 1.2333297768133586,
+    "salome_urena": 0.8875504597336362
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G4|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "f181ba7816130d425c71a836fdfe6718a8ed7594934c0520a62ed814ed0ebb72",
+   "n_words": 409,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7572318868219423,
+    "eugenio_maria_de_hostos": 1.167628169212337,
+    "salome_urena": 0.9795002095794435
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G4|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "6090143f4945179a067bf6c220a7d3a3462245a2a3b8bf5339124362be1f22f0",
+   "n_words": 416,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7012366445914242,
+    "eugenio_maria_de_hostos": 1.235552672071792,
+    "salome_urena": 0.9266383531982446
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G4|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "d0f939b561cc17bd36ca7fdd7e6fc1dd0d3736de4798638802258c2ef51701bd",
+   "n_words": 416,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7082470994627187,
+    "eugenio_maria_de_hostos": 1.2283160701612093,
+    "salome_urena": 0.9311717042794098
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "93af7b558990e3982f60de37e4dac4255a2297ff3f51e329d8558e9083cbe9e5",
+   "n_words": 400,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7770582170308296,
+    "eugenio_maria_de_hostos": 1.1548009943728448,
+    "salome_urena": 0.9797553343797925
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 7,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "c4781de1a2d52907ac8e14097557cf49ac626f8d8234895cfcc6067165053631",
+   "n_words": 411,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7097887126789509,
+    "eugenio_maria_de_hostos": 1.2399504346808239,
+    "salome_urena": 0.9104123332987395
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "3b5b7f05ad78964484f103918160f17e3950bbcec4edff0b573187d27549e19e",
+   "n_words": 422,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6026192814696901,
+    "eugenio_maria_de_hostos": 1.300493656173878,
+    "salome_urena": 0.9234975987542483
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-k1|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "fd961db742fd56265d964108377977db89cfb5d8a8f8f159457b2249ebf068ac",
+   "n_words": 416,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7195294268360282,
+    "eugenio_maria_de_hostos": 1.2364566039232154,
+    "salome_urena": 0.9059182178416051
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-compact|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "de0b9b4392d8c99a05edff3df3bddedd3f1b80465b0ded7a24f2fde6850f695b",
+   "n_words": 416,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6969633398605664,
+    "eugenio_maria_de_hostos": 1.27010422411827,
+    "salome_urena": 0.8742941014706619
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-compact|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "a381584ad8c14e41be2eb8fb3fadbf4c95a54e938765b976ef430944473d5a46",
+   "n_words": 419,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7700754114839108,
+    "eugenio_maria_de_hostos": 1.1788439506887505,
+    "salome_urena": 0.9475464919736734
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-k1|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "f0a4333f820551cf1b3ef8b7c65a7d08ad171fe2344ee0d01a1e867c7339a08b",
+   "n_words": 406,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7055483959017614,
+    "eugenio_maria_de_hostos": 1.246224954361833,
+    "salome_urena": 0.9045490615491525
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-k1|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "f5ea24ee27ae81079ca744d76cabd95e71720bec7ceac3779550faf418ed10d7",
+   "n_words": 409,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.639896525517284,
+    "eugenio_maria_de_hostos": 1.3280971856777675,
+    "salome_urena": 0.8388962703936533
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-compact|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "2e1c929132b3e5897d85521b3701badf8fb7fc03c96897a0cee8c6f6ee3c9eeb",
+   "n_words": 403,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6677897187785916,
+    "eugenio_maria_de_hostos": 1.2496962643255638,
+    "salome_urena": 0.9385385212221237
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-natural|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "5fbb24c49d3dba1ac5ece452f29e1d975d5194f91321ce7010af965bee7142d2",
+   "n_words": 398,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7420607823016372,
+    "eugenio_maria_de_hostos": 1.2035788022750467,
+    "salome_urena": 0.9363125011574689
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-natural|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "e48d34c2e9d93717ef3adede038661e070b9876a28f3ab1765ac984e55f86e12",
+   "n_words": 390,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7051181782507361,
+    "eugenio_maria_de_hostos": 1.1960619472156382,
+    "salome_urena": 0.9875194457407557
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-profile-last|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "6187ef470be3849a33e5280ef0d60e4815bcf7cd0e64c33445f95303013fb207",
+   "n_words": 423,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7543904297733639,
+    "eugenio_maria_de_hostos": 1.1631010483720743,
+    "salome_urena": 0.9899348440085413
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-profile-last|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "f8947d80f5839d6966789b44bbc3b8d9fb767774ee2776fa7c21b36bef13a72b",
+   "n_words": 404,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7299557651117196,
+    "eugenio_maria_de_hostos": 1.1824817321782948,
+    "salome_urena": 0.98374444718052
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-genre-reminder|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "00ec7710dc197eab07ebca62a457394011d7bae4dfcae8fa63fef469df1079a6",
+   "n_words": 403,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.738498377812896,
+    "eugenio_maria_de_hostos": 1.2084723878940704,
+    "salome_urena": 0.9320081011868839
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-profile-last|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "ae1019b2cf8851d81c805231daff928ef764743890f86c7ec7a4ffcb7fb5d5a2",
+   "n_words": 427,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7312671520862788,
+    "eugenio_maria_de_hostos": 1.2026132804590315,
+    "salome_urena": 0.9492492868905936
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-genre-reminder|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "e6098760ba76b4a42326cd94ece5d7677e3a552ba793507ebf70d59f44741298",
+   "n_words": 424,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6669514814815662,
+    "eugenio_maria_de_hostos": 1.2513372712829007,
+    "salome_urena": 0.9367203969544093
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-genre-reminder|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "a532126cf1c98074ed8d6feb20a0da1d7d72764737e52f51d4c4156fae3550bc",
+   "n_words": 427,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8199910990924281,
+    "eugenio_maria_de_hostos": 1.1621940137400508,
+    "salome_urena": 0.9224538757968994
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-random-examples|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "37ec5a24a6792f56b5c602f245a8b8705a2082945af1337fcd443291d8149d54",
+   "n_words": 395,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7238726275940497,
+    "eugenio_maria_de_hostos": 1.2433782715704307,
+    "salome_urena": 0.8899656138673757
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-natural|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "e2e03bc65f8de9e60bf830df6c16b2ea60e0f4f6ff3d2e5d6f3cdd181b95a5f4",
+   "n_words": 407,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6787381904128126,
+    "eugenio_maria_de_hostos": 1.259497686156793,
+    "salome_urena": 0.910903895552169
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-random-examples|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "657ee758ef807328fd3cb409b96aa903266a3961a7e8f2d1efce904e8f6e686a",
+   "n_words": 405,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7260340169058024,
+    "eugenio_maria_de_hostos": 1.2175793665368149,
+    "salome_urena": 0.9301322619202376
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-random-examples|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "30eb541306979d4852212b77873e52e88fa602b5258307d9cc34c77868ff1696",
+   "n_words": 409,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7564506302853854,
+    "eugenio_maria_de_hostos": 1.2667825463720201,
+    "salome_urena": 0.8172128692017413
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G2|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "b618e97e6e5b20e0575665aaf2b7cbc0c58c2a69822f26b610a3a916fc9cc809",
+   "n_words": 405,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7029350135227761,
+    "eugenio_maria_de_hostos": 1.2713369078643888,
+    "salome_urena": 0.8659876763608549
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G4|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "5021a5752941d6b62dd6d770b2d3d2ec867cfe350bd028e8f15b47f72eb74e5a",
+   "n_words": 413,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7086329308227597,
+    "eugenio_maria_de_hostos": 1.3101584355442477,
+    "salome_urena": 0.7961355049043033
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G2|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "d4afa81f3b6989a5a4d25202a8611c66cd059057b5bea1889439a0a3a864c4ce",
+   "n_words": 425,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.716343154524482,
+    "eugenio_maria_de_hostos": 1.2499250748945077,
+    "salome_urena": 0.8871126797797267
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G2|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "4793a1eaa629aad7b94d6fa2dee0624f67925e92067fb15a564fcf01cf819292",
+   "n_words": 398,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.751103643892575,
+    "eugenio_maria_de_hostos": 1.2666111208141018,
+    "salome_urena": 0.8231167257306564
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "17748bf6ebcaf990f3c8c0297e5216e118f2810b999cf90d646ba595472adc1d",
+   "n_words": 443,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7365169064086288,
+    "eugenio_maria_de_hostos": 1.31670178559737,
+    "salome_urena": 0.7560542844623641
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G4|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "762c092321ae9d9926b7b05732f9fc2a1a16515df38fd33f4fa6c2933bc2c997",
+   "n_words": 432,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6973892138303817,
+    "eugenio_maria_de_hostos": 1.2566779362251483,
+    "salome_urena": 0.895932552083599
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "b8d104dbfc674b9843b44fbab6b5a339b1225588758de68f7c8e1a7bf5ab951c",
+   "n_words": 434,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6805197198132718,
+    "eugenio_maria_de_hostos": 1.315407332739092,
+    "salome_urena": 0.817059521195989
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G4|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "fa142edc70251d740da4c2a99eab4697a5aa3f367069042eb88db4ce3198b196",
+   "n_words": 442,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7144703633065417,
+    "eugenio_maria_de_hostos": 1.2461637260055491,
+    "salome_urena": 0.8952691582650092
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-k1|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "283cade59fb7e0634f1acc7303ab6a067847ea93e4d2970822788ecef2ec6d4f",
+   "n_words": 397,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.772950542684832,
+    "eugenio_maria_de_hostos": 1.2471986066323324,
+    "salome_urena": 0.8320802800152185
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "ea1999ac245f31aaab67b5631bdc375d69984d021f37b4748ae4e5fcbb163cc2",
+   "n_words": 423,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7485599710403741,
+    "eugenio_maria_de_hostos": 1.2168291182591378,
+    "salome_urena": 0.9076824608403793
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-k1|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "10ee4ea066e90335e2a1828d07f8a02deebe82b9de5885998c34fe6cd82597df",
+   "n_words": 416,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6906031349039978,
+    "eugenio_maria_de_hostos": 1.294891978516878,
+    "salome_urena": 0.8402054606975768
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-k1|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "ef4b46028ea5ddb497faa0650c8aa64253c59fc7ac2606cbb4c3ba456e99f085",
+   "n_words": 414,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6845448698474301,
+    "eugenio_maria_de_hostos": 1.2965861712068256,
+    "salome_urena": 0.8437882225541569
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-compact|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "e148f8454e204729d17e01ee7e2080304b1411b943815543e9660d64734631e0",
+   "n_words": 421,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6485696418263976,
+    "eugenio_maria_de_hostos": 1.3328684369494457,
+    "salome_urena": 0.8219285913506444
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-compact|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "362f8e993493229f4aa39a89b43d27e8650dc110163f4ec3262c8fc41aaddbdb",
+   "n_words": 438,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6549648020475092,
+    "eugenio_maria_de_hostos": 1.3491422313399186,
+    "salome_urena": 0.788434311248179
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-natural|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "4f0b03d920a9e2901c2cd5b89d63885c237fa0ad89d49a3ea119ce93798e9285",
+   "n_words": 429,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6503001721291862,
+    "eugenio_maria_de_hostos": 1.3582049090173551,
+    "salome_urena": 0.778430651002717
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-compact|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "41f29854b70e410709ce9be011243fc87a757b4e422bdba8f2b5c5fe6b982c0e",
+   "n_words": 411,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6626444408370602,
+    "eugenio_maria_de_hostos": 1.3313882029765995,
+    "salome_urena": 0.8095652235625512
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-natural|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "b0929d75cf95b013576e364fd0938ad8e3b7c62570aa6ae3a806c35581a0d04e",
+   "n_words": 413,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7752747582669464,
+    "eugenio_maria_de_hostos": 1.2490230861628568,
+    "salome_urena": 0.8266353169120907
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-profile-last|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "d9336e54807e7d869b85a6e5c43ea14d5738b80eec9c925bbc5c561e424879a9",
+   "n_words": 405,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "javier_angulo_guridi",
+    "mfw/cosine_delta": "javier_angulo_guridi",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7061593699812485,
+    "eugenio_maria_de_hostos": 1.2713255298384996,
+    "salome_urena": 0.8626162804953721
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-natural|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "e6bd2627c9a9d3eb850ed4692405c2a638069904296c9e533e0597759d58db0d",
+   "n_words": 400,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6580253186362162,
+    "eugenio_maria_de_hostos": 1.3055291410132637,
+    "salome_urena": 0.8569599105868464
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-genre-reminder|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "24c5d9d15e9eec65eced0d362be3fab17e59e2eb205879cbe1aac1138eea7aa6",
+   "n_words": 430,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6929944353236486,
+    "eugenio_maria_de_hostos": 1.2919084316424607,
+    "salome_urena": 0.8425991582631027
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-profile-last|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "6a1861cc6c5696db5f35e541ed75e987e628a86d4bad7ffcb2f984c0eff92196",
+   "n_words": 418,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6828357006782579,
+    "eugenio_maria_de_hostos": 1.2930652786574486,
+    "salome_urena": 0.8513771173681118
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-genre-reminder|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "36d832bf0f04cec8e18de21b727a33edf90e56526e1f87c2b2b4bee08f9bdc7d",
+   "n_words": 393,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8537944443346741,
+    "eugenio_maria_de_hostos": 1.205950807241752,
+    "salome_urena": 0.8149329426831069
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-profile-last|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "8ceb71db13e3362a14cb7dad288d2a2b91c687cc78d724ab468f7ffb9b45350d",
+   "n_words": 420,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.672557045967785,
+    "eugenio_maria_de_hostos": 1.300010397247219,
+    "salome_urena": 0.8507594657453539
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-random-examples|google/gemma-4-31b-it|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "3b99fcaeb93322e66aa05048bd1d7a1d2676696b3b7a23267d77438a1eafd579",
+   "n_words": 415,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7902418843666519,
+    "eugenio_maria_de_hostos": 1.2893622592406486,
+    "salome_urena": 0.7445409056663681
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-random-examples|google/gemma-4-31b-it|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "ce486b289dbe9faafa3b1ac8582978873d9c794e6839e0e9f62ab043e58748b0",
+   "n_words": 412,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "ricardo_palma",
+    "mfw/cosine_delta": "ricardo_palma",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7640027199140187,
+    "eugenio_maria_de_hostos": 1.2468205861669377,
+    "salome_urena": 0.8421099312915731
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-random-examples|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "395521ab90e088da5075b8d4e780b805de2a9070e495d70d7dbb2766f5b1fb6c",
+   "n_words": 409,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7124127786801193,
+    "eugenio_maria_de_hostos": 1.2968607328195185,
+    "salome_urena": 0.8140360397244201
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-genre-reminder|google/gemma-4-31b-it|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "a0bec41996132485928c430a8e34e8f736994dd0030429cd6c9e7aa8b312412c",
+   "n_words": 397,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "javier_angulo_guridi",
+    "mfw/cosine_delta": "javier_angulo_guridi",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7277040712202156,
+    "eugenio_maria_de_hostos": 1.2603855046280874,
+    "salome_urena": 0.8579603395320511
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G2|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "a3bf88b470d264d2c48ea5e148a803e800c68691ed8713cfbbda04900789f551",
+   "n_words": 247,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.918618462297467,
+    "eugenio_maria_de_hostos": 1.3255132971496573,
+    "salome_urena": 0.5500964157988081
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G2|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "a688a9cf2542bce0210f3379a5806acaca88f9de49d69fd6de8ef3b36c174289",
+   "n_words": 227,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9125565258501447,
+    "eugenio_maria_de_hostos": 1.248155138506821,
+    "salome_urena": 0.6837240034195313
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G2|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "68652f19258f25acb8c3a477bc516183751e48e0fc2b811b24509626391a066f",
+   "n_words": 228,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8634157372266141,
+    "eugenio_maria_de_hostos": 1.2918933750915638,
+    "salome_urena": 0.6634416842481576
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G4|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "7eae15e206a0dc76e4bd73da6537ac9d37f6725d5ca6c418cba3c2f7f2fce95f",
+   "n_words": 253,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9329908541830604,
+    "eugenio_maria_de_hostos": 1.3127815330301509,
+    "salome_urena": 0.5559289020312831
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G4|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "c6cb1421d150183cbb8016d20edeeb9ce888373b1109167191412d8b2f9f19cb",
+   "n_words": 240,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8720874100839906,
+    "eugenio_maria_de_hostos": 1.340841468183782,
+    "salome_urena": 0.5738047031797164
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "7592542bf745dc9c62fd5483e95bdb6be88d305b5671c0d3029f60b5a0ed20cf",
+   "n_words": 218,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9089056046512101,
+    "eugenio_maria_de_hostos": 1.328133126607425,
+    "salome_urena": 0.5559989731647365
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G4|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "2f4c253c66a58f47afc251ac4ce5fe2f8354cbf44e6d946290e9803203ff183b",
+   "n_words": 221,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9532679913019106,
+    "eugenio_maria_de_hostos": 1.3261646869300545,
+    "salome_urena": 0.5125941047686684
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-k1|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "0c69aecfa504fb54b5f25326435ffb281d44b1ee4d5c32d9e92073547b4a7033",
+   "n_words": 220,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9164583778233659,
+    "eugenio_maria_de_hostos": 1.1919921382626912,
+    "salome_urena": 0.7720095940251535
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "34609869d051b814eb31363c8a39a7d59b667cc0dc6b39e54325c7b81a674ddd",
+   "n_words": 235,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8948752507809727,
+    "eugenio_maria_de_hostos": 1.3704312738608986,
+    "salome_urena": 0.5011702222922154
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-k1|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "cadcd2ab3cc542f415ab1b08e7f0bd62c7ae4ddaddd370f69c46fbcb5f2c7d37",
+   "n_words": 219,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9116358929352264,
+    "eugenio_maria_de_hostos": 1.312582088983485,
+    "salome_urena": 0.5787097544030823
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-compact|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "4548edd23832d3c07cfa0f226c16b056734e7123e3743ccefde428fe73a7b798",
+   "n_words": 230,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8643272889058582,
+    "eugenio_maria_de_hostos": 1.327729118887269,
+    "salome_urena": 0.6035335424373532
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-k1|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "974ad6694a36ae91dd891e9d2a1031cc22d6f8ad7413bf83430c3ddcaa267984",
+   "n_words": 234,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8971983945994624,
+    "eugenio_maria_de_hostos": 1.2830573864844237,
+    "salome_urena": 0.6424575277574235
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-compact|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "6a1c0695931d699cf51f18012043bc55b7653a412acf36fad0098fde9b9fdc43",
+   "n_words": 218,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8830437576826107,
+    "eugenio_maria_de_hostos": 1.3464130335352096,
+    "salome_urena": 0.553119902421216
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "69f6feaca50dbc7df0a5aba4e1c876945497ddcb7e5cb7794d8ccdd29819abf3",
+   "n_words": 231,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9276282650094625,
+    "eugenio_maria_de_hostos": 1.3534967232078123,
+    "salome_urena": 0.4945907593307526
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-natural|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "7aeb7f0f3026b31f2957533609aab19c7b0d14df72be22c28668fa4b5e438e0a",
+   "n_words": 236,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9344435538218617,
+    "eugenio_maria_de_hostos": 1.2001066561613218,
+    "salome_urena": 0.7397514780400317
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-natural|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "7e626aa2cb647c8a76252a8d0e26947e98621751116b1eabb6926c56236ed7e5",
+   "n_words": 236,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8577727748410919,
+    "eugenio_maria_de_hostos": 1.3169606066840251,
+    "salome_urena": 0.6281391897815269
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-natural|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "8f5513b5125a73f3eada0c2ea7bb87fac152133b4579aa5c9cc05b748b309b55",
+   "n_words": 237,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9337884021783008,
+    "eugenio_maria_de_hostos": 1.2595195179474448,
+    "salome_urena": 0.6427062662483596
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-compact|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "d1ddba949e464723e121fda2318de49566f64f7fea036657193926907b05a74b",
+   "n_words": 235,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9470428408971748,
+    "eugenio_maria_de_hostos": 1.3182380339920647,
+    "salome_urena": 0.5321786036607945
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-profile-last|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "74142bb672c63e26dc5b8b0b881b903afd981ef389f2f45419f65ed8278fd6e7",
+   "n_words": 211,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8697190890227333,
+    "eugenio_maria_de_hostos": 1.3262705054004225,
+    "salome_urena": 0.6002639795091287
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-profile-last|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "576619f6b9eeba71613a0930fcdf09cb893a85768e5cac7f57b86c8c16d4d819",
+   "n_words": 236,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8845619090291083,
+    "eugenio_maria_de_hostos": 1.3018826898898455,
+    "salome_urena": 0.624776036148972
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-genre-reminder|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "b630f0505bc3e8b53ce3100484757ad90e81fe7744785331919a1ecc0c1a98e6",
+   "n_words": 212,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8659845016234415,
+    "eugenio_maria_de_hostos": 1.2607643943742626,
+    "salome_urena": 0.7119479792949224
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-profile-last|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "e98938308ce806e94ca4aee5556b6b0fb9ff60b7668b98f608026a2d66602253",
+   "n_words": 240,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9052300713569219,
+    "eugenio_maria_de_hostos": 1.3419461359562035,
+    "salome_urena": 0.5371410828225984
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-genre-reminder|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "9456ce9745f8a04db5f18282dd052832e300b2d8d36d63deb0a8b260fa9f4596",
+   "n_words": 201,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9873522556136495,
+    "eugenio_maria_de_hostos": 1.1804149503354573,
+    "salome_urena": 0.7165156881223799
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-genre-reminder|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "99adba1ce39ab232583d2d9a176131de5723e7cfa784871fa8af561b43a44444",
+   "n_words": 203,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gertrudis_gomez_de_avellaneda"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9649980202733345,
+    "eugenio_maria_de_hostos": 1.282778278054318,
+    "salome_urena": 0.5716316228590734
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-random-examples|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "b53cc216f8338bb3bdc0bce77b8338cd78962304fb237c0d8be891bb8a7dab80",
+   "n_words": 239,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9208051612905013,
+    "eugenio_maria_de_hostos": 1.3049167837966336,
+    "salome_urena": 0.5816785287705171
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-random-examples|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "1b555591e55474e449ab573ead8407d6cf52135b2ec2de32bd748f1399bf6d34",
+   "n_words": 214,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8479620119689548,
+    "eugenio_maria_de_hostos": 1.3568282483262046,
+    "salome_urena": 0.5728721061604152
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-random-examples|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "d1c3066d3f6000f72dc13a2b178986b197f13ca472af5740a4e129ee31dacd97",
+   "n_words": 219,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9514386255637057,
+    "eugenio_maria_de_hostos": 1.289526360940021,
+    "salome_urena": 0.5747874893659145
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G2|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "e78483bd6658d8cca2523a297839fc1a0cb3c61b1b836cc0419872798e61baf8",
+   "n_words": 224,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9047418265891229,
+    "eugenio_maria_de_hostos": 1.2020504400150764,
+    "salome_urena": 0.7677825773465519
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G4|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "4d52e70a593a4ee6c1262d4b812a8665599dec6d5e6433f3dfe1058498309aab",
+   "n_words": 181,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_joaquin_perez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.843217448305787,
+    "eugenio_maria_de_hostos": 1.2870609589321405,
+    "salome_urena": 0.6926276328119453
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G2|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "cb0d4d54bb9e50f29e05f751087eefeddaf10fad51ae72bd1cfaff9b13aedbea",
+   "n_words": 227,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.915912925729961,
+    "eugenio_maria_de_hostos": 1.212962273195204,
+    "salome_urena": 0.7380872549076831
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G2|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G2",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "c24909c029cb8d11357f767c8810a7b7fd68aa7a7972932260a094ee735c1ab0",
+   "n_words": 247,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9026444768327926,
+    "eugenio_maria_de_hostos": 1.219060346920275,
+    "salome_urena": 0.7420064826101029
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G4|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "86a1a7908dfa8d8b7506d9f7c3e1fa3da56136d4c37192535a44460e9e4a786e",
+   "n_words": 222,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9358213822877733,
+    "eugenio_maria_de_hostos": 1.1891391923724328,
+    "salome_urena": 0.7563442756026675
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "001ca0d14ed3be147af825e00878aa27fd4922a697e74d5ffb61514da80357b0",
+   "n_words": 214,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9058613454617097,
+    "eugenio_maria_de_hostos": 1.2564326414803515,
+    "salome_urena": 0.6771468901264227
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G4|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G4",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "0414b6b854018ee6a63fa35254ee00cd824f9671034b4b3c4a68a223497a13de",
+   "n_words": 210,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9217651214164143,
+    "eugenio_maria_de_hostos": 1.2635102349633205,
+    "salome_urena": 0.6487829125096953
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "9e55c54a6f8bb7aabfaab97f9b90c878ab2d26994771d968bd2c85afa48d58bb",
+   "n_words": 222,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9410702108780955,
+    "eugenio_maria_de_hostos": 1.1706977329101107,
+    "salome_urena": 0.7811617829253024
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "7eb481526597ce56600a8b23676dd11de6db24c786d22109968f158a82b616f3",
+   "n_words": 209,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8591516691688292,
+    "eugenio_maria_de_hostos": 1.2673800900303431,
+    "salome_urena": 0.7082492642577466
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-k1|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "807a64ff80e4383205a59c85f8cff203241a17463242f7d0366395984fb99af9",
+   "n_words": 177,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9394016038139043,
+    "eugenio_maria_de_hostos": 1.2546868495187342,
+    "salome_urena": 0.6447542339724401
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-k1|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "fd2b7818cfd8af97ba5ff6ba0911bad6bfc8b8a352dc5185c480e38b7f97c250",
+   "n_words": 193,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9550154005607778,
+    "eugenio_maria_de_hostos": 1.2322060866057802,
+    "salome_urena": 0.6653185820043197
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-compact|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "73488ba9e0b0bc014bcdbfc12d4c06b99ec74b5bf2cdc64091ac8b2f66b2f72a",
+   "n_words": 210,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9229680835162151,
+    "eugenio_maria_de_hostos": 1.2012929346328696,
+    "salome_urena": 0.7498654482587436
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-k1|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "d2045df9583fd25ee848332b7592faa25228d82a7ff89fbdd8e78bb7ce462c51",
+   "n_words": 198,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9587173599959353,
+    "eugenio_maria_de_hostos": 1.2203016402985614,
+    "salome_urena": 0.6810091051764293
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-compact|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "a766641691e416c473235ee46c69bc842272d201fa32ceb9cb05a6719034204c",
+   "n_words": 229,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9067614924698257,
+    "eugenio_maria_de_hostos": 1.2688769350883609,
+    "salome_urena": 0.6557296297644697
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-natural|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "45560cd2765708318dc77355e97752970515f6d34f086304c48d7b7b482519a1",
+   "n_words": 223,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8863330740335817,
+    "eugenio_maria_de_hostos": 1.2605189538501833,
+    "salome_urena": 0.6909570859982535
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-compact|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "fc429f7267042a29003a63b0e822d3c24adfbf0e11ac69e8a9af6fe29654ee42",
+   "n_words": 208,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9508238475380061,
+    "eugenio_maria_de_hostos": 1.2042095017314032,
+    "salome_urena": 0.715779940640784
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-natural|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "f93098588179ebc1ceba934b316e75eead94adc57e3121e8969c173896a86f39",
+   "n_words": 212,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9616545639098786,
+    "eugenio_maria_de_hostos": 1.1867055387426788,
+    "salome_urena": 0.7331864291625874
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-profile-last|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "b4ba41f69d43cd44b3de84a7ea77d98f1ef70d809307a18a4a713d5b2108a0ea",
+   "n_words": 189,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9052712274273997,
+    "eugenio_maria_de_hostos": 1.281049324191003,
+    "salome_urena": 0.6372729490466398
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-natural|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "9e85c0e5c966db4406a1156cf9aec9f1e4afc9f483049972dad85e2c53a19102",
+   "n_words": 229,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9772850750824444,
+    "eugenio_maria_de_hostos": 1.2096804947276987,
+    "salome_urena": 0.6789586335113414
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-profile-last|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "e548a94b11b52935cf14af4c05b4f325d2c7f9a58374dc7c58476190611f9bb1",
+   "n_words": 210,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9527598358110936,
+    "eugenio_maria_de_hostos": 1.2388790403899017,
+    "salome_urena": 0.6567131036735055
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-genre-reminder|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "698d6e14deb1512dda6901e0cda3ac44c23043c2b10973d6cf20324335a239e2",
+   "n_words": 180,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gertrudis_gomez_de_avellaneda"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9995434957914991,
+    "eugenio_maria_de_hostos": 1.1513371317571626,
+    "salome_urena": 0.7515306818005891
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-genre-reminder|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "fbedba69bda4e84149f964f4e2a0f4682ffa09a23a6c341215ca4616dfdf76f8",
+   "n_words": 216,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9627071133721461,
+    "eugenio_maria_de_hostos": 1.225872858502684,
+    "salome_urena": 0.667649605176918
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-genre-reminder|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "707a9c446e68ce806157ece5816167de2421a430e89b252ec4ebca635c4fb53b",
+   "n_words": 194,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9780569167321452,
+    "eugenio_maria_de_hostos": 1.1435016783796546,
+    "salome_urena": 0.787011138769302
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-random-examples|google/gemma-4-31b-it|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "15afac4e3eb6501b91df66ef111863fe9d638de2cd2cba729ef31228f285e892",
+   "n_words": 192,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9642351875041805,
+    "eugenio_maria_de_hostos": 1.1927626254360084,
+    "salome_urena": 0.7205092461137432
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-random-examples|google/gemma-4-31b-it|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "f63dd7c586ea93c5b815264819e193e7fdfa1a8286d78401e932006a47fddf09",
+   "n_words": 220,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9422447236456645,
+    "eugenio_maria_de_hostos": 1.1530319572110026,
+    "salome_urena": 0.80898705833344
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-profile-last|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "89800e2f0d0ddbeb659dc9675b016bc569d2188c8f9d460bd606770081eb338e",
+   "n_words": 212,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.942683950615123,
+    "eugenio_maria_de_hostos": 1.2399672674206128,
+    "salome_urena": 0.6655168339845337
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-random-examples|google/gemma-4-31b-it|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "google/gemma-4-31b-it",
+   "text_sha256": "fb654f0b040c0dd4ffa2aa092a3e29144c5f8e6f8ecde34e3bdf98bdbfe576b6",
+   "n_words": 205,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9266567810630479,
+    "eugenio_maria_de_hostos": 1.2232189188625753,
+    "salome_urena": 0.7099189220264077
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  }
+ ],
+ "caveats": [
+  "the cross-genre evaluator ('target_attribution_rate') rewards genre: each primary author writes one genre; use 'target_attribution_rate_genre_controlled', where a text competes only with same-genre authors (target + controls)",
+  "generated texts (~250-450 words) are shorter than the human chunks used to fit evaluators (500 words)",
+  "content preservation and factual consistency are not evaluated in this version"
+ ],
+ "evaluator_version": 2
+}

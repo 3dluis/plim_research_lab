@@ -396,3 +396,252 @@ def genre_controlled(lang: str = "es") -> list[Path]:
     ax.set_xlabel(t[2], color=INK2, fontsize=9)
     fig.text(0.01, -0.05, DISCLAIMER[lang], color=INK2, fontsize=7.5)
     return _save(fig, f"phase2c_genre_controlled_{lang}", rows)
+
+
+# ------------------------------------------------------------------ failure benchmark figures
+FAIL_FIG = RESULTS / "figures" / "failure_analysis"
+DIM_LABELS = {
+    "es": {
+        "lexical": "Léxico",
+        "syntactic": "Sintaxis",
+        "punctuation": "Puntuación",
+        "rhetorical": "Retórica",
+        "discourse": "Discurso",
+        "historical_orthography": "Ortografía histórica",
+        "genre_form": "Forma del género",
+        "formulaic_or_markup": "Fórmulas o Markdown",
+        "idea_coverage_proxy": "Ideas (proxy)",
+        "literal_reproduction": "Reproducción literal",
+    },
+    "en": {
+        "lexical": "Lexicon",
+        "syntactic": "Syntax",
+        "punctuation": "Punctuation",
+        "rhetorical": "Rhetoric",
+        "discourse": "Discourse",
+        "historical_orthography": "Historical spelling",
+        "genre_form": "Genre form",
+        "formulaic_or_markup": "Formulaic / Markdown",
+        "idea_coverage_proxy": "Ideas (proxy)",
+        "literal_reproduction": "Literal reproduction",
+    },
+}
+
+
+def _save_to(fig, folder: Path, name: str, rows: list[dict]) -> list[Path]:
+    folder.mkdir(parents=True, exist_ok=True)
+    out = []
+    for ext in ("png", "svg"):
+        p = folder / f"{name}.{ext}"
+        fig.savefig(p, dpi=200, bbox_inches="tight", facecolor="white")
+        out.append(p)
+    plt.close(fig)
+    with (folder / f"{name}.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    return out
+
+
+def failure_heatmap(run_id: str, lang: str = "es") -> list[Path]:
+    """Failure rate per model x dimension (all strategies pooled); human texts fail ~5% by design."""
+    import numpy as np
+
+    det = [
+        json.loads(x)
+        for x in (RESULTS / "benchmark" / "metrics" / f"detections_{run_id}.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ]
+    dims = list(DIM_LABELS["es"])
+    acc: dict = {}
+    for d in det:
+        for x in d["detections"]:
+            if x["severity"] == "N/A" or x["dimension"] not in dims:
+                continue
+            acc.setdefault(d["model_id"], {}).setdefault(x["dimension"], []).append(int(x["failed"]))
+    models = sorted(m for m in acc if sum(len(v) for v in acc[m].values()) >= 50)
+    mat = np.array(
+        [[np.mean(acc[m].get(dd, [np.nan])) if acc[m].get(dd) else np.nan for dd in dims] for m in models]
+    )
+    rows = [
+        {
+            "model": m,
+            **{
+                dd: (None if np.isnan(mat[i, j]) else round(float(mat[i, j]), 3)) for j, dd in enumerate(dims)
+            },
+            "n_generations": len({d["key"] for d in det if d["model_id"] == m}),
+        }
+        for i, m in enumerate(models)
+    ]
+    fig, ax = plt.subplots(figsize=(10.5, 0.55 * len(models) + 2.2))
+    im = ax.imshow(np.nan_to_num(mat, nan=0), cmap="Blues", vmin=0, vmax=1, aspect="auto")
+    for i in range(len(models)):
+        for j in range(len(dims)):
+            v = mat[i, j]
+            ax.text(
+                j,
+                i,
+                "N/A" if np.isnan(v) else num(v, lang),
+                ha="center",
+                va="center",
+                fontsize=8.5,
+                color="white" if (not np.isnan(v) and v > 0.55) else INK,
+            )
+    ax.set_xticks(
+        range(len(dims)), [DIM_LABELS[lang][d] for d in dims], rotation=35, ha="right", fontsize=9, color=INK
+    )
+    ax.set_yticks(
+        range(len(models)),
+        [f"{m} (n={r['n_generations']})" for m, r in zip(models, rows, strict=True)],
+        fontsize=9,
+        color=INK,
+    )
+    for s in ax.spines.values():
+        s.set_visible(False)
+    t = {
+        "es": (
+            "Tasa de fallo por modelo y dimensión (EXP-PILOT-OR-PAID-01)",
+            "Umbral: percentil 95 de textos humanos del mismo género (≈5 % de fallos humanos por construcción). G0–G5 agrupadas.",
+        ),
+        "en": (
+            "Failure rate by model and dimension (EXP-PILOT-OR-PAID-01)",
+            "Threshold: 95th percentile of same-genre human texts (≈5% human failures by construction). G0–G5 pooled.",
+        ),
+    }[lang]
+    ax.set_title(t[0], loc="left", color=INK, fontsize=12, pad=24)
+    ax.text(0, 1.02, t[1], transform=ax.transAxes, color=INK2, fontsize=8.5)
+    fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
+    return _save_to(fig, FAIL_FIG, f"failure_heatmap_{run_id}_{lang}", rows)
+
+
+def ablation_chart(lang: str = "es") -> list[Path]:
+    r = json.loads(
+        (RESULTS / "benchmark" / "diagnostics" / "diagnostics_abl_components_v1.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    order = [
+        "ABL-none",
+        "ABL-examples",
+        "ABL-rag",
+        "ABL-profile",
+        "ABL-examples+rag",
+        "ABL-profile+examples",
+        "ABL-profile+rag",
+        "ABL-full",
+    ]
+    colors = {"google/gemma-4-31b-it": BLUE, "openai/gpt-6-luna": ORANGE}
+    rows = []
+    fig, ax = plt.subplots(figsize=(8.6, 4.4))
+    for k, (model, vs) in enumerate(r["models"].items()):
+        for i, v in enumerate(order):
+            row = vs[v]
+            y = i + (k - 0.5) * 0.28
+            ax.plot(
+                row["attr_char"],
+                y,
+                "o",
+                color=colors[model],
+                markersize=8,
+                markeredgecolor="white",
+                markeredgewidth=1.5,
+            )
+            ax.text(
+                row["attr_char"] + 0.015, y, num(row["attr_char"], lang), va="center", fontsize=7.5, color=INK
+            )
+            rows.append(
+                {
+                    "model": model,
+                    "condition": v,
+                    "attr_char_genre_controlled": round(row["attr_char"], 3),
+                    "input_tokens_mean": round(row["input_tokens"]),
+                    "n_generations": row["n_generations"],
+                }
+            )
+    tok = {v: round(sum(x["input_tokens_mean"] for x in rows if x["condition"] == v) / 2) for v in order}
+    ax.set_yticks(
+        range(len(order)),
+        [
+            f"{v.replace('ABL-', '')}  (~{tok[v]:,} tok)".replace(",", "." if lang == "es" else ",")
+            for v in order
+        ],
+        fontsize=9,
+        color=INK,
+    )
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1.05)
+    _style(ax)
+    for model, c in colors.items():
+        ax.plot([], [], "o", color=c, label=model)
+    ax.legend(frameon=False, fontsize=8.5, loc="lower left")
+    t = {
+        "es": (
+            "Ablación de componentes (EXP-ABL-01): atribución al autor objetivo",
+            "Evaluador controlado por género (n-gramas de caracteres). 18 textos por punto: 3 autores × 2 tareas × 3 repeticiones.",
+        ),
+        "en": (
+            "Component ablation (EXP-ABL-01): attribution to the target author",
+            "Genre-controlled evaluator (character n-grams). 18 texts per point: 3 authors × 2 tasks × 3 repetitions.",
+        ),
+    }[lang]
+    ax.set_title(t[0], loc="left", color=INK, fontsize=12, pad=20)
+    ax.text(0, 1.02, t[1], transform=ax.transAxes, color=INK2, fontsize=8.5)
+    return _save_to(fig, FAIL_FIG, f"ablation_components_{lang}", rows)
+
+
+def homogenization_chart(run_id: str, lang: str = "es") -> list[Path]:
+    import glob
+
+    e = json.loads(
+        Path(
+            sorted(glob.glob(str(RESULTS / "metrics" / f"generated_eval_{run_id}_evalv*.json")))[-1]
+        ).read_text(encoding="utf-8")
+    )
+    human = e["human_mean_between_author_distance"]
+    rows = [
+        {
+            "strategy": s,
+            "D_generated": round(v["mean_between_author_distance_generated"], 3),
+            "D_human": round(human, 3),
+            "PLIM_HI": round(1 - v["mean_between_author_distance_generated"] / human, 3),
+            "n": v["n"],
+        }
+        for s, v in e["by_strategy"].items()
+    ]
+    fig, ax = plt.subplots(figsize=(7.6, 3.4))
+    for i, r in enumerate(rows):
+        ax.barh(i, r["D_generated"], color=ORANGE, height=0.55)
+        ax.text(
+            r["D_generated"] + 0.02,
+            i,
+            f"{num(r['D_generated'], lang)}  (HI {num(r['PLIM_HI'], lang)})",
+            va="center",
+            fontsize=8.5,
+            color=INK,
+        )
+    ax.axvline(human, color=INK, linestyle="--", linewidth=1.4)
+    ax.text(
+        human + 0.02,
+        len(rows) - 0.45,
+        {"es": f"humanos {num(human, lang)}", "en": f"human {num(human, lang)}"}[lang],
+        fontsize=8.5,
+        color=INK,
+    )
+    ax.set_yticks(range(len(rows)), [r["strategy"] for r in rows], fontsize=9, color=INK)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1.75)
+    _style(ax)
+    t = {
+        "es": (
+            "Distancia media entre autores: textos generados frente a humanos",
+            "8 modelos agrupados (EXP-PILOT-OR-PAID-01). PLIM-HI = 1 − D_generado / D_humano; exploratorio.",
+        ),
+        "en": (
+            "Mean between-author distance: generated vs. human texts",
+            "8 models pooled (EXP-PILOT-OR-PAID-01). PLIM-HI = 1 − D_generated / D_human; exploratory.",
+        ),
+    }[lang]
+    ax.set_title(t[0], loc="left", color=INK, fontsize=12, pad=20)
+    ax.text(0, 1.03, t[1], transform=ax.transAxes, color=INK2, fontsize=8.5)
+    return _save_to(fig, FAIL_FIG, f"homogenization_{run_id}_{lang}", rows)
