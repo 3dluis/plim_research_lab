@@ -26,6 +26,7 @@ statistics = typer.Typer(help="Statistical analysis.")
 report = typer.Typer(help="Reports.")
 dashboard = typer.Typer(help="Dashboard.")
 integrity = typer.Typer(help="Experimental integrity registry.")
+analysis = typer.Typer(help="Bias and confound experiments (phase 2b).")
 for name, sub in [
     ("research", research),
     ("corpus", corpus),
@@ -37,6 +38,7 @@ for name, sub in [
     ("report", report),
     ("dashboard", dashboard),
     ("integrity", integrity),
+    ("analysis", analysis),
 ]:
     app.add_typer(sub, name=name)
 
@@ -154,12 +156,36 @@ def experiment_run(
         GENERATED,
     )
     jobs = plan_jobs(cfg)
+    if not dry_run:
+        import hashlib
+
+        extra: dict = {
+            "config_path": str(config),
+            "config_sha256": hashlib.sha256(config.read_bytes()).hexdigest(),
+            "models": run["models"],
+            "n_jobs": len(jobs),
+        }
+        if run["provider"] == "ollama":
+            from plim.providers.ollama import model_digest
+
+            extra["model_digests"] = {m: model_digest(m) for m in run["models"]}
+        runner.write_run_manifest(extra)
     _echo(runner.run(jobs))
 
 
 @experiment.command("evaluate")
-def experiment_evaluate() -> None:
-    typer.echo("No real generations exist yet (phase 3 requires an approved budget). Nothing to evaluate.")
+def experiment_evaluate(run_id: str = typer.Option(..., help="run_id under datasets/generated/")) -> None:
+    """Evaluate a generation run with evaluator models fitted on human texts only."""
+    from plim.evaluation.generated import evaluate_run
+
+    res = evaluate_run(run_id)
+    _echo(
+        {
+            "n": res["n_generations_evaluated"],
+            "human_between": res["human_mean_between_author_distance"],
+            "by_strategy": res["by_strategy"],
+        }
+    )
 
 
 @statistics.command("analyze")
@@ -191,6 +217,15 @@ def dashboard_start() -> None:
     subprocess.run(
         [sys.executable, "-m", "streamlit", "run", str(ROOT / "dashboard" / "app.py")], check=False
     )
+
+
+@analysis.command("bias")
+def analysis_bias(unit_permutations: int = 999) -> None:
+    """Orthography, text layer, topic, editorial mediation and structure-aware permutations."""
+    from plim.analysis import run_all
+
+    res = run_all(unit_permutations)
+    _echo({k: (v.get("experiment") if isinstance(v, dict) else len(v)) for k, v in res.items()})
 
 
 @integrity.command("snapshot")

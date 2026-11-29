@@ -1,7 +1,7 @@
 """Provider-agnostic LLM interface.
 
-Only the offline ``MockProvider`` is implemented and enabled by default. Real providers
-(OpenAI, Anthropic, Google, local Llama/Qwen via an OpenAI-compatible server) are declared
+The offline ``MockProvider`` (tests) and the local ``OllamaProvider`` (open-weight models,
+no cost) are implemented. Paid providers (OpenAI, Anthropic, Google, hosted open models) are declared
 in ``configs/models.yaml`` with ``enabled: false``; their model identifiers must be filled
 with exact, existing identifiers at execution time and their adapters must be added
 behind this interface. No paid call can happen unless ``allow_paid_calls`` is true in the
@@ -85,6 +85,10 @@ PROVIDERS: dict[str, type[LLMProvider]] = {"mock": MockProvider}
 
 
 def get_provider(name: str) -> LLMProvider:
+    if name == "ollama":
+        from plim.providers.ollama import OllamaProvider
+
+        return OllamaProvider()
     if name not in PROVIDERS:
         raise NotImplementedError(
             f"provider '{name}' has no adapter yet; implement it behind LLMProvider and register it in PROVIDERS"

@@ -1,29 +1,118 @@
-"""Expand configs/experiments.yaml into generation jobs."""
+"""Expand an experiment config into generation jobs (G0-G5), with real example retrieval.
+
+Examples for G2/G4/G5 come only from train-split documents of the target author:
+* G2 (few-shot): k chunks drawn at random with a fixed seed (author named).
+* G4 (Style RAG): k chunks closest to the author's stylistic centroid (author not named).
+* G5 (PLIM): measured profile + the G4 examples (author not named).
+Example candidates are the least OCR-noisy half of each document's train chunks, with spurious
+OCR lines removed in the prompt view only. No strategy changes model weights.
+"""
 
 from __future__ import annotations
 
+import hashlib
 import json
 
 from plim.generation.runner import Job
 from plim.generation.strategies import ContentCard, StyleExample, build_prompt
-from plim.paths import ROOT
+from plim.linguistics.features import LinguisticFeatureExtractor
+from plim.paths import NORMALIZED, ROOT, SPLIT_MANIFEST
+from plim.pipeline import allowed_records, is_verse
+from plim.preprocessing.text import chunk_by_tokens, tokens
 from plim.providers.base import GenerationParams
+from plim.retrieval.style_rag import IndexedChunk, StyleRAGIndex
+
+SINGLE_LETTER_WORDS = {"a", "e", "o", "u", "y", "i"}
+
+
+def ocr_noise(text: str) -> float:
+    """Share of suspicious tokens: isolated letters that are not Spanish words, digits mixed
+    with letters, and words broken by page breaks. A heuristic used only to pick readable
+    prompt examples; it never edits the corpus."""
+    toks = text.split()
+    if not toks:
+        return 1.0
+    bad = sum(
+        1
+        for t in toks
+        if (len(t) == 1 and t.isalpha() and t.lower() not in SINGLE_LETTER_WORDS)
+        or (any(c.isdigit() for c in t) and any(c.isalpha() for c in t))
+        or t.endswith("-")
+    )
+    return bad / len(toks)
+
+
+def clean_example(text: str, verse: bool) -> str:
+    """Prompt-only view of a corpus chunk: drops spurious short lines produced by OCR
+    (e.g. "A a", "A Y a rr"). Verse keeps every line with at least two words."""
+    if verse:
+        lines = [ln for ln in text.split("\n") if len(tokens(ln)) >= 2 or not ln.strip()]
+        return "\n".join(lines).strip()
+    return "\n\n".join(p for p in text.split("\n\n") if len(tokens(p)) >= 5)
+
+
+def build_train_index(example_words: int = 350, keep_fraction: float = 0.5) -> StyleRAGIndex:
+    split = json.loads(SPLIT_MANIFEST.read_text(encoding="utf-8"))["documents"]
+    ext = LinguisticFeatureExtractor()
+    chunks: list[IndexedChunk] = []
+    for r in allowed_records()[0]:
+        if split.get(r.document_id) != "train":
+            continue
+        text = (NORMALIZED / r.author_id / f"{r.document_id}.txt").read_text(encoding="utf-8")
+        verse = is_verse(r)
+        parts = (
+            ["\n\n".join(text.split("\n\n")[i : i + 6]) for i in range(0, len(text.split("\n\n")), 6)]
+            if verse
+            else chunk_by_tokens(text, example_words)
+        )
+        scored = []
+        for i, part in enumerate(parts):
+            part = clean_example(part, verse)
+            if len(tokens(part)) < example_words // 3:
+                continue
+            scored.append((ocr_noise(part), i, part))
+        scored.sort()
+        for _, i, part in scored[: max(1, int(len(scored) * keep_fraction))]:
+            chunks.append(
+                IndexedChunk(
+                    f"{r.document_id}#{i}",
+                    r.author_id,
+                    r.genre,
+                    "train",
+                    part,
+                    ext.extract(part, verse=verse),
+                )
+            )
+    common = set.intersection(*[set(c.features) for c in chunks])
+    for c in chunks:
+        c.features = {k: c.features[k] for k in common}
+    return StyleRAGIndex(chunks)
+
+
+def _seed(*parts: str) -> int:
+    return int(hashlib.sha256("|".join(parts).encode()).hexdigest()[:8], 16)
 
 
 def plan_jobs(cfg: dict) -> list[Job]:
     run = cfg["run"]
     params = GenerationParams(**run.get("params", {}))
+    k = run.get("n_examples", 3)
     cards = [ContentCard(**{**c, "required_ideas": tuple(c["required_ideas"])}) for c in cfg["content_cards"]]
+    index = build_train_index() if any(s in cfg["strategies"] for s in ("G2", "G4", "G5")) else None
     jobs: list[Job] = []
     for author in cfg["authors"]:
         aid, name = author["author_id"], author["display_name"]
         prof_path = ROOT / "profiles" / "historical_authors" / f"{aid}.profile.json"
         profile = json.loads(prof_path.read_text(encoding="utf-8")) if prof_path.exists() else None
-        examples = [StyleExample(f"{aid}_placeholder", "train", "[ejemplo de entrenamiento]")]
         for card in cards:
             if card.genre not in author.get("genres", [card.genre]):
                 continue
             for strategy in cfg["strategies"]:
+                examples: list[StyleExample] = []
+                if index is not None and strategy in ("G2", "G4", "G5"):
+                    mode = "random" if strategy == "G2" else "style"
+                    hits = index.search(k=k, mode=mode, author_id=aid, seed=_seed(aid, card.task_id))
+                    examples = [StyleExample(h.chunk_id, h.split, h.text) for h in hits]
                 if strategy in ("G3", "G5") and profile is None:
                     continue
                 bundle = build_prompt(strategy, card, author_name=name, examples=examples, profile=profile)

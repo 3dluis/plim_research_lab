@@ -67,6 +67,17 @@ class ExperimentRunner:
             for j in jobs
         )
 
+    def write_run_manifest(self, extra: dict) -> None:
+        """Append-only run manifest next to the generations (one JSON object per invocation)."""
+        rec = {
+            "run_id": self.cfg.run_id,
+            "provider": self.provider.name,
+            "invoked_at": dt.datetime.now(dt.UTC).isoformat(),
+            **extra,
+        }
+        with (self.out.parent / "run_manifest.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
     def run(self, jobs: list[Job]) -> dict[str, int | float]:
         if self.provider.paid and not self.cfg.allow_paid_calls:
             raise BudgetExceeded("paid provider requested but allow_paid_calls is false")
@@ -99,6 +110,8 @@ class ExperimentRunner:
                     "repetition": job.repetition,
                     "provider": self.provider.name,
                     "model_id": job.model_id,
+                    # Exact build reported by the provider (e.g. local digest or dated snapshot).
+                    "model_resolved": resp.model_id if resp else None,
                     "params": asdict(job.params),
                     "prompt": job.bundle.prompt,
                     "prompt_sha256": sha256_text(job.bundle.prompt),
