@@ -71,3 +71,25 @@ Antes de gastar en modelos comerciales hay que (a) añadir autores de control de
 y época, para que la atribución mida autor y no género, y (b) incluir el cumplimiento de
 género como métrica obligatoria. La tubería completa —prompts, registro inmutable, evaluación
 y figuras— funciona de punta a punta sin coste.
+
+## Reevaluación con evaluadores controlados por género (evaluador v2, 2026-11-29)
+
+Archivo: `results/metrics/generated_eval_pilot_local_qwen25_3b_v1_evalv2.json`. La evaluación v1
+se conserva sin cambios. Cada texto compite solo con autores de su género: Hostos, Lugo y
+Tejera (ensayo); Penson, Palma, Angulo Guridi y Galván (narración); Ureña, Pérez,
+Avellaneda, Gautier y Deligne (poesía). El azar medio en estos tres grupos es de unos 0,26.
+
+| Estrategia | Palabras funcionales | MFW | n-gramas de caracteres | Rasgos |
+|---|---|---|---|---|
+| G0 | 0,50 | 0,33 | 0,50 | 0,33 |
+| G1 | 0,33 | 0,50 | 0,67 | 0,33 |
+| G2 | 0,50 | 0,67 | 0,83 | 0,33 |
+| G3 | 0,50 | 0,50 | 0,83 | 0,33 |
+| G4 | 0,50 | 0,67 | 0,83 | 0,33 |
+| G5 | 0,33 | 0,67 | 0,50 | 0,50 |
+
+Al controlar el género, G0 deja de acertar por defecto y queda cerca del azar. Con n-gramas
+de caracteres, las estrategias con ejemplos o perfil (G2, G3, G4) se sitúan por encima de G0
+(0,83 frente a 0,50). Con n = 6 por estrategia, una diferencia de 0,33 equivale a dos textos,
+así que es una señal para el benchmark y no un resultado. A partir de ahora el evaluador
+controlado por género es la medida principal; el de géneros cruzados queda como referencia.
