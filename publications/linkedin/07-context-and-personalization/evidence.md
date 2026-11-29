@@ -14,3 +14,15 @@
 | Réplica local en curso | EXP-DIAG-G5-01 v2 (Qwen 2.5 3B, `num_ctx` 8192) — **pendiente, no citar resultados** | — |
 | Aprendizaje en contexto | Brown et al. (2020), arXiv:2005.14165 | tercero |
 | Personalización por recuperación | Salemi et al. (2024), doi:10.18653/v1/2024.acl-long.399 | tercero |
+
+
+## Actualización 2026-11-29: EXP-DIAG-G5-01 v2 (Qwen sin recorte) y GPT-6 Luna
+
+| Afirmación | Fuente | Valor |
+|---|---|---|
+| G5 en Qwen 3B con el prompt completo | `results/benchmark/diagnostics/diagnostics_diag_g5_qwen25_3b_v2.json` | atribución 0,78 (G2 0,72, G4 0,72) |
+| G5 en GPT-6 Luna | `results/benchmark/diagnostics/diagnostics_diag_g5_gpt6luna_v1.json` | 0,67; variantes 0,61–0,83; ningún IC pareado excluye 0 |
+| Poemas en prosa con G5 (Qwen 3B) | `results/benchmark/metrics/detections_diag_g5_qwen25_3b_v2.jsonl` | 4/6; con recordatorio de género 0/6; perfil en lenguaje natural 0/6 (Fisher p = 0,06) |
+| La inferioridad de G5 del piloto no se reproduce | registro PLIM-F (EXP-DIAG-G5-01) | INSUFFICIENT_EVIDENCE |
+
+Pendiente editorial: revisar si el borrador de la parte 07 debe incorporar esta actualización.

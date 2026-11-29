@@ -1,0 +1,237 @@
+{
+ "run_id": "diag_g5_qwen25_3b_v2",
+ "experiment_id": "EXP-DIAG-G5-01",
+ "benchmark_version": "0.1.0",
+ "calibration_chunk_words": 400,
+ "human_false_positive_rate": {
+  "ensayo": {
+   "eugenio_maria_de_hostos": {
+    "lexical": 0.05010893246187364,
+    "syntactic": 0.05010893246187364,
+    "punctuation": 0.05010893246187364,
+    "rhetorical": 0.05010893246187364,
+    "discourse": 0.05010893246187364
+   },
+   "americo_lugo": {
+    "lexical": 0.057692307692307696,
+    "syntactic": 0.057692307692307696,
+    "punctuation": 0.057692307692307696,
+    "rhetorical": 0.057692307692307696,
+    "discourse": 0.057692307692307696
+   },
+   "emiliano_tejera": {
+    "lexical": 0.05660377358490566,
+    "syntactic": 0.05660377358490566,
+    "punctuation": 0.05660377358490566,
+    "rhetorical": 0.05660377358490566,
+    "discourse": 0.05660377358490566
+   }
+  },
+  "narrativa": {
+   "cesar_nicolas_penson": {
+    "lexical": 0.05389221556886228,
+    "syntactic": 0.05389221556886228,
+    "punctuation": 0.05389221556886228,
+    "rhetorical": 0.05389221556886228,
+    "discourse": 0.05389221556886228
+   },
+   "manuel_de_jesus_galvan": {
+    "lexical": 0.04986149584487535,
+    "syntactic": 0.04986149584487535,
+    "punctuation": 0.04986149584487535,
+    "rhetorical": 0.04986149584487535,
+    "discourse": 0.04986149584487535
+   },
+   "javier_angulo_guridi": {
+    "lexical": 0.06451612903225806,
+    "syntactic": 0.06451612903225806,
+    "punctuation": 0.06451612903225806,
+    "rhetorical": 0.06451612903225806,
+    "discourse": 0.06451612903225806
+   },
+   "ricardo_palma": {
+    "lexical": 0.05011389521640091,
+    "syntactic": 0.05011389521640091,
+    "punctuation": 0.05011389521640091,
+    "rhetorical": 0.05011389521640091,
+    "discourse": 0.05011389521640091
+   }
+  },
+  "poesia": {
+   "salome_urena": {
+    "lexical": 0.056451612903225805,
+    "syntactic": 0.056451612903225805,
+    "punctuation": 0.056451612903225805,
+    "rhetorical": 0.056451612903225805,
+    "discourse": 0.056451612903225805
+   },
+   "jose_joaquin_perez": {
+    "lexical": 0.049586776859504134,
+    "syntactic": 0.049586776859504134,
+    "punctuation": 0.049586776859504134,
+    "rhetorical": 0.04132231404958678,
+    "discourse": 0.049586776859504134
+   },
+   "gertrudis_gomez_de_avellaneda": {
+    "lexical": 0.05102040816326531,
+    "syntactic": 0.05102040816326531,
+    "punctuation": 0.05102040816326531,
+    "rhetorical": 0.05102040816326531,
+    "discourse": 0.05102040816326531
+   },
+   "jose_gautier_benitez": {
+    "lexical": 0.053763440860215055,
+    "syntactic": 0.053763440860215055,
+    "punctuation": 0.053763440860215055,
+    "rhetorical": 0.053763440860215055,
+    "discourse": 0.053763440860215055
+   },
+   "gaston_fernando_deligne": {
+    "lexical": 0.06666666666666667,
+    "syntactic": 0.06666666666666667,
+    "punctuation": 0.06666666666666667,
+    "rhetorical": 0.06666666666666667,
+    "discourse": 0.06666666666666667
+   }
+  }
+ },
+ "indices": {
+  "qwen2.5:3b-instruct-q4_K_M|G2": {
+   "n": 18,
+   "failure_rate": {
+    "F01:lexical": 0.6111111111111112,
+    "F02:syntactic": 0.7222222222222222,
+    "F02:punctuation": 0.05555555555555555,
+    "F03:rhetorical": 0.1111111111111111,
+    "F04:discourse": 0.5555555555555556,
+    "F16:genre_form": 0.05555555555555555,
+    "F21:formulaic_or_markup": 0.4444444444444444,
+    "F08:idea_coverage_proxy": 0.05555555555555555,
+    "F11:literal_reproduction": 0.0,
+    "F07:historical_orthography": 1.0
+   }
+  },
+  "qwen2.5:3b-instruct-q4_K_M|G4": {
+   "n": 18,
+   "failure_rate": {
+    "F01:lexical": 0.6111111111111112,
+    "F02:syntactic": 0.5555555555555556,
+    "F02:punctuation": 0.1111111111111111,
+    "F03:rhetorical": 0.0,
+    "F04:discourse": 0.6111111111111112,
+    "F16:genre_form": 0.05555555555555555,
+    "F21:formulaic_or_markup": 0.3888888888888889,
+    "F08:idea_coverage_proxy": 0.2222222222222222,
+    "F11:literal_reproduction": 0.05555555555555555,
+    "F07:historical_orthography": 1.0
+   }
+  },
+  "qwen2.5:3b-instruct-q4_K_M|G5": {
+   "n": 18,
+   "failure_rate": {
+    "F01:lexical": 0.6666666666666666,
+    "F02:syntactic": 0.6111111111111112,
+    "F02:punctuation": 0.05555555555555555,
+    "F03:rhetorical": 0.0,
+    "F04:discourse": 0.6666666666666666,
+    "F16:genre_form": 0.2222222222222222,
+    "F21:formulaic_or_markup": 0.5555555555555556,
+    "F08:idea_coverage_proxy": 0.1111111111111111,
+    "F11:literal_reproduction": 0.0,
+    "F07:historical_orthography": 1.0
+   }
+  },
+  "qwen2.5:3b-instruct-q4_K_M|G5-k1": {
+   "n": 18,
+   "failure_rate": {
+    "F01:lexical": 0.7222222222222222,
+    "F02:syntactic": 0.5555555555555556,
+    "F02:punctuation": 0.1111111111111111,
+    "F03:rhetorical": 0.05555555555555555,
+    "F04:discourse": 0.6666666666666666,
+    "F16:genre_form": 0.05555555555555555,
+    "F21:formulaic_or_markup": 0.5,
+    "F08:idea_coverage_proxy": 0.2222222222222222,
+    "F11:literal_reproduction": 0.0,
+    "F07:historical_orthography": 1.0
+   }
+  },
+  "qwen2.5:3b-instruct-q4_K_M|G5-compact": {
+   "n": 18,
+   "failure_rate": {
+    "F01:lexical": 0.6111111111111112,
+    "F02:syntactic": 0.5,
+    "F02:punctuation": 0.0,
+    "F03:rhetorical": 0.1111111111111111,
+    "F04:discourse": 0.5555555555555556,
+    "F16:genre_form": 0.16666666666666666,
+    "F21:formulaic_or_markup": 0.4444444444444444,
+    "F08:idea_coverage_proxy": 0.16666666666666666,
+    "F11:literal_reproduction": 0.0,
+    "F07:historical_orthography": 1.0
+   }
+  },
+  "qwen2.5:3b-instruct-q4_K_M|G5-natural": {
+   "n": 18,
+   "failure_rate": {
+    "F01:lexical": 0.6111111111111112,
+    "F02:syntactic": 0.7222222222222222,
+    "F02:punctuation": 0.16666666666666666,
+    "F03:rhetorical": 0.0,
+    "F04:discourse": 0.6111111111111112,
+    "F16:genre_form": 0.0,
+    "F21:formulaic_or_markup": 0.3888888888888889,
+    "F08:idea_coverage_proxy": 0.16666666666666666,
+    "F11:literal_reproduction": 0.0,
+    "F07:historical_orthography": 1.0
+   }
+  },
+  "qwen2.5:3b-instruct-q4_K_M|G5-profile-last": {
+   "n": 18,
+   "failure_rate": {
+    "F01:lexical": 0.6666666666666666,
+    "F02:syntactic": 0.5,
+    "F02:punctuation": 0.1111111111111111,
+    "F03:rhetorical": 0.1111111111111111,
+    "F04:discourse": 0.6666666666666666,
+    "F16:genre_form": 0.05555555555555555,
+    "F21:formulaic_or_markup": 0.4444444444444444,
+    "F08:idea_coverage_proxy": 0.16666666666666666,
+    "F11:literal_reproduction": 0.0,
+    "F07:historical_orthography": 1.0
+   }
+  },
+  "qwen2.5:3b-instruct-q4_K_M|G5-genre-reminder": {
+   "n": 18,
+   "failure_rate": {
+    "F01:lexical": 0.6666666666666666,
+    "F02:syntactic": 0.7222222222222222,
+    "F02:punctuation": 0.16666666666666666,
+    "F03:rhetorical": 0.0,
+    "F04:discourse": 0.6111111111111112,
+    "F16:genre_form": 0.0,
+    "F21:formulaic_or_markup": 0.4444444444444444,
+    "F08:idea_coverage_proxy": 0.2222222222222222,
+    "F11:literal_reproduction": 0.0,
+    "F07:historical_orthography": 1.0
+   }
+  },
+  "qwen2.5:3b-instruct-q4_K_M|G5-random-examples": {
+   "n": 18,
+   "failure_rate": {
+    "F01:lexical": 0.6666666666666666,
+    "F02:syntactic": 0.5,
+    "F02:punctuation": 0.1111111111111111,
+    "F03:rhetorical": 0.05555555555555555,
+    "F04:discourse": 0.6666666666666666,
+    "F16:genre_form": 0.1111111111111111,
+    "F21:formulaic_or_markup": 0.3888888888888889,
+    "F08:idea_coverage_proxy": 0.2222222222222222,
+    "F11:literal_reproduction": 0.05555555555555555,
+    "F07:historical_orthography": 1.0
+   }
+  }
+ },
+ "n_generations": 162,
+ "analysed_at": "2026-11-29T16:59:29+00:00"
+}

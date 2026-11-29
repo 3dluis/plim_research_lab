@@ -1,0 +1,5108 @@
+{
+ "run_id": "diag_g5_gpt6luna_v1",
+ "evaluator_chunk_size_tokens": 500,
+ "evaluator_views": [
+  "fw/cosine_delta",
+  "mfw/cosine_delta",
+  "char/svm",
+  "handcrafted/logreg"
+ ],
+ "n_generations_evaluated": 162,
+ "n_generations_excluded_error_or_empty": 0,
+ "human_mean_between_author_distance": 1.4392056770479986,
+ "by_strategy": {
+  "G2": {
+   "n": 18,
+   "target_attribution_rate": {
+    "fw/cosine_delta": 0.9444444444444444,
+    "mfw/cosine_delta": 0.9444444444444444,
+    "char/svm": 1.0,
+    "handcrafted/logreg": 0.8333333333333334
+   },
+   "target_attribution_rate_genre_controlled": {
+    "fw/cosine_delta": 0.5555555555555556,
+    "mfw/cosine_delta": 0.5555555555555556,
+    "char/svm": 0.7777777777777778,
+    "handcrafted/logreg": 0.3333333333333333
+   },
+   "mean_cosine_delta_to_target": 0.7441950152988893,
+   "mean_target_rank": 1.0555555555555556,
+   "mean_between_author_distance_generated": 0.8720681786842978,
+   "max_longest_shared_ngram": 6,
+   "mean_words": 396.05555555555554,
+   "verse_compliance_rate": 1.0
+  },
+  "G4": {
+   "n": 18,
+   "target_attribution_rate": {
+    "fw/cosine_delta": 0.9444444444444444,
+    "mfw/cosine_delta": 0.9444444444444444,
+    "char/svm": 1.0,
+    "handcrafted/logreg": 0.7777777777777778
+   },
+   "target_attribution_rate_genre_controlled": {
+    "fw/cosine_delta": 0.5555555555555556,
+    "mfw/cosine_delta": 0.5555555555555556,
+    "char/svm": 0.7777777777777778,
+    "handcrafted/logreg": 0.2777777777777778
+   },
+   "mean_cosine_delta_to_target": 0.7451967543248189,
+   "mean_target_rank": 1.0555555555555556,
+   "mean_between_author_distance_generated": 0.913349925976588,
+   "max_longest_shared_ngram": 5,
+   "mean_words": 378.27777777777777,
+   "verse_compliance_rate": 1.0
+  },
+  "G5": {
+   "n": 126,
+   "target_attribution_rate": {
+    "fw/cosine_delta": 0.9444444444444444,
+    "mfw/cosine_delta": 0.9761904761904762,
+    "char/svm": 1.0,
+    "handcrafted/logreg": 0.8809523809523809
+   },
+   "target_attribution_rate_genre_controlled": {
+    "fw/cosine_delta": 0.5873015873015873,
+    "mfw/cosine_delta": 0.6190476190476191,
+    "char/svm": 0.7063492063492064,
+    "handcrafted/logreg": 0.29365079365079366
+   },
+   "mean_cosine_delta_to_target": 0.7275679411060942,
+   "mean_target_rank": 1.0238095238095237,
+   "mean_between_author_distance_generated": 0.8792494324354694,
+   "max_longest_shared_ngram": 8,
+   "mean_words": 390.8095238095238,
+   "verse_compliance_rate": 1.0
+  }
+ },
+ "generations": [
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G4|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "1854796a1cc7e236dac8f10a41a5aa581fa364ca547629e52b9c3fd2487ec34f",
+   "n_words": 480,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1142660761868666,
+    "eugenio_maria_de_hostos": 0.8676173815227557,
+    "salome_urena": 1.0976289381270077
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G4|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "8008102aee121b6a7b951d8e2f80a0bfa39cf8c5324651c5903d91a24fb6225c",
+   "n_words": 491,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1529436066622374,
+    "eugenio_maria_de_hostos": 0.811871884533949,
+    "salome_urena": 1.1486643260524063
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G4|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "a4e7b81ce319ccd4142e7f54340d5ab68031a1869bd2eb025a9c90ea34cbb674",
+   "n_words": 476,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0885649926854137,
+    "eugenio_maria_de_hostos": 0.8785168532311773,
+    "salome_urena": 1.106721641178108
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G2|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "028a0f6e74951c4341faf49651d1d5d44204b81a39781e1c53426d53e5aa18d6",
+   "n_words": 521,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1097228434033768,
+    "eugenio_maria_de_hostos": 0.9004161898655815,
+    "salome_urena": 1.0484517508051456
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G2|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "4190bdf664cc7bed6abe35f0a9cbdf93e3a55bac2f3324a232af2e78291896f8",
+   "n_words": 513,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1567612660225788,
+    "eugenio_maria_de_hostos": 0.844945027165087,
+    "salome_urena": 1.0902451543031286
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G2|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "094efd4dfda5973d74b7ea1bd7fe46da6349a8ad924bf45475fd362a778b084c",
+   "n_words": 517,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1307784599706339,
+    "eugenio_maria_de_hostos": 0.8418462805347482,
+    "salome_urena": 1.1226611047659523
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "764217f192d07b5d2d40030c8a0b85213b79640f808ca46891ad256417d91ba5",
+   "n_words": 495,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1364463119809458,
+    "eugenio_maria_de_hostos": 0.8493735416325596,
+    "salome_urena": 1.1043195524160614
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "30a1b0a4094ab6128c1daa1196335980a0788f489d885ac7729f7e22871db9f7",
+   "n_words": 504,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1854875774677454,
+    "eugenio_maria_de_hostos": 0.7733998167269536,
+    "salome_urena": 1.1777338271452404
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-k1|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "c73a1375ec65d3231f2315ed582697ad51193b918f07081ce569d746cd167f73",
+   "n_words": 491,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1093176490552024,
+    "eugenio_maria_de_hostos": 0.8563671029297887,
+    "salome_urena": 1.121338438340698
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "bb2590966ca4f126a8d3d9f07c9f9917763bf5058f00c9fc70e1f82bc1d2aba2",
+   "n_words": 497,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.167364489274267,
+    "eugenio_maria_de_hostos": 0.8067691948553868,
+    "salome_urena": 1.1418960160126275
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-k1|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "b3e8ca3f2dddac87c5b0115ce2639534a7f87240886e8c3d1125e088866aa5b1",
+   "n_words": 509,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1030258089244092,
+    "eugenio_maria_de_hostos": 0.8413750359677172,
+    "salome_urena": 1.1526156477707588
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 7,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-k1|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "31a1e6fceded68f7a108b76132b394807304d30b3516287e3fd22d726c83f4b5",
+   "n_words": 529,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0597115641824708,
+    "eugenio_maria_de_hostos": 0.8904779497454157,
+    "salome_urena": 1.117382372776239
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-compact|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "cfa5db7ba36dbca5fe70bd7cd2d90a1b6793987d67b462a627c9b05d6be7a1b3",
+   "n_words": 489,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1347826476511995,
+    "eugenio_maria_de_hostos": 0.7788091266482702,
+    "salome_urena": 1.2221470683347082
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-compact|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "e8cded8aae51cfe56d728ac6902ffd7f25e47976e52a56eb5ed4f99afdb142f4",
+   "n_words": 491,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1039564012504313,
+    "eugenio_maria_de_hostos": 0.8300657381067807,
+    "salome_urena": 1.1702409891735217
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-compact|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "766a39377e140a8b6a866c1a97b50e83db3a1621734c0613eb78cc8e8af91049",
+   "n_words": 487,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1496466783177213,
+    "eugenio_maria_de_hostos": 0.7939127196319636,
+    "salome_urena": 1.1816735330395653
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-natural|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "5e94d6d309c625d143c5ee42a848be5615f11421bbc4502d64cc8460b6e6a014",
+   "n_words": 523,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0956364894420156,
+    "eugenio_maria_de_hostos": 0.8677227467322624,
+    "salome_urena": 1.1170429005544682
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-natural|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "5e3f4398a5d1560a9cdf3a6556a1045d2749293b67823ac2d54353d16169c8d8",
+   "n_words": 478,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.189590139614935,
+    "eugenio_maria_de_hostos": 0.7901787889285022,
+    "salome_urena": 1.1458189854208547
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-natural|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "39dadebbec9521037b549f21f037b2335fc79a84f16e1e9af7090f6937d76071",
+   "n_words": 526,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.154932641267918,
+    "eugenio_maria_de_hostos": 0.8187073571430012,
+    "salome_urena": 1.1353287007958377
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-profile-last|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "c64177ec6c5f1aed96476fab821d03f912592c36a6c59d22e4e115ed052013ca",
+   "n_words": 544,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1388201873100166,
+    "eugenio_maria_de_hostos": 0.8234135422327294,
+    "salome_urena": 1.1445277909899523
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-profile-last|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9a985d8da854a8de990d3988e4595eb1db82deff4710ee4ccf2aa655df8055be",
+   "n_words": 512,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1560466344460585,
+    "eugenio_maria_de_hostos": 0.7833104174486448,
+    "salome_urena": 1.192385337567131
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-genre-reminder|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "fe799e6785c2009343b975285b7beea9057264729702b4f3b7bf0dd06075b63f",
+   "n_words": 507,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.070082491737351,
+    "eugenio_maria_de_hostos": 0.8668905582464265,
+    "salome_urena": 1.1452795149063633
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-profile-last|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "afc62fd606d7d41f16eda3d5e7e0cce242c033dd9c39c78867fb856f83f58242",
+   "n_words": 524,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.152942081751163,
+    "eugenio_maria_de_hostos": 0.7975135856639017,
+    "salome_urena": 1.1722853033332201
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-genre-reminder|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "f5d36e775f0accc2cf26b1e46587a37f91f299c475641e1585ff7b161d18ad13",
+   "n_words": 512,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.144917388477696,
+    "eugenio_maria_de_hostos": 0.8067570287815596,
+    "salome_urena": 1.1655170802375756
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-genre-reminder|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "5ea50187317f4e619187835fbbd2da34e4b3dda37e4e170dbeaa7be06b8d4a6f",
+   "n_words": 531,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1335749352250721,
+    "eugenio_maria_de_hostos": 0.8051631863593018,
+    "salome_urena": 1.180064488837614
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-random-examples|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "14dffd4125dbc401f6150327b5c5e4171d4f636df2e2ce401b7c9ea5a474011e",
+   "n_words": 511,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1962860921536265,
+    "eugenio_maria_de_hostos": 0.792728562544209,
+    "salome_urena": 1.1345844377404386
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 7,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-random-examples|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "490480643e42bd5a903a3fac70c8a80f0ffb05f2f63e3412cc159c0a2084c4de",
+   "n_words": 532,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1099173069013621,
+    "eugenio_maria_de_hostos": 0.8711608202224326,
+    "salome_urena": 1.096372317114986
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 8,
+   "share_8grams_in_author_corpus": 0.0019047619047619048
+  },
+  {
+   "key": "eugenio_maria_de_hostos|A01_ensayo|G5-random-examples|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "A01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "22efc0ba911bc128497d16b3df33e4955205ed2e1ede7b3b740ec28eed1a5807",
+   "n_words": 470,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.122303664071535,
+    "eugenio_maria_de_hostos": 0.8492592090683435,
+    "salome_urena": 1.1193773159292606
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G2|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9a606fc1c4cb3a86e916474bcfb652dc22b2bf5d09321042a700010504ed5193",
+   "n_words": 492,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0221198019884068,
+    "eugenio_maria_de_hostos": 0.9202643286928907,
+    "salome_urena": 1.1079080990556678
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G2|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "8f72dfd1be07213eec814f308c1fd0053f76913ea3bdceec63718bea95d471be",
+   "n_words": 515,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9965680618188244,
+    "eugenio_maria_de_hostos": 0.9478203998409329,
+    "salome_urena": 1.0894437074146641
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G2|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "8669b56b8ae6696ad764e380df47e263ae5ada5ce45707eced9261fc46a37b56",
+   "n_words": 502,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9859216287636613,
+    "eugenio_maria_de_hostos": 0.9905674085486109,
+    "salome_urena": 1.030318700450779
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G4|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9b430c01020273086d4eaa41db3ffe5187a7fb9058a81ce8fe38821ed6dbbe1f",
+   "n_words": 464,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9658484233519776,
+    "eugenio_maria_de_hostos": 0.9815273264546407,
+    "salome_urena": 1.066294737625396
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G4|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "16ccb6b84aea1fd12299a6f9880f17402914d5dee17506676c1f5f3e630efca3",
+   "n_words": 484,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9830182938859944,
+    "eugenio_maria_de_hostos": 0.9729042873369397,
+    "salome_urena": 1.0624270889985088
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G4|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "2914338a097dd531f60a01b4f044c0ae73860af32d09d01a6e9f3b0d18c28a06",
+   "n_words": 496,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1149686938407548,
+    "eugenio_maria_de_hostos": 0.8606567833874361,
+    "salome_urena": 1.10834037114905
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "d2e4659164559a901295cad354fe2739cd5daee5cf52f79df08cf1f9e8868f26",
+   "n_words": 494,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9716954333944325,
+    "eugenio_maria_de_hostos": 0.990296742653238,
+    "salome_urena": 1.0457214744218382
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "e3401fb98179f928da87e07607e98c1f8e7fa353c64025e9391e5bbc2e921c7e",
+   "n_words": 502,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0175204526873927,
+    "eugenio_maria_de_hostos": 0.9445475321110446,
+    "salome_urena": 1.0727980667580166
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "8944aa4f80159d8b459c5b8fb10b5c056cc7e029c4fe6acc18bc836ce2f9dae3",
+   "n_words": 484,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0055082768029246,
+    "eugenio_maria_de_hostos": 0.910952537639034,
+    "salome_urena": 1.1406914602505507
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-k1|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "6944848856e5041ffdf616ab7370cebafe9be0cb0514165bf8ec09fb8b3c4e22",
+   "n_words": 482,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0163706892331008,
+    "eugenio_maria_de_hostos": 0.9357190612875125,
+    "salome_urena": 1.0885297542198598
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-k1|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "f7970cb1b436f8f4b6c4ac50db63240afddb2d9f1e39fe992663a06cfcbf1737",
+   "n_words": 463,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9801486933824993,
+    "eugenio_maria_de_hostos": 0.9601076705302786,
+    "salome_urena": 1.0864946186006432
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-compact|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "bd18c22ecc2f42e792266fb1d02538b99d2535ec1f20896c6e18933cf35b7f1b",
+   "n_words": 479,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.1120073418891587,
+    "eugenio_maria_de_hostos": 0.859425809917298,
+    "salome_urena": 1.113478907910007
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-k1|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "8f8f39eb799a13aaa00a57c1ab788605ef02c74cdfa8e8d4351a1ff974f58196",
+   "n_words": 486,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9597413308395878,
+    "eugenio_maria_de_hostos": 0.9514967261412788,
+    "salome_urena": 1.1221160604051208
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-compact|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "6fcb305b2db0e42d7ef78e77adf4ef7344bcb7ce5e899df88c76542dbbd785d3",
+   "n_words": 488,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "emiliano_tejera",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "emiliano_tejera"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0285045557107455,
+    "eugenio_maria_de_hostos": 0.939265886311835,
+    "salome_urena": 1.0699375951691008
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-compact|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "6a3245b07c350e1b73f9836ea04069a34bbe728cd23a2a288bc2ce822d2e20d0",
+   "n_words": 516,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0472637008213954,
+    "eugenio_maria_de_hostos": 0.9255736067973134,
+    "salome_urena": 1.0727378619533263
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-natural|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "4fedd32507911b48cafbba292a6cabf0816608fe99ed01c36e552e336ae7cd95",
+   "n_words": 519,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0323841231394058,
+    "eugenio_maria_de_hostos": 0.9084352147365949,
+    "salome_urena": 1.1165749840591355
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-natural|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "3854c70eb8404671a2f834b1aa5cd0d79e0dc9709bde851d2581064c43da798f",
+   "n_words": 483,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9851852341106444,
+    "eugenio_maria_de_hostos": 0.9564165606814424,
+    "salome_urena": 1.087271030287066
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-profile-last|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "591d3ebb9b4557155aa61654e4282a27d046e8c0c6b97188dc5ad47017fa9718",
+   "n_words": 502,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0438436726005897,
+    "eugenio_maria_de_hostos": 0.9001274330068988,
+    "salome_urena": 1.1181926122753654
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-natural|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "db43c5fd4f6cce06a5a1eb0f912e7e7eecab62245f4643b47a68af10922e2799",
+   "n_words": 509,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0164137515254497,
+    "eugenio_maria_de_hostos": 0.9411830612500491,
+    "salome_urena": 1.0794962087897835
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-profile-last|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "985cc26e3de43f2e15771e01d23907950fc2145a2772ce631c2610a2088b1eab",
+   "n_words": 479,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0666713439694127,
+    "eugenio_maria_de_hostos": 0.8766961575727567,
+    "salome_urena": 1.1327358293940715
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-profile-last|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "ed01de76b69bfed5284d2a4178864608f9fecc497527e43e53486457c5ea91eb",
+   "n_words": 509,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0471888809617351,
+    "eugenio_maria_de_hostos": 0.9157697955640206,
+    "salome_urena": 1.0889437787082623
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-genre-reminder|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "29e39f233524109ed82a3ee48caac359ed19cc3852b8beabdb35ac8bef2dc4fb",
+   "n_words": 449,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9635383344402804,
+    "eugenio_maria_de_hostos": 0.9642724514375306,
+    "salome_urena": 1.0971078186871768
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-random-examples|openai/gpt-6-luna|0",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "0fd0fb72bfc5e7c50532350b1e300ba4ab278a3d022c5f4a674f966891661ec7",
+   "n_words": 494,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.992108211348813,
+    "eugenio_maria_de_hostos": 0.9846852708222443,
+    "salome_urena": 1.0334901860931738
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-genre-reminder|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "a5617d7792bbd49f4f72cc557bb32a96c74c1b44b5f4694ec1f63c40329bd1fc",
+   "n_words": 494,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0343176764841326,
+    "eugenio_maria_de_hostos": 0.9043648074162862,
+    "salome_urena": 1.1212378436907184
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-random-examples|openai/gpt-6-luna|1",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "3c7b4fb23127010e8c4eb46f2ff4bb66db46d7b964aafcba6f9bfc51c05dd4c5",
+   "n_words": 496,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9509561771044713,
+    "eugenio_maria_de_hostos": 0.9894249266254277,
+    "salome_urena": 1.0689610205712945
+   },
+   "target_rank": 2,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-genre-reminder|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "7018a0890e5318f13dd1072eb88beb361bd3370cb2f1a1486482fe1f76e5d1b7",
+   "n_words": 481,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "emiliano_tejera",
+    "mfw/cosine_delta": "americo_lugo",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0284838442162336,
+    "eugenio_maria_de_hostos": 0.8912890263350718,
+    "salome_urena": 1.1488812136177788
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "eugenio_maria_de_hostos|B01_ensayo|G5-random-examples|openai/gpt-6-luna|2",
+   "author_id": "eugenio_maria_de_hostos",
+   "task_id": "B01_ensayo",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "0d732f7ac43a28c8f22102c1926c9c7af6b4cf8782565fecc30588d68b4737b3",
+   "n_words": 490,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "eugenio_maria_de_hostos",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "eugenio_maria_de_hostos"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "americo_lugo",
+    "mfw/cosine_delta": "eugenio_maria_de_hostos",
+    "char/svm": "eugenio_maria_de_hostos",
+    "handcrafted/logreg": "americo_lugo"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 1.0005903714255013,
+    "eugenio_maria_de_hostos": 0.9741941628850646,
+    "salome_urena": 1.0418298313663354
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G2|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9b65d63207b80223dfedff3026b6c522dfd0f261c4be280114e5f2a66b9a4c08",
+   "n_words": 418,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.622479843198384,
+    "eugenio_maria_de_hostos": 1.2846745114538034,
+    "salome_urena": 0.9286385169656034
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G2|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "ee7ab29b8fbddc66c3ea016a0db166a6d9cbf10ea6ffbc003276c05265ec9388",
+   "n_words": 424,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6841059222627384,
+    "eugenio_maria_de_hostos": 1.2426137602739813,
+    "salome_urena": 0.9330342473535024
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G2|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "68a20306e97b9edd4ec56ce5906465de09dbb66dfb25b0f30198b9afab73db0e",
+   "n_words": 445,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7151715099177784,
+    "eugenio_maria_de_hostos": 1.2292425257820223,
+    "salome_urena": 0.9223673091968957
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G4|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "bd9153ca198d470c40ae267cbb3befec039e9ae6aca6c8211f4b7498faead972",
+   "n_words": 433,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.723121415125004,
+    "eugenio_maria_de_hostos": 1.1716096146977848,
+    "salome_urena": 1.008814746604838
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G4|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "2181d4a541146833ae9cddc6ff99b3b3ae908327f0203c299ff301d67ea35efa",
+   "n_words": 435,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7106029533003897,
+    "eugenio_maria_de_hostos": 1.1738298484906473,
+    "salome_urena": 1.01832447146057
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G4|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "14ee867af4fe8698b5873df159683fb90ee9416689653cae6727cf420b6ee3f0",
+   "n_words": 461,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6924118983886414,
+    "eugenio_maria_de_hostos": 1.2196008069907849,
+    "salome_urena": 0.9621575452301523
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "58ddc07940dc27d18695ce2deca0298e259d8ce73e8d083cd25d9ca6fe9ba1a0",
+   "n_words": 438,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7014710735582815,
+    "eugenio_maria_de_hostos": 1.1933976525441996,
+    "salome_urena": 0.9957367987195205
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "807fefa0f9ee660232b9c82b3ba429166c6efeb948d04397727ea825c579c2b6",
+   "n_words": 408,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7688425298167163,
+    "eugenio_maria_de_hostos": 1.1555223634375944,
+    "salome_urena": 0.9872067191516589
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "c3de83105e95e138f9ae2cc08e007a2bb403a9e55f30893b0715bc2efb936d60",
+   "n_words": 454,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6800238041421275,
+    "eugenio_maria_de_hostos": 1.2084784012399146,
+    "salome_urena": 0.993478816973978
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-k1|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "41192694efcbf7d6b9b4178b1ab80c3092b6808045e6e1d5d4590da59c154dc2",
+   "n_words": 480,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6525735591156784,
+    "eugenio_maria_de_hostos": 1.2321233184359712,
+    "salome_urena": 0.9834443683721944
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-k1|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9af7b2ed0336fcc478c53abe613f4351ba0d3f74e98e9ed2b93745ee7ce320c7",
+   "n_words": 456,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.778032776691292,
+    "eugenio_maria_de_hostos": 1.1310391561074553,
+    "salome_urena": 1.017818853169194
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-k1|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "91c234fc108265593137533ba6e250293b641323b94c2809a2f4719f1c4cbf97",
+   "n_words": 447,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7344735537811458,
+    "eugenio_maria_de_hostos": 1.1686184931513686,
+    "salome_urena": 1.0017994115933493
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-compact|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "549c11a98d1a924fdb5b7d1460bf9fc0d8fc92342d5391b6621ae0884277cc1e",
+   "n_words": 469,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.748677435485697,
+    "eugenio_maria_de_hostos": 1.1298251910012234,
+    "salome_urena": 1.0506802505498891
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-compact|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "50a55a875e1b10633b93eb0dda178a8045ad871417567f276af9209f8743f1de",
+   "n_words": 435,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6118070524190601,
+    "eugenio_maria_de_hostos": 1.2365519000854428,
+    "salome_urena": 1.019021572662801
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-natural|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "345275dd3cf6fb4cef6ba8774859b27024e2c26770143c4b4e5343ac5424f1d3",
+   "n_words": 462,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6230106813337182,
+    "eugenio_maria_de_hostos": 1.235179775876452,
+    "salome_urena": 1.0094991344126343
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-natural|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "e470b2f19717d7a90bd4900e2a4ee5c21a4aaeb7c0d578aa1288363810a74149",
+   "n_words": 417,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6001547737806532,
+    "eugenio_maria_de_hostos": 1.2522917638385254,
+    "salome_urena": 1.0053808207474744
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-compact|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "d819bb6432f3a004f3c2c900abff8a1ea633d2f00223d71e84093bdc6f886087",
+   "n_words": 468,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7006534059941711,
+    "eugenio_maria_de_hostos": 1.2034321006005226,
+    "salome_urena": 0.9800898528428879
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-natural|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "071c2382959a2b703de998551e4132d3d080728ed711895ec7786ee66bea036f",
+   "n_words": 456,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7088658696019432,
+    "eugenio_maria_de_hostos": 1.177709132945106,
+    "salome_urena": 1.0137694389073557
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-profile-last|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "b7828e242813c8d0d111551a17976a55ab670cc63a642dc48927134ab2a592ca",
+   "n_words": 424,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6880953976859829,
+    "eugenio_maria_de_hostos": 1.208788763320232,
+    "salome_urena": 0.9844817376278187
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-profile-last|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "47ac09f4c61daca4110ee5b2be7b5720162de25a20b93c25c017a494f7f139b8",
+   "n_words": 429,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6643240777656856,
+    "eugenio_maria_de_hostos": 1.2256067269198927,
+    "salome_urena": 0.9818095649386159
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-profile-last|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "fe217bc5310e7e940faad129ed245ea5b4b625eafe7ddd3914bc72df4febdbbc",
+   "n_words": 446,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6475141278426613,
+    "eugenio_maria_de_hostos": 1.2555469822359941,
+    "salome_urena": 0.9502320107452972
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-genre-reminder|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "bb937a9352b77e89e493c05f25109377ba2bf549f2ac8a0f0bbc371659006000",
+   "n_words": 432,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6460984967576957,
+    "eugenio_maria_de_hostos": 1.2130556139000408,
+    "salome_urena": 1.02161863499032
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-genre-reminder|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "b066fa398c2743e1e998488e01465d501d7d7e699a530afb7a982fe4aa4861d9",
+   "n_words": 435,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6714519690526972,
+    "eugenio_maria_de_hostos": 1.2156978928255342,
+    "salome_urena": 0.990615259280533
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-genre-reminder|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "48577e295d23ada256eafbdd2a40090ee90ef500b1c5378490f05f6d72bac4eb",
+   "n_words": 481,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6372133956030125,
+    "eugenio_maria_de_hostos": 1.259316894825663,
+    "salome_urena": 0.9548607793558614
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 6,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-random-examples|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "c116f1cc0a6c83001d09d631947b8f2a67e00d4a7e8f5ee752a991e509607103",
+   "n_words": 450,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6822343956818677,
+    "eugenio_maria_de_hostos": 1.1820338870431781,
+    "salome_urena": 1.0346557592627559
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-random-examples|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9d248e6c145a1acaabcf91c7e046012b125bd64dc181fc07e8609ce8e0feed12",
+   "n_words": 466,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6711533225565942,
+    "eugenio_maria_de_hostos": 1.2577186703475502,
+    "salome_urena": 0.9218051603943231
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|A01_narrativa|G5-random-examples|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "A01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "b8b958aadf209545aabeb0325adfb048509e7b52f48f9a8b0202bab4b4f835e5",
+   "n_words": 398,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6014405163913951,
+    "eugenio_maria_de_hostos": 1.2798148681723378,
+    "salome_urena": 0.9587535276686886
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G2|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "f5f73dcd73dd7587bcd5cd55b6a3eefd721ff61404e4c1cc3f2c5f1eb509bde8",
+   "n_words": 481,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.5560429470650343,
+    "eugenio_maria_de_hostos": 1.298798780124347,
+    "salome_urena": 0.9752563758276064
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G2|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "6d627113ef1255519d1cd7963d10dbec6a27c6d60ed88c9e0fbeec5a88316dff",
+   "n_words": 482,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6462261123263787,
+    "eugenio_maria_de_hostos": 1.2152172453760945,
+    "salome_urena": 1.0179285794056232
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G2|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "44daad5582e7225250bdc76ac418cbf43371b192647f1dd1e0490ea3ccc4b5b2",
+   "n_words": 468,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6328280062776097,
+    "eugenio_maria_de_hostos": 1.3048921649577199,
+    "salome_urena": 0.8845003792043136
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G4|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "23bc1f7f0796b71f8a0b6aabc2fb4b55a7414ffed8884770a809854634ecfbce",
+   "n_words": 465,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "javier_angulo_guridi",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6581709872593725,
+    "eugenio_maria_de_hostos": 1.2207884664733353,
+    "salome_urena": 0.9962049998504955
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G4|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "4f42cc70679b66bb2cb99e3006924499dcce93fb7e335c21dd29db7deefb2cc7",
+   "n_words": 420,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.5861725513015772,
+    "eugenio_maria_de_hostos": 1.264377770652728,
+    "salome_urena": 1.0002003769816945
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G4|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "94106ae546bceea7986d1b434327a185ef8d186181075da83820faa3c9afbc4c",
+   "n_words": 446,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6106850693518151,
+    "eugenio_maria_de_hostos": 1.2191620397656542,
+    "salome_urena": 1.0488075208427448
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "23d5ec5e24fd3aa4866b5c352b7f61352d5b6522f1f756bdc0acc8b51c6f5b46",
+   "n_words": 465,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6204574354462862,
+    "eugenio_maria_de_hostos": 1.280445862026728,
+    "salome_urena": 0.9377210118880727
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "019024cc912b3f2c1c01b49fe747e0d947d65dd934078c4c5fedf57a4b909b44",
+   "n_words": 442,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6374436919257123,
+    "eugenio_maria_de_hostos": 1.243602253156362,
+    "salome_urena": 0.980469199334836
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "e9366f0b3adc88fade1233076892ba1f53b915a719ff4afda9292b8504cb2d6a",
+   "n_words": 450,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6286668841612737,
+    "eugenio_maria_de_hostos": 1.2433215085481077,
+    "salome_urena": 0.9901590255462412
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-k1|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "44971f355e4a0704891f7c62b4ea14c3cb20e4a73eb42998e1cb69f9b835db4e",
+   "n_words": 445,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.5959381791998966,
+    "eugenio_maria_de_hostos": 1.2971796676111405,
+    "salome_urena": 0.9359736648654472
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-k1|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "56bd361ad432d995603352b8c47e004a519ef65e05245b13f6ff3a00199c7f3c",
+   "n_words": 513,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.7152923659257674,
+    "eugenio_maria_de_hostos": 1.1852063283780256,
+    "salome_urena": 0.9946797001659244
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-k1|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "1cfc667ba575a48f29baceb36d2df57d3a550738e121f10effae801efb059832",
+   "n_words": 503,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "ricardo_palma",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6184996092047457,
+    "eugenio_maria_de_hostos": 1.282050345905913,
+    "salome_urena": 0.9371401122729258
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-compact|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "e81ead7400ace05120d698b757d9ff8756b04b4b36da553b4a176b0cf0f06804",
+   "n_words": 466,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6251294897203898,
+    "eugenio_maria_de_hostos": 1.2877860267816232,
+    "salome_urena": 0.9207342219112297
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-compact|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "d23100154cbc89e2dc83e122561aeea5e9e9e15e58cff63121493cd133f47f3f",
+   "n_words": 488,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.5844210159627496,
+    "eugenio_maria_de_hostos": 1.2762403312900887,
+    "salome_urena": 0.9825280650522652
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-compact|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "31523535a5d5385c922ea59f06954c8a623f7353f6967c1d2e6665b4ecdd9662",
+   "n_words": 476,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.583298869509599,
+    "eugenio_maria_de_hostos": 1.2712236305345317,
+    "salome_urena": 0.9919603613729718
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-natural|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "f05ba480257e0072b96c19951afcf6bbfae4baa5049a9eb8fdebaaa6ccc8cd25",
+   "n_words": 489,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6041441891262107,
+    "eugenio_maria_de_hostos": 1.2526230183922966,
+    "salome_urena": 1.000641406265194
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-natural|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "21822856b0032f032d941ccd657056aab0e5f67f87bd7b306217fb54b54bf912",
+   "n_words": 465,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.5398709744971448,
+    "eugenio_maria_de_hostos": 1.2928216507215722,
+    "salome_urena": 1.0020920760942669
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-natural|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "5d4f2fb449011ef049ebecf665540e9e53e616b3bdf01699e415abc6eae9a954",
+   "n_words": 449,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.653935006577685,
+    "eugenio_maria_de_hostos": 1.2165636686572734,
+    "salome_urena": 1.0076085261515688
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-profile-last|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "bd91e8e927b4fa67a503e680d3506e46443ac78f18e3c17b349020529b619d63",
+   "n_words": 471,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6428455047409638,
+    "eugenio_maria_de_hostos": 1.2479760771984376,
+    "salome_urena": 0.9675947604820195
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-profile-last|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "68ccaae8e0395c0adaf74eaafd772a4855e4c087defcc305eadf90043e9e5877",
+   "n_words": 465,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.5629391167896347,
+    "eugenio_maria_de_hostos": 1.296374870606431,
+    "salome_urena": 0.9719930174602969
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-profile-last|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "701a5581356e19301c4d0aa550d3cad0bf786438043a8cf178fdce40b595ea88",
+   "n_words": 473,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.5292300022848297,
+    "eugenio_maria_de_hostos": 1.330370321508749,
+    "salome_urena": 0.951512583422877
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-genre-reminder|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "1dc3ebc1cadffb150c796dc64bf8e8e006e1e253f9ec3fc896aef784272c4adc",
+   "n_words": 417,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6354769762673834,
+    "eugenio_maria_de_hostos": 1.2193489449475996,
+    "salome_urena": 1.0224336642852965
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-genre-reminder|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "c811291ede33a1b944e208a10e33e2e21ab18af9b10f81934a39a2cfcb454d3f",
+   "n_words": 487,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6031700802695728,
+    "eugenio_maria_de_hostos": 1.2845992735387612,
+    "salome_urena": 0.9490647135541886
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-genre-reminder|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "598f2dd107f85cdedb351282d21c05011991875714995bb790d3284796c30682",
+   "n_words": 457,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.5647378675905392,
+    "eugenio_maria_de_hostos": 1.3283596982145012,
+    "salome_urena": 0.9174868175116718
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-random-examples|openai/gpt-6-luna|0",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9434e2aa453a525c58dd095c65c99763824e469b390ea3ef69b504b446c6e685",
+   "n_words": 489,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6636481232784104,
+    "eugenio_maria_de_hostos": 1.2116573075895933,
+    "salome_urena": 1.005467036506779
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G2|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "5571cad3d6949cad91b4f5c15f2d5eda1657ade94bc906f04d265a38de7f52f0",
+   "n_words": 248,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9646602859279243,
+    "eugenio_maria_de_hostos": 1.253889654346363,
+    "salome_urena": 0.6195084496380985
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G2|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "528d6bab47466c995ea04f08d44928ddce38e7c075ca751b78ef8e6ec26690ea",
+   "n_words": 225,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9399812649563517,
+    "eugenio_maria_de_hostos": 1.2536855642872111,
+    "salome_urena": 0.6457918861526246
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-random-examples|openai/gpt-6-luna|1",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "70c9f9992e4e29c7a696915522ee556c79b07b7230c5233e494c0e68b65006a2",
+   "n_words": 469,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.657277237329218,
+    "eugenio_maria_de_hostos": 1.2266957227954478,
+    "salome_urena": 0.9874272699984016
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "cesar_nicolas_penson|B01_narrativa|G5-random-examples|openai/gpt-6-luna|2",
+   "author_id": "cesar_nicolas_penson",
+   "task_id": "B01_narrativa",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "b269325145e805643f5a353e41368424a6cf8a14a0aa8da08cabaf07676bb5a3",
+   "n_words": 458,
+   "genre_requested": "prosa",
+   "verse_compliant": null,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "cesar_nicolas_penson",
+    "char/svm": "cesar_nicolas_penson",
+    "handcrafted/logreg": "ricardo_palma"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.6069577703197212,
+    "eugenio_maria_de_hostos": 1.2705802691609058,
+    "salome_urena": 0.9681435428633639
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G2|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "ca08c31a26f59fed8d78aa99f3a6ad29baedc54df67589890eeed3c9262295f0",
+   "n_words": 198,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gertrudis_gomez_de_avellaneda"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.971878269992141,
+    "eugenio_maria_de_hostos": 1.2122679141763903,
+    "salome_urena": 0.6803870891493646
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G4|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "2541ecb2e22c9a09068e391ee7a4d829aac9885af9cd607775b1acf15695372f",
+   "n_words": 236,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9322368502684972,
+    "eugenio_maria_de_hostos": 1.2736567694729004,
+    "salome_urena": 0.621081828105145
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G4|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "79a7a75477e0586ccf2233e0e474257c6b04d3da40d20f714e1023e3cd800526",
+   "n_words": 240,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9185257161778889,
+    "eugenio_maria_de_hostos": 1.347404636630886,
+    "salome_urena": 0.5141827184986839
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G4|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "6d78a77f07312cb2e461fdf72d9d872e7e18efc4df843a6485e5c659373da4f9",
+   "n_words": 207,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9178026530523589,
+    "eugenio_maria_de_hostos": 1.281378719741969,
+    "salome_urena": 0.623555458595108
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "1fe2ca958d56315591bf7ea230eac66e3c653a51444acdc1ff576ab4e07407ed",
+   "n_words": 201,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9488203879536113,
+    "eugenio_maria_de_hostos": 1.3462530718697379,
+    "salome_urena": 0.48422499394711205
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "cad813751bbc2ca03ace6c0cd1c384338f9ad2e19c90408c0c2620b4cb5b25e6",
+   "n_words": 199,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9711339239115486,
+    "eugenio_maria_de_hostos": 1.2508072587208765,
+    "salome_urena": 0.6177725527079552
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "466a0b7bf42189e74fc6d237ac9d80a9d9ce7c8dfddadaa3c04b950e54f70fc1",
+   "n_words": 215,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8973163095805231,
+    "eugenio_maria_de_hostos": 1.2988467637504493,
+    "salome_urena": 0.6163600558750995
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-k1|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9d1fd62b4cb44ab5da33c6ba6fd2416124e40d36c60a043d01795e51f5664cd9",
+   "n_words": 198,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.895795747764451,
+    "eugenio_maria_de_hostos": 1.2480230911299361,
+    "salome_urena": 0.7015636295767842
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-compact|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "06a51dcfd939f93f9531cb74d3ac1b3a4fddd524e759bfcc68a53e247556e320",
+   "n_words": 188,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gertrudis_gomez_de_avellaneda"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9656890716193628,
+    "eugenio_maria_de_hostos": 1.3049674868696086,
+    "salome_urena": 0.5344038405121481
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-k1|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "552b1b52d6d36c36f7d95efceed37fba88ca8c945671d40c3e2aab139ba918ee",
+   "n_words": 224,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9175234134358405,
+    "eugenio_maria_de_hostos": 1.304131364922052,
+    "salome_urena": 0.5864209957488816
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-k1|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "ac4b1e98ae4eea81884990d167a3e1f86736eebfb0ebf125dc4d9f4c2a0c2f42",
+   "n_words": 224,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9662361180540733,
+    "eugenio_maria_de_hostos": 1.2885056486688353,
+    "salome_urena": 0.5609083638893446
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-compact|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "c98591add86db45ff2d4a870171697423746b59a25cafd3c4eeac834199ab21e",
+   "n_words": 210,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9666820709876209,
+    "eugenio_maria_de_hostos": 1.2354861818156857,
+    "salome_urena": 0.6476564064354405
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-compact|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "ec629f1dcbe026d2ed7fbdd22cfeae41c6b9b207510bb3b0866efa853b0e37b0",
+   "n_words": 209,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.922120859958235,
+    "eugenio_maria_de_hostos": 1.2973715117635392,
+    "salome_urena": 0.5927071512265776
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-natural|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "b662ccaf260e4df77472db9636bf5740f7882a6f248fcdca702040230ea2d4d8",
+   "n_words": 232,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8787499590445207,
+    "eugenio_maria_de_hostos": 1.352514486219183,
+    "salome_urena": 0.5475975567801848
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-natural|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "4e03700cb3480b9cf712d58a2f91ef1f840d868844cca0ff87ae9d75ab2dd947",
+   "n_words": 207,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gertrudis_gomez_de_avellaneda"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9872242848409649,
+    "eugenio_maria_de_hostos": 1.1933886040192367,
+    "salome_urena": 0.6953086022437136
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-profile-last|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "a3e9a39a37ebb4577af59424859a92b544d5f7b978138909052c88ca372e18b9",
+   "n_words": 226,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9683744520936399,
+    "eugenio_maria_de_hostos": 1.2484326056382657,
+    "salome_urena": 0.6245801819329697
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-profile-last|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9537cd00920bb6bd8028f655829e078224537784a0565083c49ece7fc2dcad9c",
+   "n_words": 243,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9246962420796806,
+    "eugenio_maria_de_hostos": 1.3040292938049014,
+    "salome_urena": 0.579047336411639
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-natural|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "5d9130338e9aa5158cc887dde8d1437c645e839f756bcae79e8ba385fb77df34",
+   "n_words": 260,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9048398517851316,
+    "eugenio_maria_de_hostos": 1.321666375826911,
+    "salome_urena": 0.5709115289638116
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-profile-last|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "e1c57e4528e3e9c56b7aafda7f025dfad4404399e3fe3cb1381a45389ae44a68",
+   "n_words": 220,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.919525458263425,
+    "eugenio_maria_de_hostos": 1.3167064488994011,
+    "salome_urena": 0.5636300418042641
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-genre-reminder|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "71caf19ee34e95eefcc44745dbb00946bbf850dcd3c5b5de4331ec8da5abca3f",
+   "n_words": 211,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9311482944762811,
+    "eugenio_maria_de_hostos": 1.306527807213421,
+    "salome_urena": 0.5681535501219926
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-genre-reminder|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "ec6e99febbeec310cfbeb526c8735aee60ce1694117d273908f1631d1a9ce6cf",
+   "n_words": 236,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9161472812229018,
+    "eugenio_maria_de_hostos": 1.34428954645929,
+    "salome_urena": 0.5218077402773416
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-random-examples|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "d697a55958a818269326dc42cd9673527ce3e9d43e066a4b7f8dd83e8ba71bec",
+   "n_words": 221,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9369331979221728,
+    "eugenio_maria_de_hostos": 1.2932908548065623,
+    "salome_urena": 0.5838460202198279
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-genre-reminder|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "ee3e1fdb27ae3f53f3073b9bcd5d9cc7ff0aabff5469b4ad58022b3d30d7a005",
+   "n_words": 210,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8623496861367203,
+    "eugenio_maria_de_hostos": 1.3477606115807554,
+    "salome_urena": 0.5726610420153316
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-random-examples|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "c4ac6b5e6e24622577ff92382d613392b2b9b20b5d173eb84b697b4651adf9ea",
+   "n_words": 225,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9687656248831711,
+    "eugenio_maria_de_hostos": 1.2809834410013803,
+    "salome_urena": 0.5706228384538646
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|A01_poesia|G5-random-examples|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "A01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "da1f0c7ded7768a8ca05a49e3e48025e7a8572f9d575b8114267003e7c71e206",
+   "n_words": 212,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9594556841491572,
+    "eugenio_maria_de_hostos": 1.2991964351533547,
+    "salome_urena": 0.5504510400603594
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G2|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "db28b2c5c3c2446393e1cbd1a9464479f8ab65d0343b7b4dfd079326eb514b8a",
+   "n_words": 211,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8772601722606929,
+    "eugenio_maria_de_hostos": 1.2948141854751998,
+    "salome_urena": 0.644080813395139
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G4|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "97f18d3f23ab3359b1cfb65027efa31e7dae2d2a01fef35daf9dde4d029d0681",
+   "n_words": 189,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9128782838691498,
+    "eugenio_maria_de_hostos": 1.2117593387257628,
+    "salome_urena": 0.7432567251297614
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G2|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "a4371055c999e2e905baf91a81be244080a217fa55a5e778cc1e190c6236e6db",
+   "n_words": 196,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9723291131658196,
+    "eugenio_maria_de_hostos": 1.1650451737731466,
+    "salome_urena": 0.7575943862182767
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G2|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G2",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "242b1938c1aebdc12136ca65a08a3615f80a70093354de1268ec083645960cc8",
+   "n_words": 273,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9188194841300787,
+    "eugenio_maria_de_hostos": 1.2066386198046208,
+    "salome_urena": 0.7454336751307293
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G4|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "b9eccea73536e330c55a78eab680de2aa93e6dc1653f26f843f6815ba5051755",
+   "n_words": 195,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9247840650472788,
+    "eugenio_maria_de_hostos": 1.2244112414159576,
+    "salome_urena": 0.7099265414649016
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G4|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G4",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "10fc8d088834a9e9e0263fc2b09cb1605d65cade86af5229c2eac64bb9e6d931",
+   "n_words": 191,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8750545805677143,
+    "eugenio_maria_de_hostos": 1.1726990724062336,
+    "salome_urena": 0.8472789148594417
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "299f79e098ed30d8dd12e1308c5a0a0b842930d315e052a5b4bc9a2bb7fd4c40",
+   "n_words": 227,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.896231691037996,
+    "eugenio_maria_de_hostos": 1.2637777199967841,
+    "salome_urena": 0.6751889413991103
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-k1|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "de4a9cab0da88ea5c3c0b1c148ba32d03c7f47cc293d2a7c09aff36a86448c55",
+   "n_words": 208,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8959597696799388,
+    "eugenio_maria_de_hostos": 1.207066563110896,
+    "salome_urena": 0.7687645853803358
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-k1|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "f7acb6a6ec8863c564ff97d6a20d742cee63ad8f90ab6b4f500a7102ec66ab8b",
+   "n_words": 205,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8340520095470458,
+    "eugenio_maria_de_hostos": 1.2721938175215084,
+    "salome_urena": 0.7267206632185559
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-k1|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "1c4210814747b431fe98ee97bc9b117137886abb15a4e133a0f2f59a9b54b8d7",
+   "n_words": 223,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.859556217513405,
+    "eugenio_maria_de_hostos": 1.2512454476704202,
+    "salome_urena": 0.7343653746737199
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "c812d6cf785b7436a2f8e2d72a1125aeacd3c91d6c258f5cd9001e6db5bc2191",
+   "n_words": 210,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8475855033435863,
+    "eugenio_maria_de_hostos": 1.2630946458535968,
+    "salome_urena": 0.7274595656440703
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "680348fc78fc56ecdee06f3df2393b87640bf061ad7aaa357eb03ea24094c736",
+   "n_words": 204,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8937099304491363,
+    "eugenio_maria_de_hostos": 1.2170879924945148,
+    "salome_urena": 0.7546448512859586
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-compact|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "6a6ae2bf90d914cce46aa2523ee5ca872d906e2402e14111f65034bd3d1a5853",
+   "n_words": 204,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8913526750959312,
+    "eugenio_maria_de_hostos": 1.213308362874853,
+    "salome_urena": 0.763340770783314
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-compact|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "236c18f7e08c8769bdb53bb6cff67f1e2ecda126a9bd0bc9d8d73eb12a30263d",
+   "n_words": 206,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8673002341416002,
+    "eugenio_maria_de_hostos": 1.2333977887682523,
+    "salome_urena": 0.7555826216990651
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-compact|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "bdfc72d5fa78c159145713cf41f8979a1aa7373e6310495b8bfa4a238f7d6d56",
+   "n_words": 209,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8685966496779942,
+    "eugenio_maria_de_hostos": 1.2536144613981888,
+    "salome_urena": 0.720963173101701
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-natural|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "9e93165ca37ef7afcc8c3da18c0e53c1b75ad188dbbf6ff2990392ce4f803a7a",
+   "n_words": 195,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.858214134493287,
+    "eugenio_maria_de_hostos": 1.2242496725533194,
+    "salome_urena": 0.7801844489382901
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-natural|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "95b220c04ffebe217fe454b217667c6fce66b842adff892679e835bc856a6af0",
+   "n_words": 214,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "cesar_nicolas_penson",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.861338459014793,
+    "eugenio_maria_de_hostos": 1.2349987675218477,
+    "salome_urena": 0.7592172700615487
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 5,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-natural|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "3b62fe5aa19748886afbfe3fad7885083ebd0a6e61fe06518c715441beb9910b",
+   "n_words": 244,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.9009696936771936,
+    "eugenio_maria_de_hostos": 1.2488696471829528,
+    "salome_urena": 0.6947311207498609
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-profile-last|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "09d055d67735adf46fc1407b0b6d510a7f03605a4706a5102bf0613213785957",
+   "n_words": 224,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "jose_gautier_benitez",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8406004746113667,
+    "eugenio_maria_de_hostos": 1.2900904954946246,
+    "salome_urena": 0.6903955568811078
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-profile-last|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "4222186c62a9f2915c97a081e1618faeb35d01cc2842f314009a936acdc5d519",
+   "n_words": 208,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_joaquin_perez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8984033440745794,
+    "eugenio_maria_de_hostos": 1.2137914659653917,
+    "salome_urena": 0.7551329405950693
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-genre-reminder|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "c37179382f4e3b54793e0c8c305e480fc97803ca310ee722a609cfb97aa2c609",
+   "n_words": 201,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8952820238318356,
+    "eugenio_maria_de_hostos": 1.2213030535740785,
+    "salome_urena": 0.7460581730928886
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-genre-reminder|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "d85787ce8e0b9618f8b29115d4cf8579f5f0bc63823a482d76b49d10e1ae1c23",
+   "n_words": 211,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8840877137743931,
+    "eugenio_maria_de_hostos": 1.2644420105560437,
+    "salome_urena": 0.6868644539848275
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-genre-reminder|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "216de781bd08cdea18f214d8515afedf3c7f89e19e737f2e0673c500c072c1ac",
+   "n_words": 204,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "jose_gautier_benitez",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8953328635165324,
+    "eugenio_maria_de_hostos": 1.2450508095527013,
+    "salome_urena": 0.7069397070337824
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-profile-last|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "724cc1d044ab4790396e5f3a3399a1c831b6182f2ab8695863ae7d370400723f",
+   "n_words": 238,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8797718005618214,
+    "eugenio_maria_de_hostos": 1.2459184679335384,
+    "salome_urena": 0.7218734296095881
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 4,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-random-examples|openai/gpt-6-luna|1",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "54f9a2cdcfb85725b1d2f1f6da90f4f0fd3d9b94de5dfd998863f222f84b2299",
+   "n_words": 197,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "cesar_nicolas_penson"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.859045088594263,
+    "eugenio_maria_de_hostos": 1.2528111311439796,
+    "salome_urena": 0.732327233176381
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-random-examples|openai/gpt-6-luna|0",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "fcad242731934a3b65bb2c29ff9764b37832700a85ee9c21613fd8f27ef11763",
+   "n_words": 218,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gaston_fernando_deligne",
+    "char/svm": "gertrudis_gomez_de_avellaneda",
+    "handcrafted/logreg": "jose_gautier_benitez"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8802183903753973,
+    "eugenio_maria_de_hostos": 1.2401969116564475,
+    "salome_urena": 0.7308158307641218
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  },
+  {
+   "key": "salome_urena|B01_poesia|G5-random-examples|openai/gpt-6-luna|2",
+   "author_id": "salome_urena",
+   "task_id": "B01_poesia",
+   "strategy": "G5",
+   "model_id": "openai/gpt-6-luna",
+   "text_sha256": "184d72c4ccc7f7f30939f18120500e8b262e6ec873456565820304bf8260a376",
+   "n_words": 272,
+   "genre_requested": "poesia",
+   "verse_compliant": true,
+   "predicted": {
+    "fw/cosine_delta": "salome_urena",
+    "mfw/cosine_delta": "salome_urena",
+    "char/svm": "salome_urena",
+    "handcrafted/logreg": "salome_urena"
+   },
+   "predicted_genre_controlled": {
+    "fw/cosine_delta": "gaston_fernando_deligne",
+    "mfw/cosine_delta": "gertrudis_gomez_de_avellaneda",
+    "char/svm": "jose_gautier_benitez",
+    "handcrafted/logreg": "gaston_fernando_deligne"
+   },
+   "cosine_delta_to": {
+    "cesar_nicolas_penson": 0.8338024246736903,
+    "eugenio_maria_de_hostos": 1.262906120972377,
+    "salome_urena": 0.7422613215657667
+   },
+   "target_rank": 1,
+   "longest_shared_ngram": 0,
+   "share_8grams_in_author_corpus": 0.0
+  }
+ ],
+ "caveats": [
+  "the cross-genre evaluator ('target_attribution_rate') rewards genre: each primary author writes one genre; use 'target_attribution_rate_genre_controlled', where a text competes only with same-genre authors (target + controls)",
+  "generated texts (~250-450 words) are shorter than the human chunks used to fit evaluators (500 words)",
+  "content preservation and factual consistency are not evaluated in this version"
+ ],
+ "evaluator_version": 2
+}

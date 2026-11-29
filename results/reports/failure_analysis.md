@@ -11,7 +11,9 @@
 |---|---|---|---|---|
 | EXP-PILOT-OR-PAID-01 | `pilot_openrouter_paid_v2` | 9 (8 familias) | 274 / 324 | Qwen 3.7 Flash excluido por el cortacircuitos (4/36): agota los 2.500 tokens en razonamiento oculto pese a `effort: low`; Mistral Small 19/36 por el mismo motivo |
 | EXP-DIAG-G5-01 | `diag_g5_gemma4_31b_v1` | Gemma 4 31B | 162 / 162 | 9 variantes × 6 celdas × 3 repeticiones |
-| EXP-DIAG-G5-01 | `diag_g5_qwen25_3b_v1` | Qwen 2.5 3B (local) | 162 / 162 | **inválida para la familia G5**: prompts recortados por la ventana de contexto de Ollama (v2 en curso) |
+| EXP-DIAG-G5-01 | `diag_g5_qwen25_3b_v1` | Qwen 2.5 3B (local) | 162 / 162 | **inválida para la familia G5**: prompts recortados por la ventana de contexto de Ollama |
+| EXP-DIAG-G5-01 | `diag_g5_qwen25_3b_v2` | Qwen 2.5 3B (local, `num_ctx` 8192) | 162 / 162 | repetición sin recorte |
+| EXP-DIAG-G5-01 | `diag_g5_gpt6luna_v1` | GPT-6 Luna | 162 / 162 | añadida a petición del investigador |
 | EXP-ABL-01 | `abl_components_v1` | Gemma 4 31B, GPT-6 Luna | 286 / 288 | 8 condiciones sin nombre del autor |
 | EXP-CF-01 | `cf_signals_v2` | Gemma 4 31B, GPT-6 Luna | 178 / 180 | v1 invalidada por un error de configuración (colisión de claves) |
 | EXP-PILOT-OR-FREE-01 | `pilot_openrouter_free_gemma4_v1` | Gemma 4 31B (gratuito) | 1 / 36 | 37 respuestas HTTP 429 del proveedor: el nivel gratuito no es viable para experimentar |
@@ -70,6 +72,16 @@ diferencia es interpretable, y el propio evaluador es parte del problema (secci�
 - Además, con un perfil de otro género, Gemma rompió la forma pedida en el 33 % de los textos; GPT-6
   Luna, en ninguno (F15).
 
+**Actualización con tres modelos (EXP-DIAG-G5-01: Gemma 4 31B, GPT-6 Luna, Qwen 3B sin recorte):**
+
+- La inferioridad de G5 **no se reproduce**. Con el prompt completo, Qwen G5 obtiene 0,78 (G2 y G4:
+  0,72). En GPT-6 Luna, G5 = 0,67 frente a 0,61–0,83 de las variantes; ningún intervalo pareado excluye 0.
+  El resultado del piloto original se explica, con la evidencia disponible, por el recorte del prompt y
+  por n = 6.
+- **Mitigación probada:** en Qwen 3B, G5 escribió en prosa 4 de 6 poemas pedidos. Añadir al final un
+  recordatorio del género, cambiando solo esa variable, lo redujo a 0 de 6. El perfil en lenguaje natural
+  también dio 0 de 6 (Fisher exacto p = 0,06; n pequeño). GPT-6 Luna y Gemma no presentaron ese fallo.
+
 ## 4. Fallos de la metodología (F19)
 
 1. Un evaluador que mezcla géneros premia el género (G0 = 100 % en el piloto). Corregido con
@@ -86,13 +98,12 @@ diferencia es interpretable, y el propio evaluador es parte del problema (secci�
 ## 5. Qué no podemos concluir
 
 - Qué modelo preserva mejor la identidad lingüística: n = 6 por celda y el evaluador es poco sensible.
-- Que PLIM (G5) sea mejor o peor que sus componentes.
+- Que PLIM (G5) sea mejor o peor que sus componentes: en tres modelos, ninguna diferencia pareada excluye 0.
 - Que la homogeneización observada sea propia de los modelos y no de la longitud o la composición de
   los conjuntos.
 
 ## 6. Siguientes pasos
 
-- Repetir EXP-DIAG-G5-01 en local con `num_ctx` correcto (en curso).
 - Evaluar con un evaluador más sensible: embeddings de estilo como evaluadores y evaluación humana ciega.
 - Análisis de potencia para fijar repeticiones antes del benchmark ampliado.
 - Mitigaciones (TASK-15): recordatorio de género, perfil compacto, selección entre candidatos.
