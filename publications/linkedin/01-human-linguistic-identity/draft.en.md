@@ -1,4 +1,5 @@
 Human Linguistic DNA in the Age of AI · Part 01/10
+Human linguistic DNA
 
 Why can we often recognise someone by the way they write, even when the text is unsigned?
 
@@ -15,7 +16,7 @@ Three questions drive the series:
 2. What does a model need, without retraining, to get close to an author?
 3. Does AI reduce the diversity between voices?
 
-Over ten parts we will share what works and, above all, what fails.
+Over ten parts we will share what works and, above all, what fails: we built an open failure benchmark to measure where LLMs lose a person's linguistic identity.
 
 Which feature of your writing do you think gives you away?
 

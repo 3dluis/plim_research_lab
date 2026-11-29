@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T11:49:23.321351</dc:date>
+    <dc:date>2026-11-29T12:35:43.817814</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 40.4352 293.544 40.4352 308.124
 L 40.4352 445.176 
 Q 40.4352 459.756 52.0992 459.756 
 z
-" clip-path="url(#pc3a0a1d59a)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p49256fb030)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="axes_2">
@@ -55,7 +55,7 @@ Q 405.9072 293.544 405.9072 308.124
 L 405.9072 445.176 
 Q 405.9072 459.756 417.5712 459.756 
 z
-" clip-path="url(#pc3a0a1d59a)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p49256fb030)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="axes_3">
@@ -70,7 +70,7 @@ Q 40.4352 468.504 40.4352 483.084
 L 40.4352 620.136 
 Q 40.4352 634.716 52.0992 634.716 
 z
-" clip-path="url(#pc3a0a1d59a)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p49256fb030)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="axes_4">
@@ -85,7 +85,7 @@ Q 405.9072 468.504 405.9072 483.084
 L 405.9072 620.136 
 Q 405.9072 634.716 417.5712 634.716 
 z
-" clip-path="url(#pc3a0a1d59a)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p49256fb030)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="axes_5">
@@ -100,7 +100,7 @@ Q 40.4352 643.464 40.4352 658.044
 L 40.4352 795.096 
 Q 40.4352 809.676 52.0992 809.676 
 z
-" clip-path="url(#pc3a0a1d59a)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p49256fb030)" style="fill: #111f36; stroke: #00b8d9; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="axes_6">
@@ -115,7 +115,7 @@ Q 405.9072 643.464 405.9072 658.044
 L 405.9072 795.096 
 Q 405.9072 809.676 417.5712 809.676 
 z
-" clip-path="url(#pc3a0a1d59a)" style="fill: #111f36; stroke: #94a3b8; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p49256fb030)" style="fill: #111f36; stroke: #94a3b8; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="text_1">
@@ -2511,7 +2511,7 @@ z
   </g>
   <g id="text_20">
    <!-- Conceptual infographic (no experimental data shown) -->
-   <g style="fill: #00b8d9" transform="translate(46.656 889.38) scale(0.12 -0.12)">
+   <g style="fill: #00b8d9" transform="translate(46.656 869.94) scale(0.12 -0.12)">
     <use xlink:href="#DejaVuSans-26"/>
     <use xlink:href="#DejaVuSans-52" transform="translate(69.828125 0)"/>
     <use xlink:href="#DejaVuSans-51" transform="translate(131.015625 0)"/>
@@ -2567,7 +2567,7 @@ z
   </g>
   <g id="text_21">
    <!-- Features implemented in plim/linguistics/features.py. References: Coulthard (2004); Grieve (2007); Stamatatos (2009). -->
-   <g style="fill: #94a3b8" transform="translate(46.656 925.871344) scale(0.105 -0.105)">
+   <g style="fill: #94a3b8" transform="translate(46.656 950.051344) scale(0.105 -0.105)">
     <defs>
      <path id="DejaVuSans-11" d="M 684 794 
 L 1344 794 
@@ -2890,7 +2890,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pc3a0a1d59a">
+  <clipPath id="p49256fb030">
    <rect x="0" y="0" width="777.6" height="972"/>
   </clipPath>
  </defs>

@@ -1,0 +1,155 @@
+{
+ "data": {
+  "sources": [
+   "results/benchmark/scorecards/*.json",
+   "results/benchmark/metrics/detections_pilot_openrouter_paid_v2.jsonl"
+  ],
+  "experiment_id": "EXP-PILOT-OR-PAID-01",
+  "rows": [
+   {
+    "model": "anthropic/claude-haiku-5.5",
+    "planned": 36,
+    "ok": 36,
+    "technical_errors": 0,
+    "F21_rate": 0.7222222222222222,
+    "F07_rate": 1.0,
+    "cost_usd": 0.034639,
+    "median_latency_s": 8.127187958481954,
+    "output_tokens": 51134
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "planned": 36,
+    "ok": 36,
+    "technical_errors": 0,
+    "F21_rate": 0.2222222222222222,
+    "F07_rate": 0.9166666666666666,
+    "cost_usd": 0.522458,
+    "median_latency_s": 10.594946146011353,
+    "output_tokens": 34102
+   },
+   {
+    "model": "deepseek/deepseek-v4-flash",
+    "planned": 36,
+    "ok": 35,
+    "technical_errors": 1,
+    "F21_rate": 0.2571428571428571,
+    "F07_rate": 0.9166666666666666,
+    "cost_usd": 0.017692,
+    "median_latency_s": 9.999115250015166,
+    "output_tokens": 42077
+   },
+   {
+    "model": "google/gemini-3.1-flash-lite",
+    "planned": 36,
+    "ok": 36,
+    "technical_errors": 0,
+    "F21_rate": 0.08333333333333333,
+    "F07_rate": 1.0,
+    "cost_usd": 0.062418,
+    "median_latency_s": 4.2635561670176685,
+    "output_tokens": 30416
+   },
+   {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "planned": 36,
+    "ok": 36,
+    "technical_errors": 0,
+    "F21_rate": 0.3888888888888889,
+    "F07_rate": 1.0,
+    "cost_usd": 0.050318,
+    "median_latency_s": 6.111308999476023,
+    "output_tokens": 18961
+   },
+   {
+    "model": "mistralai/mistral-small-2603",
+    "planned": 36,
+    "ok": 19,
+    "technical_errors": 6,
+    "F21_rate": 0.7894736842105263,
+    "F07_rate": 1.0,
+    "cost_usd": 0.051998,
+    "median_latency_s": 13.165795749984682,
+    "output_tokens": 39658
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "planned": 36,
+    "ok": 36,
+    "technical_errors": 0,
+    "F21_rate": 0.05555555555555555,
+    "F07_rate": 0.8333333333333334,
+    "cost_usd": 0.018418,
+    "median_latency_s": 6.525818687485298,
+    "output_tokens": 22025
+   },
+   {
+    "model": "openai/gpt-6-sol",
+    "planned": 36,
+    "ok": 36,
+    "technical_errors": 0,
+    "F21_rate": 0.027777777777777776,
+    "F07_rate": 0.6666666666666666,
+    "cost_usd": 0.335546,
+    "median_latency_s": 6.348167416523211,
+    "output_tokens": 18743
+   },
+   {
+    "model": "qwen/qwen3.7-flash",
+    "planned": 36,
+    "ok": 4,
+    "technical_errors": 7,
+    "F21_rate": 0.25,
+    "F07_rate": null,
+    "cost_usd": 0.007285,
+    "median_latency_s": 27.40132745853043,
+    "output_tokens": 9974
+   }
+  ],
+  "note": "alphabetical order; no ranking"
+ },
+ "figures": [
+  {
+   "figure_id": "P09-F1",
+   "part": 9,
+   "lang": "es",
+   "kind": "data",
+   "experiment_id": "EXP-PILOT-OR-PAID-01",
+   "data_source": "results/benchmark/scorecards/*.json; results/benchmark/metrics/detections_pilot_openrouter_paid_v2.jsonl",
+   "data_commit": "2401eea",
+   "model": "9 models via OpenRouter",
+   "sample_size": "4-36 valid generations per model",
+   "metric": "valid generations; F21 rate; F07 rate; total cost",
+   "unit": "count; proportion; USD",
+   "method": "per-model scorecards; LIFA rule detectors",
+   "limitations": "n=6 per cell; no ranking; F07 applies to a subset of tasks",
+   "generated_at": "2026-11-29T16:36:33+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/09-llm-benchmark/infographic.es.png",
+    "publications/linkedin/09-llm-benchmark/infographic.es.svg"
+   ]
+  },
+  {
+   "figure_id": "P09-F1",
+   "part": 9,
+   "lang": "en",
+   "kind": "data",
+   "experiment_id": "EXP-PILOT-OR-PAID-01",
+   "data_source": "results/benchmark/scorecards/*.json; results/benchmark/metrics/detections_pilot_openrouter_paid_v2.jsonl",
+   "data_commit": "2401eea",
+   "model": "9 models via OpenRouter",
+   "sample_size": "4-36 valid generations per model",
+   "metric": "valid generations; F21 rate; F07 rate; total cost",
+   "unit": "count; proportion; USD",
+   "method": "per-model scorecards; LIFA rule detectors",
+   "limitations": "n=6 per cell; no ranking; F07 applies to a subset of tasks",
+   "generated_at": "2026-11-29T16:36:33+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/09-llm-benchmark/infographic.en.png",
+    "publications/linkedin/09-llm-benchmark/infographic.en.svg"
+   ]
+  }
+ ]
+}

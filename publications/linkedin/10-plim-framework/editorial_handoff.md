@@ -1,29 +1,60 @@
 # Entrega editorial · Parte 10/10
 
+> Documento para el perfeccionamiento editorial posterior. Las cifras no se repiten aquí: están en
+> `evidence.md` y `figure_data.json`. No modificar valores, referencias ni la etiqueta de texto generado por IA.
+
+## Identificación
+
 | Campo | Valor |
 |---|---|
-| Título (es) | PLIM: hacia una identidad lingüística independiente del modelo |
-| Título (en) | PLIM: towards a model-independent linguistic identity |
+| Publicación | 10/10 |
+| Título (es) | Hacia una inteligencia artificial que preserve nuestra identidad |
+| Título (en) | Towards an AI that preserves our identity |
 | Estado editorial | WAITING_FOR_EVIDENCE |
-| Commit de referencia | b568a9e |
+| Commit de referencia | 2401eea (feature/research-foundation) |
+| Tareas del benchmark | TASK-12, TASK-15 |
+| Experimentos | pendientes: mitigaciones (TASK-15), benchmark ampliado |
+| Hipótesis | H2–H8 |
+| Categorías de fallo | — |
 
-No hay borrador: la evidencia disponible no basta. Este documento se completará cuando
-existan resultados.
+## Pregunta de investigación
 
-## Evidencia disponible
+¿Qué arquitectura y qué mitigaciones reducen los fallos sin modificar los modelos?
 
-- Arquitectura: docs/architecture/overview.md (propuesta, no resultado).
-- PLIM-SLM: docs/roadmap.md (línea futura, no iniciada).
+## Contexto científico y continuidad
 
-## Investigación pendiente
+Serie «El ADN lingüístico humano en la era de la inteligencia artificial». Viene de la Parte 09 («No todos los LLM fallan de la misma manera»). Cierra la serie.
+Modelos: —. Autores: —.
+Métricas: PLIM-RI (por definir).
 
-Requiere los resultados de las Partes 07–09 y la evaluación de las hipótesis H2–H8.
+## Hallazgos, datos exactos e interpretación
 
-## Regla editorial específica
+- Hallazgos y lectura: `findings.md` (solo afirmaciones con evidencia).
+- Datos exactos con su archivo de origen: `evidence.md`; valores de la gráfica: `figure_data.json`.
+- Fallos y causas (demostradas frente a sospechadas): `failure_analysis.md`.
+- Mitigaciones: `mitigation_analysis.md`.
 
-Separar arquitectura propuesta, resultados y trabajo futuro.
+## Limitaciones
 
-## Eje transversal (análisis de fallos)
+`limitations.md`. Resumen de confusores: —.
 
-El borrador deberá explicar qué intentamos, qué ocurrió, qué falló (modelo o metodología),
-la evidencia, las causas investigadas, las mitigaciones y la lección para la comunidad.
+## Contribución a la comunidad
+
+Pendiente de resultados. Detalle por audiencia en `community_impact.md`.
+
+## Material editorial
+
+Sin borrador: la entrega espera evidencia (ver estado).
+
+Gráficas: infographic.en.png, infographic.en.svg, infographic.es.png, infographic.es.svg (1080 × 1350; se regeneran desde la raíz del repositorio con
+`python publications/linkedin/10-plim-framework/generate_figures.py`).
+Referencias verificadas: `references.bib`.
+
+Preguntas sugeridas para la comunidad: —
+
+## Revisión pendiente (humana / editorial)
+
+- Voz y ritmo en ambos idiomas sin alterar cifras, referencias ni el carácter exploratorio.
+- Verificar que cada cifra del texto coincide con `evidence.md` tras cualquier edición.
+- Volver a ejecutar `python scripts/validate_linkedin_posts.py` (máximo 2.500 caracteres por idioma).
+- No convertir hipótesis en hallazgos ni ordenar modelos.

@@ -1,8 +1,8 @@
-# Contribución a la comunidad · Parte 06
+# Impacto para la comunidad · Parte 06
 
-Documenta, con datos abiertos, cómo un evaluador mal calibrado puede inflar la «personalización» y qué fallos concretos (formato, homogeneización) deben medirse antes de comparar modelos.
-
-- **Ingenieros de IA:** Calibrar el evaluador por género antes de comparar estrategias; medir el cumplimiento de formato.
-- **Arquitectos de IA:** Más contexto (G5) no implicó mejor resultado en un modelo pequeño; medir antes de combinar componentes.
-- **Investigadores:** Datos, prompts y generaciones registrados con hash para replicar el piloto.
-- **Escritores:** Los textos generados pierden diferencias entre voces (señal exploratoria).
+- **Ingenieros y arquitectos de IA:** auditar la ventana de contexto real del servidor; un recorte silencioso invalida comparaciones.
+- **Investigadores y científicos de datos:** evaluar por dimensiones con umbrales calibrados en humanos, no con una sola métrica.
+- **Lingüistas y escritores:** los modelos modernizan la ortografía por defecto; preservar rasgos de época requiere pedirlo y medirlo.
+- **Universidades:** el benchmark y su registro de fallos son reutilizables en docencia de evaluación de LLM.
+- **Usuarios de IA:** fórmulas y Markdown recurrentes delatan el estilo del modelo por encima del pedido.
+- **Comunidad dominicana y caribeña:** documenta qué se pierde de autores propios al recrearlos con IA.

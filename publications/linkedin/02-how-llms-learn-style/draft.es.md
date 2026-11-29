@@ -1,4 +1,5 @@
 El ADN lingüístico humano en la era de la IA · Parte 02/10
+¿Los LLM aprenden nuestro estilo o simplemente lo imitan?
 
 Cuando le pedimos a un modelo de lenguaje que escriba «como Hostos», ¿qué ocurre por dentro?
 
@@ -11,7 +12,7 @@ Conviene separar tres cosas que a menudo se confunden:
 • Aprender un estilo: generalizar esos rasgos a temas nuevos.
 • Memorizar: devolver fragmentos del texto original.
 
-Nuestro primer piloto midió la tercera. Con un modelo local de 3.000 millones de parámetros, la secuencia más larga compartida con la obra del autor fue de 5 o 6 palabras: no hubo copia literal. Pero no podemos afirmar qué obras vio cada modelo durante su preentrenamiento, y eso limita cualquier conclusión sobre lo que «sabe» de un autor.
+Nuestro benchmark mide la tercera. Con nueve modelos, como máximo el 3 % de los textos de cada uno compartió un pasaje largo con la obra del autor. Un preprint reciente advierte del caso contrario: una imitación aparente que venía de copiar frases de los ejemplos (Gupta e Ishihara, 2026). Además, no podemos saber qué obras vio cada modelo durante su preentrenamiento, y eso limita cualquier conclusión sobre lo que «sabe» de un autor.
 
 El fallo que más nos enseñó no fue del modelo, sino de la medición: al principio, un texto genérico ya parecía «de Hostos» porque era un ensayo. Lo explicaremos en la Parte 04.
 
@@ -19,6 +20,6 @@ El fallo que más nos enseñó no fue del modelo, sino de la medición: al princ
 
 Repositorio: github.com/3dluis/plim_research_lab
 
-Referencias: Vaswani et al. (2017), arXiv:1706.03762; Brown et al. (2020), arXiv:2005.14165; Wang et al. (2025), Findings of EMNLP
+Referencias: Vaswani et al. (2017), arXiv:1706.03762; Brown et al. (2020), arXiv:2005.14165; Gupta e Ishihara (2026), arXiv:2611.05771 (preprint)
 
 #ModelosDeLenguaje #LLM #AprendizajeEnContexto #Estilometría #InteligenciaArtificial #PLN

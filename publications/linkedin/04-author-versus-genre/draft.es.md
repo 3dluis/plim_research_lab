@@ -1,6 +1,7 @@
 El ADN lingüístico humano en la era de la IA · Parte 04/10
+Cuando una exactitud del 98 % puede resultar engañosa
 
-Un 95 % de acierto parece una buena noticia. En nuestro caso era una señal de alarma.
+Un 98 % de acierto parece una buena noticia. En nuestro caso era una señal de alarma.
 
 Queríamos comprobar algo previo a cualquier experimento con IA: ¿se distinguen Hostos, Penson y Salomé Ureña en sus propios textos? Siete clasificadores lo lograron con una exactitud equilibrada de 0,92 a 0,98.
 
@@ -12,7 +13,7 @@ Después, sumamos autores de control de la misma época y género: Lugo y Tejera
 
 Resultado: en narración y poesía, las exactitudes de 0,73–0,92 no superan lo que logra un clasificador que solo reconoce libros (p = 0,065 a 0,80). Solo en el ensayo aparece una señal de autor (p = 0,043), que no resiste la corrección por comparaciones múltiples.
 
-¿Dónde estuvo el fallo? En la metodología, no en el modelo. Una métrica alta con un diseño débil mide lo que no buscábamos. La mitigación fue cambiar la pregunta: comparar siempre dentro de un género y con una nula que respete la dependencia de los datos.
+¿Dónde estuvo el fallo? En la metodología, no en el modelo; nuestro benchmark lo registra como un fallo de evaluación. Una métrica alta con un diseño débil mide lo que no buscábamos. La mitigación fue cambiar la pregunta: comparar siempre dentro de un género y con una nula que respete la dependencia de los datos.
 
 Para quien evalúa sistemas de IA, la lección se extiende más allá de la literatura: antes de celebrar una exactitud, pregunta qué otra variable podría explicarla.
 

@@ -1,4 +1,5 @@
 El ADN lingüístico humano en la era de la IA · Parte 05/10
+Los sesgos invisibles de la identidad lingüística
 
 ¿Escribe igual una persona a los 33 años que quince años después? ¿Y si además cambian el país, la imprenta y la ortografía?
 
@@ -8,7 +9,7 @@ Nuestra primera explicación fue la ortografía. La pusimos a prueba creando, so
 
 Dos resultados en sentido contrario. Comparar el corpus diplomático con el normalizado cambió la exactitud en 0,007 como máximo: normalizar con cuidado no distorsionó la medida. Y el Tratado de sociología, que sus discípulos transcribieron de lecciones orales sin revisión del autor, se atribuyó a Hostos en el 85–100 % de los casos frente a otros ensayistas. La mediación editorial no borró su huella, aunque la cercanía temática con Moral social puede explicar parte del resultado.
 
-Lo que fallaba aquí no era un modelo de IA, sino nuestra suposición de que un autor tiene un único perfil estable. Un perfil lingüístico útil quizá tenga que describir rangos, épocas y ediciones, no un promedio.
+Nuestro benchmark de fallos los registra ya como tres categorías: sesgo ortográfico, sesgo editorial y fallo del evaluador. Lo que fallaba aquí no era un modelo de IA, sino nuestra suposición de que un autor tiene un único perfil estable. Un perfil lingüístico útil quizá tenga que describir rangos, épocas y ediciones, no un promedio.
 
 ¿Reconocerías tu forma de escribir de hace veinte años?
 

@@ -1,5 +1,8 @@
 # Entrega editorial · Parte 01/10
 
+> Documento para el perfeccionamiento editorial posterior. Las cifras no se repiten aquí: están en
+> `evidence.md` y `figure_data.json`. No modificar valores, referencias ni la etiqueta de texto generado por IA.
+
 ## Identificación
 
 | Campo | Valor |
@@ -8,64 +11,44 @@
 | Título (es) | El ADN lingüístico humano |
 | Título (en) | Human linguistic DNA |
 | Estado editorial | DRAFT_READY |
-| Commit de referencia | b568a9e (rama feature/research-foundation) |
-| Experimentos relacionados | Catálogo de autores y protocolo (no experimental) |
+| Commit de referencia | 2401eea (feature/research-foundation) |
+| Tareas del benchmark | — |
+| Experimentos | catálogo de autores, manifiesto documental |
+| Hipótesis | H1 |
+| Categorías de fallo | — |
 
-## Contexto científico
+## Pregunta de investigación
 
-Presenta el idiolecto, la estilometría, la motivación de PLIM, la selección de autores (y por qué tres no se pueden procesar todavía) y las preguntas de investigación.
+¿Qué es una identidad lingüística y por qué tiene sentido preguntar si un LLM puede reproducirla?
 
-## Hallazgos principales (solo con evidencia)
+## Contexto científico y continuidad
 
-- La serie parte de una pregunta abierta, no de un resultado favorable.
-- Tres de los seis autores tienen obstáculos documentales o legales; se registran, no se sustituyen.
-- La confusión autor–género obligó a añadir autores de control (detalle en la Parte 04).
+Serie «El ADN lingüístico humano en la era de la inteligencia artificial». Abre la serie. Prepara la Parte 02 («¿Los LLM aprenden nuestro estilo o simplemente lo imitan?»).
+Modelos: —. Autores: 6 principales + controles (catálogo).
+Métricas: —.
 
-## Datos exactos
+## Hallazgos, datos exactos e interpretación
 
-| Afirmación | Fuente y valor | Tipo |
-|---|---|---|
-| Mosteller y Wallace (1964) atribuyeron The Federalist | research/references.bib: mosteller1964inference (verificado en OpenAlex) | tercero |
-| Burrows formalizó la Delta en 2002 | research/references.bib: burrows2002delta, doi:10.1093/llc/17.3.267 | tercero |
-| Idiolecto como variedad individual | research/references.bib: coulthard2004author, doi:10.1093/applin/25.4.431 | tercero |
-| Bosch y Balaguer protegidos (vida + 70, Ley 424-06) | configs/authors.yaml; docs/research_log/corpus_discovery_2026-11-29.md (fe de erratas) | propio (cribado legal, no asesoría) |
-| Pocas transcripciones fiables de Duarte | datasets/manifests/documents.jsonl (4 registros pending de Clío 1935–37); docs/research_log/corpus_expansion_2026-11-29.md | propio |
-| Clasificador que reconoce el género en vez del autor | results/reports/phase2c_genre_controlled.md | propio, exploratorio |
-| Autores de control Lugo, Palma, J. J. Pérez | configs/authors.yaml (control_authors) | propio |
-
-Valores dibujados en las figuras: `figure_data.json`.
-
-## Interpretación
-
-Ofrece un vocabulario común (idiolecto, estilometría, confusores) y un caso real de cómo documentar los límites de un corpus antes de experimentar con IA.
+- Hallazgos y lectura: `findings.md` (solo afirmaciones con evidencia).
+- Datos exactos con su archivo de origen: `evidence.md`; valores de la gráfica: `figure_data.json`.
+- Fallos y causas (demostradas frente a sospechadas): `failure_analysis.md`.
+- Mitigaciones: `mitigation_analysis.md`.
 
 ## Limitaciones
 
-- Entrega conceptual: no presenta datos experimentales.
-- El cribado de derechos no es asesoría jurídica.
-- Seis autores no representan a la población general.
+`limitations.md`. Resumen de confusores: género, época, edición.
 
 ## Contribución a la comunidad
 
-Ofrece un vocabulario común (idiolecto, estilometría, confusores) y un caso real de cómo documentar los límites de un corpus antes de experimentar con IA.
-
-- **Ingenieros y arquitectos de IA:** Antes de personalizar un modelo, delimitar qué rasgos se quieren preservar y cuáles son confusores.
-- **Lingüistas:** Un caso aplicado de idiolecto con autores hispanocaribeños, poco estudiados en estilometría computacional.
-- **Escritores y usuarios de IA:** Entender qué hace reconocible su escritura y qué podría perderse al delegarla.
-- **Universidades:** Un protocolo abierto y registrado antes de los experimentos, reutilizable en docencia.
-- **Comunidad dominicana y caribeña:** Preservación digital documentada de autores del patrimonio literario.
-
-## Continuidad narrativa
-
-- Anterior: Primera entrega.
-- Siguiente: La Parte 02 explica cómo un LLM condiciona el estilo sin modificar sus pesos.
+Marco conceptual (idiolecto, estilometría) y transparencia sobre el corpus disponible y bloqueado. Detalle por audiencia en `community_impact.md`.
 
 ## Material editorial
 
-### Borrador en español (2120 caracteres)
+### Borrador en español (2253 caracteres)
 
 ```text
 El ADN lingüístico humano en la era de la IA · Parte 01/10
+El ADN lingüístico humano
 
 ¿Por qué reconocemos a alguien por cómo escribe, aunque no firme el texto?
 
@@ -82,7 +65,7 @@ Tres preguntas guían la serie:
 2. ¿Qué información necesita un modelo, sin reentrenarlo, para acercarse a un autor?
 3. ¿Reduce la IA la diversidad entre voces?
 
-En diez entregas compartiremos lo que funcione y, sobre todo, lo que falle.
+En diez entregas compartiremos lo que funcione y, sobre todo, lo que falle: construimos un benchmark abierto para medir dónde pierden los LLM la identidad lingüística de una persona.
 
 ¿Qué rasgo de tu forma de escribir crees que te delata?
 
@@ -93,10 +76,11 @@ Referencias: Mosteller y Wallace (1964); Burrows (2002), doi:10.1093/llc/17.3.26
 #Idiolecto #Estilometría #LingüísticaComputacional #InteligenciaArtificial #LiteraturaDominicana #PLN
 ```
 
-### Borrador en inglés (2095 caracteres)
+### Borrador en inglés (2210 caracteres)
 
 ```text
 Human Linguistic DNA in the Age of AI · Part 01/10
+Human linguistic DNA
 
 Why can we often recognise someone by the way they write, even when the text is unsigned?
 
@@ -113,7 +97,7 @@ Three questions drive the series:
 2. What does a model need, without retraining, to get close to an author?
 3. Does AI reduce the diversity between voices?
 
-Over ten parts we will share what works and, above all, what fails.
+Over ten parts we will share what works and, above all, what fails: we built an open failure benchmark to measure where LLMs lose a person's linguistic identity.
 
 Which feature of your writing do you think gives you away?
 
@@ -124,28 +108,15 @@ References: Mosteller & Wallace (1964); Burrows (2002), doi:10.1093/llc/17.3.267
 #Idiolect #Stylometry #ComputationalLinguistics #ArtificialIntelligence #CaribbeanLiterature #NLP
 ```
 
-### Gráficas
+Gráficas: infographic.en.png, infographic.en.svg, infographic.es.png, infographic.es.svg (1080 × 1350; se regeneran desde la raíz del repositorio con
+`python publications/linkedin/01-human-linguistic-identity/generate_figures.py`).
+Referencias verificadas: `references.bib`.
 
-| ID | Idioma | Tipo | Experimento | Muestra | Archivos |
-|---|---|---|---|---|---|
-| P01-F1 | es | conceptual | — | — | infographic.es.png, infographic.es.svg |
-| P01-F1 | en | conceptual | — | — | infographic.en.png, infographic.en.svg |
-
-Regenerar: `python publications/linkedin/01-human-linguistic-identity/generate_figures.py` (desde la raíz del repositorio).
-
-### Referencias verificadas
-
-mosteller1964inference, burrows2002delta, coulthard2004author, grieve2007quantitative, stamatatos2009survey, sourati2026shrinking (ver `references.bib`).
-
-### Preguntas sugeridas para la comunidad
-
-- ¿Qué rasgo de tu forma de escribir crees que te delata?
-- ¿Debería un modelo poder imitar a una persona viva sin su permiso?
+Preguntas sugeridas para la comunidad: ¿Qué rasgo de tu forma de escribir crees que te delata? / Which feature of your writing do you think gives you away?
 
 ## Revisión pendiente (humana / editorial)
 
-- Tono del gancho inicial.
-- Si mencionar la Ley 424-06 en la versión inglesa o solo «Dominican law».
-- Confirmar que el investigador quiere listar a Bosch y Balaguer como «protegidos» en una publicación pública.
-- Revisión de voz y naturalidad en ambos idiomas, sin alterar cifras, referencias ni la etiqueta de textos generados.
-- Límite: 2.500 caracteres por idioma; validar con `python scripts/validate_linkedin_posts.py` tras cada edición.
+- Voz y ritmo en ambos idiomas sin alterar cifras, referencias ni el carácter exploratorio.
+- Verificar que cada cifra del texto coincide con `evidence.md` tras cualquier edición.
+- Volver a ejecutar `python scripts/validate_linkedin_posts.py` (máximo 2.500 caracteres por idioma).
+- No convertir hipótesis en hallazgos ni ordenar modelos.

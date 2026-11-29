@@ -1,4 +1,5 @@
 Human Linguistic DNA in the Age of AI · Part 02/10
+Do LLMs learn our style or merely imitate it?
 
 When we ask a language model to write "like Hostos", what actually happens inside?
 
@@ -11,7 +12,7 @@ Three things are often mixed up:
 • Learning a style: generalising those features to new topics.
 • Memorising: returning fragments of the original text.
 
-Our first pilot measured the third. With a local 3-billion-parameter model, the longest sequence shared with the author's work was 5 or 6 words: no verbatim copying. But we cannot know which works each model saw during pre-training, and that limits any claim about what it "knows" about an author.
+Our benchmark measures the third. Across nine models, at most 3% of texts per model shared a long passage with the author's corpus. A recent preprint warns of the opposite case: apparent imitation that came from copying sentences out of the examples (Gupta & Ishihara, 2026). And we cannot know which works each model saw during pre-training, which limits any claim about what it "knows" about an author.
 
 The failure that taught us most was not the model's but ours: at first, a generic text already looked "like Hostos" simply because it was an essay. Part 04 explains why.
 
@@ -19,6 +20,6 @@ Where would you draw the line between drawing on a style and copying it?
 
 Repository: github.com/3dluis/plim_research_lab
 
-References: Vaswani et al. (2017), arXiv:1706.03762; Brown et al. (2020), arXiv:2005.14165; Wang et al. (2025), Findings of EMNLP
+References: Vaswani et al. (2017), arXiv:1706.03762; Brown et al. (2020), arXiv:2005.14165; Gupta & Ishihara (2026), arXiv:2611.05771 (preprint)
 
 #LanguageModels #LLM #InContextLearning #Stylometry #ArtificialIntelligence #NLP

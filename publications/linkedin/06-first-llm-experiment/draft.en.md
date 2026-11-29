@@ -1,23 +1,28 @@
 Human Linguistic DNA in the Age of AI · Part 06/10
+Where do large language models fail?
 
-We asked a small model to write like Hostos, Penson and Salomé Ureña. The most revealing part was what it did without being asked.
+We asked nine models from eight families to write like Hostos, Penson and Salomé Ureña. Instead of asking which one did it best, we asked where each one failed.
 
-The pilot: an open-weight model with 3 billion parameters (Qwen 2.5), run locally at no cost, under six strategies. G0 gives only the topic; G1 names the author; G2 adds three authentic excerpts; G3, a measured linguistic profile; G4, excerpts retrieved by stylistic similarity; G5 combines profile and excerpts. 36 texts, 6 per strategy.
+To answer that we built the first version of the PLIM Failure Benchmark. Each dimension has a detector calibrated on human texts of the same genre: a generated text "fails" when it drifts further from the author than 95% of the author's own texts. We analysed 274 valid generations.
 
-First result: G0, with no name and no examples, was already "attributed" to the right author every time by three of the four evaluators. The evaluator was recognising the genre (an essay looks like Hostos), not the imitation. We fixed the evaluator so each text competes only with authors of its own genre. G0 then fell to 0.33–0.50, close to chance, while G2, G3 and G4 reached 0.83 with character n-grams. With 6 texts per strategy, that gap is two texts: a signal, not a conclusion.
+What we saw (the chart breaks it down by model):
+• No model kept the 19th-century spelling of Penson and Salomé Ureña: 67–100% of texts came out modernised.
+• Discourse and vocabulary drifted from the author far more often than punctuation.
+• Some models impose their own style: closing formulas or Markdown in 72–79% of texts from two of them, versus 3–8% for three others.
+• There was almost no literal copying of the corpus (≤ 3%).
 
-Two model failures we logged:
-• Form: of the 4 poems requested with the structured profile (G3 and G5), 3 came out as prose; without the profile, 0 of 8.
-• Diversity: the generated texts were closer to each other (between-author distance 0.74–0.95) than the originals (1.44).
+We failed too. In the local pilot, the server silently truncated long prompts: 69 generations stopped at exactly 2,050 input tokens. The weak result of the combined strategy (G5) in that pilot was measured with incomplete instructions. That cause is demonstrated; the context window is now set and logged.
 
-G5, which combines everything, was not the best strategy in this pilot. We are investigating possible causes: context overload, conflicting instructions, a model that is too small, or plain chance with a tiny sample. None is demonstrated yet. A replication with a 31-billion-parameter model is still being completed.
+Other causes are only suspicions. Our prompts never asked for period spelling, so the modernisation may come from the model or from the task design.
 
-No verbatim copying: the longest sequence shared with the original works was 5–6 words.
+Limits: 6 texts per model and strategy, and a threshold that by construction flags 5% of human texts.
 
-What would you expect from a larger model?
+The lesson for anyone evaluating AI: measuring by dimension exposes problems a single score hides, and checking the infrastructure is part of the experiment.
+
+Which failure did you expect, and which one surprises you?
 
 Data and code: github.com/3dluis/plim_research_lab
 
-References: Wang et al. (2025), doi:10.18653/v1/2025.findings-emnlp.532; Mikros (2025), doi:10.1093/llc/fqaf035
+References: Ribeiro et al. (2020), doi:10.18653/v1/2020.acl-main.442; Wang et al. (2025), doi:10.18653/v1/2025.findings-emnlp.532
 
-#LLM #OpenModels #Personalization #Stylometry #ArtificialIntelligence #ModelEvaluation
+#LLM #ModelEvaluation #Stylometry #ArtificialIntelligence #NLP #CaribbeanLiterature

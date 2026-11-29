@@ -53,3 +53,19 @@ reales del investigador.
 PLANNED → WAITING_FOR_EVIDENCE → RESEARCH_IN_PROGRESS → DRAFT_READY → FIGURES_READY →
 SCIENTIFIC_REVIEW → EDITORIAL_REVIEW → HUMAN_APPROVAL → READY_TO_PUBLISH → PUBLISHED.
 Nada pasa a PUBLISHED sin confirmación del investigador. No se publica automáticamente.
+
+## Reorientación (2026-11-29): PLIM Failure Benchmark como eje
+
+- La fuente principal de evidencia experimental es el PLIM Failure Benchmark (LIFA, F01–F21): qué rasgos
+  reproducen los LLM, cuáles pierden, en qué condiciones fallan, qué causas son demostradas o sospechadas,
+  cómo se miden y cómo se mitigan; qué fallos son del modelo y cuáles de nuestra metodología.
+- Estructura de cada borrador, adaptada a la evidencia y al límite de 2.500 caracteres: pregunta u observación
+  inicial → problema → método → resultados → fallos identificados → posibles causas → limitaciones → lección para
+  la comunidad → posibles soluciones → reflexión final.
+- Las gráficas llevan el detalle numérico; el texto interpreta.
+- Metadatos científicos de cada entrega (pregunta, hipótesis, TASK, experimentos, categorías de fallo, causas,
+  mitigaciones): `plim/publications/editorial.py`, que genera `editorial_calendar.yaml`, `series_status.json`,
+  `failure_analysis.md`, `mitigation_analysis.md` y `editorial_handoff.md`. Las cifras solo viven en
+  `evidence.md` y `figure_data.json` de cada parte.
+- Nunca presentar una hipótesis como hallazgo, un resultado exploratorio como conclusión ni un ranking de
+  modelos con muestras insuficientes. La serie se mantiene en diez entregas.

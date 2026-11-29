@@ -1,4 +1,5 @@
 Human Linguistic DNA in the Age of AI · Part 03/10
+Can we really measure linguistic identity?
 
 Can a way of writing be turned into numbers without losing what matters?
 
@@ -8,7 +9,7 @@ We measured more than fifty features in 909 chunks from eleven public-domain aut
 
 Others force us to think. Within a single genre, the variation between authors is wide: in narrative, Javier Angulo Guridi uses 14.5 semicolons per 1,000 words and Ricardo Palma 5.0. Is that personal style, a printing-house convention or an OCR error? With these data we cannot yet tell them apart, and we log it as one of our methodological failures.
 
-One warning: verse breaks sentences differently, so comparing a poet with an essayist mostly measures genre. That is why we always compare within a genre, against control authors.
+One warning: verse breaks sentences differently, so comparing a poet with an essayist mostly measures genre. That is why we always compare within a genre, against control authors. The same features now power the detectors of our failure benchmark: a generated text fails when it drifts further from the author than 95% of the author's own texts.
 
 The practical lesson for the community: a stylometric number is not a fingerprint. It depends on the edition, the digitisation and how the text is chunked. We publish the extraction code so anyone can audit those decisions.
 

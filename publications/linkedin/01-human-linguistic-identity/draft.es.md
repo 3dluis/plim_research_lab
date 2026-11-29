@@ -1,4 +1,5 @@
 El ADN lingüístico humano en la era de la IA · Parte 01/10
+El ADN lingüístico humano
 
 ¿Por qué reconocemos a alguien por cómo escribe, aunque no firme el texto?
 
@@ -15,7 +16,7 @@ Tres preguntas guían la serie:
 2. ¿Qué información necesita un modelo, sin reentrenarlo, para acercarse a un autor?
 3. ¿Reduce la IA la diversidad entre voces?
 
-En diez entregas compartiremos lo que funcione y, sobre todo, lo que falle.
+En diez entregas compartiremos lo que funcione y, sobre todo, lo que falle: construimos un benchmark abierto para medir dónde pierden los LLM la identidad lingüística de una persona.
 
 ¿Qué rasgo de tu forma de escribir crees que te delata?
 

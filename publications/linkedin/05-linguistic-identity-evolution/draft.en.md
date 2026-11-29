@@ -1,4 +1,5 @@
 Human Linguistic DNA in the Age of AI · Part 05/10
+The invisible biases of linguistic identity
 
 Does a person write the same way at 33 as fifteen years later? What if the country, the printer and the spelling rules change too?
 
@@ -8,7 +9,7 @@ Our first explanation was spelling. We tested it by creating, in memory only, a 
 
 Two results pointed the other way. Comparing the diplomatic and normalised corpus changed accuracy by 0.007 at most: careful normalisation did not distort the measure. And the Tratado de sociología, transcribed by his students from oral lectures and never revised by him, was attributed to Hostos in 85–100% of cases against other essayists. Editorial mediation did not erase his trace, though its closeness in topic to Moral social may explain part of it.
 
-What failed here was not an AI model but our assumption that an author has one stable profile. A useful linguistic profile may need to describe ranges, periods and editions, not an average.
+Our failure benchmark now logs these as three categories: orthographic bias, editorial bias and evaluator failure. What failed here was not an AI model but our assumption that an author has one stable profile. A useful linguistic profile may need to describe ranges, periods and editions, not an average.
 
 Would you recognise the way you wrote twenty years ago?
 

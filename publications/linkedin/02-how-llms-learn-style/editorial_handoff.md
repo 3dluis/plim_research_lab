@@ -1,69 +1,54 @@
 # Entrega editorial · Parte 02/10
 
+> Documento para el perfeccionamiento editorial posterior. Las cifras no se repiten aquí: están en
+> `evidence.md` y `figure_data.json`. No modificar valores, referencias ni la etiqueta de texto generado por IA.
+
 ## Identificación
 
 | Campo | Valor |
 |---|---|
 | Publicación | 02/10 |
-| Título (es) | ¿Cómo aprende un LLM nuestra forma de escribir? |
-| Título (en) | How does an LLM learn the way we write? |
+| Título (es) | ¿Los LLM aprenden nuestro estilo o simplemente lo imitan? |
+| Título (en) | Do LLMs learn our style or merely imitate it? |
 | Estado editorial | DRAFT_READY |
-| Commit de referencia | b568a9e (rama feature/research-foundation) |
-| Experimentos relacionados | Protocolo G0–G5 (ADR-0004); EXP-PILOT-LOCAL-01 (solo reproducción literal) |
+| Commit de referencia | 2401eea (feature/research-foundation) |
+| Tareas del benchmark | TASK-14 |
+| Experimentos | EXP-PILOT-OR-PAID-01 |
+| Hipótesis | H2, H3 |
+| Categorías de fallo | F11 |
 
-## Contexto científico
+## Pregunta de investigación
 
-Explica preentrenamiento, tokens, embeddings, atención, generación probabilística y aprendizaje en contexto, y distingue imitación, aprendizaje y memorización.
+¿Qué diferencia hay entre imitar, aprender un estilo y memorizar, y cuál podemos medir?
 
-## Hallazgos principales (solo con evidencia)
+## Contexto científico y continuidad
 
-- La personalización estudiada actúa solo sobre el contexto.
-- En el piloto no hubo reproducción literal (máximo 5–6 palabras compartidas).
-- El primer fallo fue de medición (evaluador sensible al género).
+Serie «El ADN lingüístico humano en la era de la inteligencia artificial». Viene de la Parte 01 («El ADN lingüístico humano»). Prepara la Parte 03 («¿Podemos medir realmente la identidad lingüística?»).
+Modelos: 9 modelos (EXP-PILOT-OR-PAID-01). Autores: Hostos, Penson, Salomé Ureña.
+Métricas: n-grama compartido más largo, proporción de 8-gramas compartidos.
 
-## Datos exactos
+## Hallazgos, datos exactos e interpretación
 
-| Afirmación | Fuente y valor | Tipo |
-|---|---|---|
-| Transformer y atención | references.bib: vaswani2017attention (arXiv:1706.03762, verificado 2026-11-29) | tercero (preprint; versión NeurIPS no verificada aquí) |
-| Aprendizaje en contexto | references.bib: brown2020language (arXiv:2005.14165, verificado 2026-11-29) | tercero (preprint) |
-| Los LLM aún fallan al imitar estilos implícitos | references.bib: wang2025catch, doi:10.18653/v1/2025.findings-emnlp.532 | tercero |
-| PLIM no modifica pesos (sin fine-tuning ni LoRA) | docs/decisions/ADR-0004-scope-amendment-1.md | propio |
-| Secuencia literal más larga compartida: 5–6 palabras | results/metrics/generated_eval_pilot_local_qwen25_3b_v1_evalv2.json: by_strategy.*.max_longest_shared_ngram ∈ {5, 6} | propio, exploratorio |
-| Un texto genérico parecía «de Hostos» por ser ensayo | results/metrics/generated_eval_pilot_local_qwen25_3b_v1.json: G0 target_attribution_rate fw/mfw/char = 1.0 | propio, exploratorio |
-
-Valores dibujados en las figuras: `figure_data.json`.
-
-## Interpretación
-
-Aclara, para un público técnico y no técnico, qué significa «escribir como alguien» para un LLM y por qué la memorización debe medirse aparte.
+- Hallazgos y lectura: `findings.md` (solo afirmaciones con evidencia).
+- Datos exactos con su archivo de origen: `evidence.md`; valores de la gráfica: `figure_data.json`.
+- Fallos y causas (demostradas frente a sospechadas): `failure_analysis.md`.
+- Mitigaciones: `mitigation_analysis.md`.
 
 ## Limitaciones
 
-- Infografía conceptual y simplificada.
-- No es posible verificar el contenido del preentrenamiento de ningún modelo.
-- La ausencia de copia literal se midió en un solo piloto de 36 textos.
+`limitations.md`. Resumen de confusores: contenido del preentrenamiento no verificable.
 
 ## Contribución a la comunidad
 
-Aclara, para un público técnico y no técnico, qué significa «escribir como alguien» para un LLM y por qué la memorización debe medirse aparte.
-
-- **Ingenieros de IA:** Distinguir imitación, aprendizaje y memorización al evaluar personalización por prompt.
-- **Arquitectos de IA:** La personalización sin reentrenar es portable entre modelos, pero depende del contexto disponible.
-- **Usuarios de IA:** Saber que «escribe como X» desplaza probabilidades; no garantiza fidelidad.
-- **Investigadores:** La memorización debe medirse aparte (n-gramas compartidos).
-
-## Continuidad narrativa
-
-- Anterior: La Parte 01 planteó las preguntas.
-- Siguiente: La Parte 03 muestra cómo convertimos un estilo en números.
+Separa tres conceptos que se confunden en el debate sobre LLM y estilo. Detalle por audiencia en `community_impact.md`.
 
 ## Material editorial
 
-### Borrador en español (2005 caracteres)
+### Borrador en español (2174 caracteres)
 
 ```text
 El ADN lingüístico humano en la era de la IA · Parte 02/10
+¿Los LLM aprenden nuestro estilo o simplemente lo imitan?
 
 Cuando le pedimos a un modelo de lenguaje que escriba «como Hostos», ¿qué ocurre por dentro?
 
@@ -76,7 +61,7 @@ Conviene separar tres cosas que a menudo se confunden:
 • Aprender un estilo: generalizar esos rasgos a temas nuevos.
 • Memorizar: devolver fragmentos del texto original.
 
-Nuestro primer piloto midió la tercera. Con un modelo local de 3.000 millones de parámetros, la secuencia más larga compartida con la obra del autor fue de 5 o 6 palabras: no hubo copia literal. Pero no podemos afirmar qué obras vio cada modelo durante su preentrenamiento, y eso limita cualquier conclusión sobre lo que «sabe» de un autor.
+Nuestro benchmark mide la tercera. Con nueve modelos, como máximo el 3 % de los textos de cada uno compartió un pasaje largo con la obra del autor. Un preprint reciente advierte del caso contrario: una imitación aparente que venía de copiar frases de los ejemplos (Gupta e Ishihara, 2026). Además, no podemos saber qué obras vio cada modelo durante su preentrenamiento, y eso limita cualquier conclusión sobre lo que «sabe» de un autor.
 
 El fallo que más nos enseñó no fue del modelo, sino de la medición: al principio, un texto genérico ya parecía «de Hostos» porque era un ensayo. Lo explicaremos en la Parte 04.
 
@@ -84,15 +69,16 @@ El fallo que más nos enseñó no fue del modelo, sino de la medición: al princ
 
 Repositorio: github.com/3dluis/plim_research_lab
 
-Referencias: Vaswani et al. (2017), arXiv:1706.03762; Brown et al. (2020), arXiv:2005.14165; Wang et al. (2025), Findings of EMNLP
+Referencias: Vaswani et al. (2017), arXiv:1706.03762; Brown et al. (2020), arXiv:2005.14165; Gupta e Ishihara (2026), arXiv:2611.05771 (preprint)
 
 #ModelosDeLenguaje #LLM #AprendizajeEnContexto #Estilometría #InteligenciaArtificial #PLN
 ```
 
-### Borrador en inglés (1864 caracteres)
+### Borrador en inglés (2032 caracteres)
 
 ```text
 Human Linguistic DNA in the Age of AI · Part 02/10
+Do LLMs learn our style or merely imitate it?
 
 When we ask a language model to write "like Hostos", what actually happens inside?
 
@@ -105,7 +91,7 @@ Three things are often mixed up:
 • Learning a style: generalising those features to new topics.
 • Memorising: returning fragments of the original text.
 
-Our first pilot measured the third. With a local 3-billion-parameter model, the longest sequence shared with the author's work was 5 or 6 words: no verbatim copying. But we cannot know which works each model saw during pre-training, and that limits any claim about what it "knows" about an author.
+Our benchmark measures the third. Across nine models, at most 3% of texts per model shared a long passage with the author's corpus. A recent preprint warns of the opposite case: apparent imitation that came from copying sentences out of the examples (Gupta & Ishihara, 2026). And we cannot know which works each model saw during pre-training, which limits any claim about what it "knows" about an author.
 
 The failure that taught us most was not the model's but ours: at first, a generic text already looked "like Hostos" simply because it was an essay. Part 04 explains why.
 
@@ -113,31 +99,20 @@ Where would you draw the line between drawing on a style and copying it?
 
 Repository: github.com/3dluis/plim_research_lab
 
-References: Vaswani et al. (2017), arXiv:1706.03762; Brown et al. (2020), arXiv:2005.14165; Wang et al. (2025), Findings of EMNLP
+References: Vaswani et al. (2017), arXiv:1706.03762; Brown et al. (2020), arXiv:2005.14165; Gupta & Ishihara (2026), arXiv:2611.05771 (preprint)
 
 #LanguageModels #LLM #InContextLearning #Stylometry #ArtificialIntelligence #NLP
 ```
 
-### Gráficas
+Gráficas: infographic.en.png, infographic.en.svg, infographic.es.png, infographic.es.svg (1080 × 1350; se regeneran desde la raíz del repositorio con
+`python publications/linkedin/02-how-llms-learn-style/generate_figures.py`).
+Referencias verificadas: `references.bib`.
 
-| ID | Idioma | Tipo | Experimento | Muestra | Archivos |
-|---|---|---|---|---|---|
-| P02-F1 | es | conceptual | — | — | infographic.es.png, infographic.es.svg |
-| P02-F1 | en | conceptual | — | — | infographic.en.png, infographic.en.svg |
-
-Regenerar: `python publications/linkedin/02-how-llms-learn-style/generate_figures.py` (desde la raíz del repositorio).
-
-### Referencias verificadas
-
-vaswani2017attention, brown2020language, bhandarkar2024emulating, wang2025catch, mikros2025beyond, lewis2020retrieval (ver `references.bib`).
-
-### Preguntas sugeridas para la comunidad
-
-- ¿Dónde pondrías la frontera entre inspirarse en un estilo y copiarlo?
+Preguntas sugeridas para la comunidad: ¿Dónde pondrías la frontera entre inspirarse en un estilo y copiarlo? / Where would you draw the line between drawing on a style and copying it?
 
 ## Revisión pendiente (humana / editorial)
 
-- Precisión divulgativa de la explicación del transformer.
-- Citar NeurIPS en lugar de arXiv si el editor lo prefiere (requiere verificación).
-- Revisión de voz y naturalidad en ambos idiomas, sin alterar cifras, referencias ni la etiqueta de textos generados.
-- Límite: 2.500 caracteres por idioma; validar con `python scripts/validate_linkedin_posts.py` tras cada edición.
+- Voz y ritmo en ambos idiomas sin alterar cifras, referencias ni el carácter exploratorio.
+- Verificar que cada cifra del texto coincide con `evidence.md` tras cualquier edición.
+- Volver a ejecutar `python scripts/validate_linkedin_posts.py` (máximo 2.500 caracteres por idioma).
+- No convertir hipótesis en hallazgos ni ordenar modelos.

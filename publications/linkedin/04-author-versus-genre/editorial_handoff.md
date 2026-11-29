@@ -1,71 +1,56 @@
 # Entrega editorial · Parte 04/10
 
+> Documento para el perfeccionamiento editorial posterior. Las cifras no se repiten aquí: están en
+> `evidence.md` y `figure_data.json`. No modificar valores, referencias ni la etiqueta de texto generado por IA.
+
 ## Identificación
 
 | Campo | Valor |
 |---|---|
 | Publicación | 04/10 |
-| Título (es) | ¿Estamos identificando al escritor o al género literario? |
-| Título (en) | Are we identifying the writer or the literary genre? |
+| Título (es) | Cuando una exactitud del 98 % puede resultar engañosa |
+| Título (en) | When 98% accuracy can be misleading |
 | Estado editorial | FIGURES_READY |
-| Commit de referencia | b568a9e (rama feature/research-foundation) |
-| Experimentos relacionados | Fase 2; EXP-PERM-01; EXP-GENRE-01 |
+| Commit de referencia | 2401eea (feature/research-foundation) |
+| Tareas del benchmark | TASK-01 |
+| Experimentos | Fase 2, EXP-PERM-01, EXP-GENRE-01 |
+| Hipótesis | H1, H9 |
+| Categorías de fallo | F16, F19 |
 
-## Contexto científico
+## Pregunta de investigación
 
-Analiza por qué una exactitud alta en atribución de autoría no demostraba identidad lingüística y cómo se corrigió el diseño.
+¿Medían nuestros clasificadores la identidad del autor o el género y el libro?
 
-## Hallazgos principales (solo con evidencia)
+## Contexto científico y continuidad
 
-- Con una nula que respeta la dependencia entre capítulos, la separación de la fase 2 no es significativa.
-- En narración y poesía la señal medida es la del libro, no la del autor.
-- El ensayo muestra una señal de autor débil, no significativa tras Holm.
+Serie «El ADN lingüístico humano en la era de la inteligencia artificial». Viene de la Parte 03 («¿Podemos medir realmente la identidad lingüística?»). Prepara la Parte 05 («Los sesgos invisibles de la identidad lingüística»).
+Modelos: —. Autores: 3 principales + 8 de control.
+Métricas: exactitud equilibrada, p de permutación por libro.
 
-## Datos exactos
+## Hallazgos, datos exactos e interpretación
 
-| Afirmación | Fuente y valor | Tipo |
-|---|---|---|
-| Exactitud equilibrada 0,92–0,98 (7 clasificadores) | results/metrics/attribution_lounit_c1000.json: results[*].balanced_accuracy 0.921–0.980 | propio, exploratorio |
-| Nula por libro: p = 0,10–0,20 | results/metrics/phase2b_bias_experiments.json: permutation_exact_books[*].p_exact 0.1–0.2 (20 asignaciones) | propio, exploratorio |
-| Ensayo p = 0,043 | results/metrics/phase2c_genre_controlled.json: groups.ensayo.exact_book_permutation p 0.0429 (fw y handcrafted) | propio, exploratorio |
-| Narración p = 0,50 y 0,80; poesía p = 0,065 y 0,245 | phase2c_genre_controlled.json | propio, exploratorio |
-| Exactitudes 0,73–0,92 en narración y poesía | phase2c_genre_controlled.json: observed 0.796/0.732 (narr.), 0.840/0.916 (poesía) | propio |
-| Holm en ensayo: p ajustada 0,086 | results/reports/phase2c_genre_controlled.md | propio |
-
-Valores dibujados en las figuras: `figure_data.json`.
-
-## Interpretación
-
-Ilustra un error frecuente en evaluación de modelos: métricas altas explicadas por una variable de confusión. Aplica a cualquier clasificador, no solo a la estilometría.
+- Hallazgos y lectura: `findings.md` (solo afirmaciones con evidencia).
+- Datos exactos con su archivo de origen: `evidence.md`; valores de la gráfica: `figure_data.json`.
+- Fallos y causas (demostradas frente a sospechadas): `failure_analysis.md`.
+- Mitigaciones: `mitigation_analysis.md`.
 
 ## Limitaciones
 
-- Pocos libros independientes por autor; baja potencia.
-- Solo dos configuraciones con prueba de permutación por grupo.
-- OCR deficiente en varias ediciones de control.
+`limitations.md`. Resumen de confusores: género, libro, edición.
 
 ## Contribución a la comunidad
 
-Ilustra un error frecuente en evaluación de modelos: métricas altas explicadas por una variable de confusión. Aplica a cualquier clasificador, no solo a la estilometría.
-
-- **Ingenieros y científicos de datos:** Una métrica alta puede deberse a una variable de confusión; usar nulas que respeten la dependencia.
-- **Investigadores:** La unidad independiente (libro) determina la significación; reportar ambos diseños.
-- **Lingüistas:** Género y edición pesan tanto como el autor en estilometría de obras históricas.
-- **Usuarios de IA:** Desconfiar de detectores o atribuidores que no controlan el género.
-
-## Continuidad narrativa
-
-- Anterior: La Parte 03 presentó los rasgos.
-- Siguiente: La Parte 05 examina la variación dentro de un mismo autor (ortografía, edición).
+Lección general de evaluación: preguntar qué otra variable explica una métrica alta. Detalle por audiencia en `community_impact.md`.
 
 ## Material editorial
 
-### Borrador en español (2060 caracteres)
+### Borrador en español (2173 caracteres)
 
 ```text
 El ADN lingüístico humano en la era de la IA · Parte 04/10
+Cuando una exactitud del 98 % puede resultar engañosa
 
-Un 95 % de acierto parece una buena noticia. En nuestro caso era una señal de alarma.
+Un 98 % de acierto parece una buena noticia. En nuestro caso era una señal de alarma.
 
 Queríamos comprobar algo previo a cualquier experimento con IA: ¿se distinguen Hostos, Penson y Salomé Ureña en sus propios textos? Siete clasificadores lo lograron con una exactitud equilibrada de 0,92 a 0,98.
 
@@ -77,7 +62,7 @@ Después, sumamos autores de control de la misma época y género: Lugo y Tejera
 
 Resultado: en narración y poesía, las exactitudes de 0,73–0,92 no superan lo que logra un clasificador que solo reconoce libros (p = 0,065 a 0,80). Solo en el ensayo aparece una señal de autor (p = 0,043), que no resiste la corrección por comparaciones múltiples.
 
-¿Dónde estuvo el fallo? En la metodología, no en el modelo. Una métrica alta con un diseño débil mide lo que no buscábamos. La mitigación fue cambiar la pregunta: comparar siempre dentro de un género y con una nula que respete la dependencia de los datos.
+¿Dónde estuvo el fallo? En la metodología, no en el modelo; nuestro benchmark lo registra como un fallo de evaluación. Una métrica alta con un diseño débil mide lo que no buscábamos. La mitigación fue cambiar la pregunta: comparar siempre dentro de un género y con una nula que respete la dependencia de los datos.
 
 Para quien evalúa sistemas de IA, la lección se extiende más allá de la literatura: antes de celebrar una exactitud, pregunta qué otra variable podría explicarla.
 
@@ -90,12 +75,13 @@ Referencias: Evert et al. (2017), doi:10.1093/llc/fqx023; Eder (2015), doi:10.10
 #Estilometría #AtribuciónDeAutoría #CienciaDeDatos #EvaluaciónDeModelos #InteligenciaArtificial #LiteraturaDominicana
 ```
 
-### Borrador en inglés (1974 caracteres)
+### Borrador en inglés (2058 caracteres)
 
 ```text
 Human Linguistic DNA in the Age of AI · Part 04/10
+When 98% accuracy can be misleading
 
-95% accuracy looks like good news. For us it was a warning sign.
+98% accuracy looks like good news. For us it was a warning sign.
 
 Before any AI experiment, we wanted to check something basic: can Hostos, Penson and Salomé Ureña be told apart in their own writing? Seven classifiers did it, with balanced accuracy between 0.92 and 0.98.
 
@@ -107,7 +93,7 @@ Then we added control authors from the same period and genre: Lugo and Tejera ag
 
 Result: in narrative and poetry, accuracies of 0.73–0.92 do not beat what a classifier that only recognises books achieves (p = 0.065 to 0.80). Only in the essay does an author signal appear (p = 0.043), and it does not survive correction for multiple comparisons.
 
-Where was the failure? In the methodology, not the model. A high metric on a weak design measures something we were not looking for. The fix was to change the question: always compare within a genre, against a null that respects the dependence in the data.
+Where was the failure? In the methodology, not the model; our benchmark logs it as an evaluation failure. A high metric on a weak design measures something we were not looking for. The fix was to change the question: always compare within a genre, against a null that respects the dependence in the data.
 
 For anyone evaluating AI systems, the lesson goes beyond literature: before celebrating an accuracy, ask what other variable could explain it.
 
@@ -120,26 +106,15 @@ References: Evert et al. (2017), doi:10.1093/llc/fqx023; Eder (2015), doi:10.109
 #Stylometry #AuthorshipAttribution #DataScience #ModelEvaluation #ArtificialIntelligence #CaribbeanLiterature
 ```
 
-### Gráficas
+Gráficas: infographic.en.png, infographic.en.svg, infographic.es.png, infographic.es.svg (1080 × 1350; se regeneran desde la raíz del repositorio con
+`python publications/linkedin/04-author-versus-genre/generate_figures.py`).
+Referencias verificadas: `references.bib`.
 
-| ID | Idioma | Tipo | Experimento | Muestra | Archivos |
-|---|---|---|---|---|---|
-| P04-F1 | es | data | EXP-PERM-01, EXP-GENRE-01 | 3 primary + 8 control authors; 5-7 books per design | infographic.es.png, infographic.es.svg |
-| P04-F1 | en | data | EXP-PERM-01, EXP-GENRE-01 | 3 primary + 8 control authors; 5-7 books per design | infographic.en.png, infographic.en.svg |
-
-Regenerar: `python publications/linkedin/04-author-versus-genre/generate_figures.py` (desde la raíz del repositorio).
-
-### Referencias verificadas
-
-burrows2002delta, evert2017understanding, eder2015size, stamatatos2009survey, wegmann2022same (ver `references.bib`).
-
-### Preguntas sugeridas para la comunidad
-
-- ¿Qué «exactitud alta» de tu trabajo resistiría esta prueba?
+Preguntas sugeridas para la comunidad: ¿Qué «exactitud alta» de tu trabajo resistiría esta prueba? / Which "high accuracy" in your own work would survive this test?
 
 ## Revisión pendiente (humana / editorial)
 
-- Explicación divulgativa de la «nula por libro».
-- Si incluir la matriz de confusión como segunda imagen o carrusel.
-- Revisión de voz y naturalidad en ambos idiomas, sin alterar cifras, referencias ni la etiqueta de textos generados.
-- Límite: 2.500 caracteres por idioma; validar con `python scripts/validate_linkedin_posts.py` tras cada edición.
+- Voz y ritmo en ambos idiomas sin alterar cifras, referencias ni el carácter exploratorio.
+- Verificar que cada cifra del texto coincide con `evidence.md` tras cualquier edición.
+- Volver a ejecutar `python scripts/validate_linkedin_posts.py` (máximo 2.500 caracteres por idioma).
+- No convertir hipótesis en hallazgos ni ordenar modelos.
