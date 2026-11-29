@@ -331,3 +331,68 @@ def pilot_strategies(run_id: str, lang: str = "es") -> list[Path]:
         fontsize=7.5,
     )
     return _save(fig, f"pilot_local_strategies_{lang}", rows)
+
+
+def genre_controlled(lang: str = "es") -> list[Path]:
+    """Observed within-genre balanced accuracy vs. the book-level permutation null."""
+    r = json.loads((RESULTS / "metrics" / "phase2c_genre_controlled.json").read_text(encoding="utf-8"))
+    names = {
+        "es": {
+            "ensayo": "Ensayo (Hostos, Lugo, Tejera)",
+            "narrativa": "Narración (Penson, Palma, Angulo, Galván)",
+            "poesia": "Poesía (Ureña, Pérez, Avellaneda, Gautier)",
+        },
+        "en": {
+            "ensayo": "Essay (Hostos, Lugo, Tejera)",
+            "narrativa": "Narrative (Penson, Palma, Angulo, Galván)",
+            "poesia": "Poetry (Ureña, Pérez, Avellaneda, Gautier)",
+        },
+    }[lang]
+    rows: list[dict[str, Any]] = []
+    for g, info in r["groups"].items():
+        for p in info["exact_book_permutation"]:
+            rows.append(
+                {
+                    "group": g,
+                    "label": f"{names[g]} · {p['view']}/{p['method']}",
+                    "observed": round(p["observed"], 3),
+                    "null_mean": round(p["null_mean"], 3),
+                    "p": round(p["p"], 4),
+                    "test": p["test"],
+                }
+            )
+    fig, ax = plt.subplots(figsize=(8.4, 3.6))
+    for i, row in enumerate(rows):
+        ax.plot([row["null_mean"], row["observed"]], [i, i], color=GRID, linewidth=3, solid_capstyle="round")
+        ax.plot(row["null_mean"], i, "o", color="white", markeredgecolor=INK2, markersize=8)
+        ax.plot(row["observed"], i, "o", color=BLUE, markersize=9, markeredgecolor="white", markeredgewidth=2)
+        ax.text(
+            1.01,
+            i,
+            f"p = {num(row['p'], lang, 3)}",
+            va="center",
+            fontsize=8.5,
+            color=INK,
+            transform=ax.get_yaxis_transform(),
+        )
+    ax.set_yticks(range(len(rows)), [row["label"] for row in rows], fontsize=8.5, color=INK)
+    ax.set_xlim(0.4, 1.0)
+    ax.invert_yaxis()
+    _style(ax)
+    t: Any = {
+        "es": (
+            "Atribución dentro de un mismo género",
+            "Azul: exactitud equilibrada observada. Blanco: media de la nula que reasigna autores a libros completos.",
+            "Exactitud equilibrada",
+        ),
+        "en": (
+            "Attribution within a single genre",
+            "Blue: observed balanced accuracy. White: mean of the null that reassigns authors to whole books.",
+            "Balanced accuracy",
+        ),
+    }[lang]
+    ax.set_title(t[0], loc="left", color=INK, fontsize=12, pad=18)
+    ax.text(0, 1.03, t[1], transform=ax.transAxes, color=INK2, fontsize=8.5)
+    ax.set_xlabel(t[2], color=INK2, fontsize=9)
+    fig.text(0.01, -0.05, DISCLAIMER[lang], color=INK2, fontsize=7.5)
+    return _save(fig, f"phase2c_genre_controlled_{lang}", rows)

@@ -1,0 +1,579 @@
+{
+ "experiment": "EXP-GENRE-01",
+ "groups": {
+  "ensayo": {
+   "authors": {
+    "eugenio_maria_de_hostos": 201,
+    "americo_lugo": 45,
+    "emiliano_tejera": 48
+   },
+   "independent_books": [
+    "americo_lugo::lugo_a_punto_largo",
+    "americo_lugo::lugo_intervencion_americana",
+    "americo_lugo::lugo_plan_validacion",
+    "emiliano_tejera::tejera_dos_restos_colon",
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional",
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872",
+    "eugenio_maria_de_hostos::hostos_moral_social"
+   ],
+   "units": [
+    "americo_lugo::lugo_a_punto_largo#block1",
+    "americo_lugo::lugo_a_punto_largo#block2",
+    "americo_lugo::lugo_a_punto_largo#block3",
+    "americo_lugo::lugo_a_punto_largo#block4",
+    "americo_lugo::lugo_a_punto_largo#block5",
+    "americo_lugo::lugo_intervencion_americana",
+    "americo_lugo::lugo_plan_validacion",
+    "emiliano_tejera::tejera_dos_restos_colon#block1",
+    "emiliano_tejera::tejera_dos_restos_colon#block2",
+    "emiliano_tejera::tejera_dos_restos_colon#block3",
+    "emiliano_tejera::tejera_dos_restos_colon#block4",
+    "emiliano_tejera::tejera_dos_restos_colon#block5",
+    "eugenio_maria_de_hostos::hostos_lecciones_derecho_constitucional",
+    "eugenio_maria_de_hostos::hostos_memoria_exposicion_1872",
+    "eugenio_maria_de_hostos::hostos_moral_social"
+   ],
+   "configs": {
+    "fw/cosine_delta": {
+     "balanced_accuracy": 0.8985281923714759,
+     "macro_f1": 0.7833483746527224,
+     "per_unit_accuracy": {
+      "lugo_a_punto_largo#block1": 1.0,
+      "lugo_a_punto_largo#block2": 1.0,
+      "lugo_a_punto_largo#block3": 1.0,
+      "lugo_a_punto_largo#block4": 1.0,
+      "lugo_a_punto_largo#block5": 1.0,
+      "lugo_intervencion_americana": 1.0,
+      "lugo_plan_validacion": 1.0,
+      "tejera_dos_restos_colon#block1": 0.9,
+      "tejera_dos_restos_colon#block2": 1.0,
+      "tejera_dos_restos_colon#block3": 1.0,
+      "tejera_dos_restos_colon#block4": 1.0,
+      "tejera_dos_restos_colon#block5": 1.0,
+      "hostos_lecciones_derecho_constitucional": 0.8771929824561403,
+      "hostos_memoria_exposicion_1872": 0.0,
+      "hostos_moral_social": 0.7457627118644068
+     },
+     "n_folds": 15,
+     "per_author_recall": {
+      "americo_lugo": 1.0,
+      "emiliano_tejera": 0.9791666666666666,
+      "eugenio_maria_de_hostos": 0.7164179104477612
+     }
+    },
+    "mfw/cosine_delta": {
+     "balanced_accuracy": 0.8300718629076839,
+     "macro_f1": 0.67066938078695,
+     "per_unit_accuracy": {
+      "lugo_a_punto_largo#block1": 1.0,
+      "lugo_a_punto_largo#block2": 1.0,
+      "lugo_a_punto_largo#block3": 0.8571428571428571,
+      "lugo_a_punto_largo#block4": 1.0,
+      "lugo_a_punto_largo#block5": 1.0,
+      "lugo_intervencion_americana": 1.0,
+      "lugo_plan_validacion": 1.0,
+      "tejera_dos_restos_colon#block1": 1.0,
+      "tejera_dos_restos_colon#block2": 1.0,
+      "tejera_dos_restos_colon#block3": 1.0,
+      "tejera_dos_restos_colon#block4": 1.0,
+      "tejera_dos_restos_colon#block5": 1.0,
+      "hostos_lecciones_derecho_constitucional": 0.5175438596491229,
+      "hostos_memoria_exposicion_1872": 0.03571428571428571,
+      "hostos_moral_social": 0.7288135593220338
+     },
+     "n_folds": 15,
+     "per_author_recall": {
+      "americo_lugo": 0.9777777777777777,
+      "emiliano_tejera": 1.0,
+      "eugenio_maria_de_hostos": 0.5124378109452736
+     }
+    },
+    "handcrafted/logreg": {
+     "balanced_accuracy": 0.8140409065782199,
+     "macro_f1": 0.7487474003233316,
+     "per_unit_accuracy": {
+      "lugo_a_punto_largo#block1": 0.875,
+      "lugo_a_punto_largo#block2": 0.42857142857142855,
+      "lugo_a_punto_largo#block3": 1.0,
+      "lugo_a_punto_largo#block4": 1.0,
+      "lugo_a_punto_largo#block5": 0.8571428571428571,
+      "lugo_intervencion_americana": 0.3333333333333333,
+      "lugo_plan_validacion": 0.6666666666666666,
+      "tejera_dos_restos_colon#block1": 1.0,
+      "tejera_dos_restos_colon#block2": 1.0,
+      "tejera_dos_restos_colon#block3": 1.0,
+      "tejera_dos_restos_colon#block4": 1.0,
+      "tejera_dos_restos_colon#block5": 1.0,
+      "hostos_lecciones_derecho_constitucional": 0.5964912280701754,
+      "hostos_memoria_exposicion_1872": 0.8214285714285714,
+      "hostos_moral_social": 0.7966101694915254
+     },
+     "n_folds": 15,
+     "per_author_recall": {
+      "americo_lugo": 0.7555555555555555,
+      "emiliano_tejera": 1.0,
+      "eugenio_maria_de_hostos": 0.6865671641791045
+     }
+    },
+    "char/svm": {
+     "balanced_accuracy": 0.9529021558872305,
+     "macro_f1": 0.9257918552036198,
+     "per_unit_accuracy": {
+      "lugo_a_punto_largo#block1": 1.0,
+      "lugo_a_punto_largo#block2": 1.0,
+      "lugo_a_punto_largo#block3": 0.7142857142857143,
+      "lugo_a_punto_largo#block4": 1.0,
+      "lugo_a_punto_largo#block5": 0.8571428571428571,
+      "lugo_intervencion_americana": 1.0,
+      "lugo_plan_validacion": 1.0,
+      "tejera_dos_restos_colon#block1": 1.0,
+      "tejera_dos_restos_colon#block2": 1.0,
+      "tejera_dos_restos_colon#block3": 1.0,
+      "tejera_dos_restos_colon#block4": 1.0,
+      "tejera_dos_restos_colon#block5": 1.0,
+      "hostos_lecciones_derecho_constitucional": 0.8771929824561403,
+      "hostos_memoria_exposicion_1872": 1.0,
+      "hostos_moral_social": 0.9830508474576272
+     },
+     "n_folds": 15,
+     "per_author_recall": {
+      "americo_lugo": 0.9333333333333333,
+      "emiliano_tejera": 1.0,
+      "eugenio_maria_de_hostos": 0.9253731343283582
+     }
+    }
+   },
+   "exact_book_permutation": [
+    {
+     "view": "fw",
+     "method": "cosine_delta",
+     "observed": 0.8985281923714759,
+     "n_assignments": 140,
+     "test": "exact",
+     "p": 0.04285714285714286,
+     "null_mean": 0.5227027492937252
+    },
+    {
+     "view": "handcrafted",
+     "method": "logreg",
+     "observed": 0.8140409065782199,
+     "n_assignments": 140,
+     "test": "exact",
+     "p": 0.04285714285714286,
+     "null_mean": 0.5186171647389601
+    }
+   ]
+  },
+  "narrativa": {
+   "authors": {
+    "cesar_nicolas_penson": 69,
+    "ricardo_palma": 186,
+    "javier_angulo_guridi": 26,
+    "manuel_de_jesus_galvan": 154
+   },
+   "independent_books": [
+    "cesar_nicolas_penson::penson_cosas_anejas",
+    "javier_angulo_guridi::angulo_campana_del_higo",
+    "manuel_de_jesus_galvan::galvan_enriquillo",
+    "ricardo_palma::palma_tradiciones_serie_1872",
+    "ricardo_palma::palma_tradiciones_series_7_8"
+   ],
+   "units": [
+    "cesar_nicolas_penson::penson_cosas_anejas#bajo_cabello",
+    "cesar_nicolas_penson::penson_cosas_anejas#barriga_verde",
+    "cesar_nicolas_penson::penson_cosas_anejas#drama_horrendo",
+    "cesar_nicolas_penson::penson_cosas_anejas#entre_dos_miedos",
+    "cesar_nicolas_penson::penson_cosas_anejas#los_tres_que_echaron_a_pedro",
+    "cesar_nicolas_penson::penson_cosas_anejas#martirio_por_la_honra",
+    "cesar_nicolas_penson::penson_cosas_anejas#muerte_padre_canales",
+    "cesar_nicolas_penson::penson_cosas_anejas#muerte_por_muerte",
+    "cesar_nicolas_penson::penson_cosas_anejas#profanacion",
+    "cesar_nicolas_penson::penson_cosas_anejas#santo_y_colmena",
+    "cesar_nicolas_penson::penson_cosas_anejas#virgenes_de_galindo",
+    "javier_angulo_guridi::angulo_campana_del_higo#block1",
+    "javier_angulo_guridi::angulo_campana_del_higo#block2",
+    "javier_angulo_guridi::angulo_campana_del_higo#block3",
+    "javier_angulo_guridi::angulo_campana_del_higo#block4",
+    "javier_angulo_guridi::angulo_campana_del_higo#block5",
+    "manuel_de_jesus_galvan::galvan_enriquillo#block1",
+    "manuel_de_jesus_galvan::galvan_enriquillo#block2",
+    "manuel_de_jesus_galvan::galvan_enriquillo#block3",
+    "manuel_de_jesus_galvan::galvan_enriquillo#block4",
+    "manuel_de_jesus_galvan::galvan_enriquillo#block5",
+    "ricardo_palma::palma_tradiciones_serie_1872",
+    "ricardo_palma::palma_tradiciones_series_7_8"
+   ],
+   "configs": {
+    "fw/cosine_delta": {
+     "balanced_accuracy": 0.7957095499171236,
+     "macro_f1": 0.6529041528866826,
+     "per_unit_accuracy": {
+      "penson_cosas_anejas#bajo_cabello": 1.0,
+      "penson_cosas_anejas#barriga_verde": 1.0,
+      "penson_cosas_anejas#drama_horrendo": 1.0,
+      "penson_cosas_anejas#entre_dos_miedos": 1.0,
+      "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 0.5714285714285714,
+      "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+      "penson_cosas_anejas#muerte_padre_canales": 0.875,
+      "penson_cosas_anejas#muerte_por_muerte": 1.0,
+      "penson_cosas_anejas#profanacion": 0.5,
+      "penson_cosas_anejas#santo_y_colmena": 1.0,
+      "penson_cosas_anejas#virgenes_de_galindo": 0.9375,
+      "angulo_campana_del_higo#block1": 1.0,
+      "angulo_campana_del_higo#block2": 1.0,
+      "angulo_campana_del_higo#block3": 1.0,
+      "angulo_campana_del_higo#block4": 1.0,
+      "angulo_campana_del_higo#block5": 1.0,
+      "galvan_enriquillo#block1": 0.9032258064516129,
+      "galvan_enriquillo#block2": 0.45161290322580644,
+      "galvan_enriquillo#block3": 0.9354838709677419,
+      "galvan_enriquillo#block4": 0.8387096774193549,
+      "galvan_enriquillo#block5": 0.9666666666666667,
+      "palma_tradiciones_serie_1872": 0.5540540540540541,
+      "palma_tradiciones_series_7_8": 0.38392857142857145
+     },
+     "n_folds": 23,
+     "per_author_recall": {
+      "cesar_nicolas_penson": 0.9130434782608695,
+      "javier_angulo_guridi": 1.0,
+      "manuel_de_jesus_galvan": 0.8181818181818182,
+      "ricardo_palma": 0.45161290322580644
+     }
+    },
+    "mfw/cosine_delta": {
+     "balanced_accuracy": 0.7933803573705398,
+     "macro_f1": 0.6209970804943041,
+     "per_unit_accuracy": {
+      "penson_cosas_anejas#bajo_cabello": 1.0,
+      "penson_cosas_anejas#barriga_verde": 1.0,
+      "penson_cosas_anejas#drama_horrendo": 1.0,
+      "penson_cosas_anejas#entre_dos_miedos": 1.0,
+      "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 0.5714285714285714,
+      "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+      "penson_cosas_anejas#muerte_padre_canales": 0.875,
+      "penson_cosas_anejas#muerte_por_muerte": 1.0,
+      "penson_cosas_anejas#profanacion": 0.5,
+      "penson_cosas_anejas#santo_y_colmena": 1.0,
+      "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+      "angulo_campana_del_higo#block1": 1.0,
+      "angulo_campana_del_higo#block2": 1.0,
+      "angulo_campana_del_higo#block3": 1.0,
+      "angulo_campana_del_higo#block4": 1.0,
+      "angulo_campana_del_higo#block5": 1.0,
+      "galvan_enriquillo#block1": 1.0,
+      "galvan_enriquillo#block2": 0.8709677419354839,
+      "galvan_enriquillo#block3": 0.9354838709677419,
+      "galvan_enriquillo#block4": 1.0,
+      "galvan_enriquillo#block5": 1.0,
+      "palma_tradiciones_serie_1872": 0.2972972972972973,
+      "palma_tradiciones_series_7_8": 0.2767857142857143
+     },
+     "n_folds": 23,
+     "per_author_recall": {
+      "cesar_nicolas_penson": 0.927536231884058,
+      "javier_angulo_guridi": 1.0,
+      "manuel_de_jesus_galvan": 0.961038961038961,
+      "ricardo_palma": 0.2849462365591398
+     }
+    },
+    "handcrafted/logreg": {
+     "balanced_accuracy": 0.7319278430779133,
+     "macro_f1": 0.6105394983355917,
+     "per_unit_accuracy": {
+      "penson_cosas_anejas#bajo_cabello": 1.0,
+      "penson_cosas_anejas#barriga_verde": 0.75,
+      "penson_cosas_anejas#drama_horrendo": 1.0,
+      "penson_cosas_anejas#entre_dos_miedos": 1.0,
+      "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 0.42857142857142855,
+      "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+      "penson_cosas_anejas#muerte_padre_canales": 0.875,
+      "penson_cosas_anejas#muerte_por_muerte": 1.0,
+      "penson_cosas_anejas#profanacion": 0.5,
+      "penson_cosas_anejas#santo_y_colmena": 0.5,
+      "penson_cosas_anejas#virgenes_de_galindo": 0.9375,
+      "angulo_campana_del_higo#block1": 0.6666666666666666,
+      "angulo_campana_del_higo#block2": 1.0,
+      "angulo_campana_del_higo#block3": 0.4,
+      "angulo_campana_del_higo#block4": 1.0,
+      "angulo_campana_del_higo#block5": 1.0,
+      "galvan_enriquillo#block1": 0.967741935483871,
+      "galvan_enriquillo#block2": 0.967741935483871,
+      "galvan_enriquillo#block3": 1.0,
+      "galvan_enriquillo#block4": 1.0,
+      "galvan_enriquillo#block5": 1.0,
+      "palma_tradiciones_serie_1872": 0.6486486486486487,
+      "palma_tradiciones_series_7_8": 0.008928571428571428
+     },
+     "n_folds": 23,
+     "per_author_recall": {
+      "cesar_nicolas_penson": 0.8695652173913043,
+      "javier_angulo_guridi": 0.8076923076923077,
+      "manuel_de_jesus_galvan": 0.987012987012987,
+      "ricardo_palma": 0.26344086021505375
+     }
+    },
+    "char/svm": {
+     "balanced_accuracy": 0.8174065882691409,
+     "macro_f1": 0.7377739314671548,
+     "per_unit_accuracy": {
+      "penson_cosas_anejas#bajo_cabello": 1.0,
+      "penson_cosas_anejas#barriga_verde": 1.0,
+      "penson_cosas_anejas#drama_horrendo": 1.0,
+      "penson_cosas_anejas#entre_dos_miedos": 1.0,
+      "penson_cosas_anejas#los_tres_que_echaron_a_pedro": 1.0,
+      "penson_cosas_anejas#martirio_por_la_honra": 1.0,
+      "penson_cosas_anejas#muerte_padre_canales": 0.875,
+      "penson_cosas_anejas#muerte_por_muerte": 1.0,
+      "penson_cosas_anejas#profanacion": 1.0,
+      "penson_cosas_anejas#santo_y_colmena": 1.0,
+      "penson_cosas_anejas#virgenes_de_galindo": 1.0,
+      "angulo_campana_del_higo#block1": 0.8333333333333334,
+      "angulo_campana_del_higo#block2": 1.0,
+      "angulo_campana_del_higo#block3": 1.0,
+      "angulo_campana_del_higo#block4": 1.0,
+      "angulo_campana_del_higo#block5": 1.0,
+      "galvan_enriquillo#block1": 1.0,
+      "galvan_enriquillo#block2": 1.0,
+      "galvan_enriquillo#block3": 1.0,
+      "galvan_enriquillo#block4": 1.0,
+      "galvan_enriquillo#block5": 1.0,
+      "palma_tradiciones_serie_1872": 0.8108108108108109,
+      "palma_tradiciones_series_7_8": 0.0
+     },
+     "n_folds": 23,
+     "per_author_recall": {
+      "cesar_nicolas_penson": 0.9855072463768116,
+      "javier_angulo_guridi": 0.9615384615384616,
+      "manuel_de_jesus_galvan": 1.0,
+      "ricardo_palma": 0.3225806451612903
+     }
+    }
+   },
+   "exact_book_permutation": [
+    {
+     "view": "fw",
+     "method": "cosine_delta",
+     "observed": 0.7957095499171236,
+     "n_assignments": 60,
+     "test": "exact",
+     "p": 0.5,
+     "null_mean": 0.79445382985469
+    },
+    {
+     "view": "handcrafted",
+     "method": "logreg",
+     "observed": 0.7319278430779133,
+     "n_assignments": 60,
+     "test": "exact",
+     "p": 0.8,
+     "null_mean": 0.8102109596346165
+    }
+   ]
+  },
+  "poesia": {
+   "authors": {
+    "salome_urena": 52,
+    "jose_joaquin_perez": 49,
+    "gertrudis_gomez_de_avellaneda": 40,
+    "jose_gautier_benitez": 39,
+    "gaston_fernando_deligne": 6
+   },
+   "independent_books": [
+    "gaston_fernando_deligne::deligne_parnaso_antillano_poemas",
+    "gertrudis_gomez_de_avellaneda::avellaneda_poesias_1841",
+    "jose_gautier_benitez::gautier_poesias",
+    "jose_joaquin_perez::perez_fantasias_indigenas",
+    "jose_joaquin_perez::perez_parnaso_antillano_poemas",
+    "salome_urena::salome_parnaso_antillano_poemas",
+    "salome_urena::salome_poesias_1880"
+   ],
+   "units": [
+    "gaston_fernando_deligne::deligne_parnaso_antillano_poemas",
+    "gertrudis_gomez_de_avellaneda::avellaneda_poesias_1841#block1",
+    "gertrudis_gomez_de_avellaneda::avellaneda_poesias_1841#block2",
+    "gertrudis_gomez_de_avellaneda::avellaneda_poesias_1841#block3",
+    "gertrudis_gomez_de_avellaneda::avellaneda_poesias_1841#block4",
+    "gertrudis_gomez_de_avellaneda::avellaneda_poesias_1841#block5",
+    "jose_gautier_benitez::gautier_poesias#block1",
+    "jose_gautier_benitez::gautier_poesias#block2",
+    "jose_gautier_benitez::gautier_poesias#block3",
+    "jose_gautier_benitez::gautier_poesias#block4",
+    "jose_gautier_benitez::gautier_poesias#block5",
+    "jose_joaquin_perez::perez_fantasias_indigenas#block1",
+    "jose_joaquin_perez::perez_fantasias_indigenas#block2",
+    "jose_joaquin_perez::perez_fantasias_indigenas#block3",
+    "jose_joaquin_perez::perez_fantasias_indigenas#block4",
+    "jose_joaquin_perez::perez_fantasias_indigenas#block5",
+    "jose_joaquin_perez::perez_parnaso_antillano_poemas",
+    "salome_urena::salome_parnaso_antillano_poemas",
+    "salome_urena::salome_poesias_1880#anacaona_1",
+    "salome_urena::salome_poesias_1880#anacaona_2",
+    "salome_urena::salome_poesias_1880#block_1",
+    "salome_urena::salome_poesias_1880#block_2",
+    "salome_urena::salome_poesias_1880#block_3"
+   ],
+   "configs": {
+    "fw/cosine_delta": {
+     "balanced_accuracy": 0.8395277341705913,
+     "macro_f1": 0.8667363074465166,
+     "per_unit_accuracy": {
+      "avellaneda_poesias_1841#block1": 0.75,
+      "avellaneda_poesias_1841#block2": 0.875,
+      "avellaneda_poesias_1841#block3": 1.0,
+      "avellaneda_poesias_1841#block4": 0.75,
+      "avellaneda_poesias_1841#block5": 0.875,
+      "gautier_poesias#block1": 1.0,
+      "gautier_poesias#block2": 1.0,
+      "gautier_poesias#block3": 0.625,
+      "gautier_poesias#block4": 0.875,
+      "gautier_poesias#block5": 1.0,
+      "perez_fantasias_indigenas#block1": 1.0,
+      "perez_fantasias_indigenas#block2": 1.0,
+      "perez_fantasias_indigenas#block3": 1.0,
+      "perez_fantasias_indigenas#block4": 0.8888888888888888,
+      "perez_fantasias_indigenas#block5": 0.8888888888888888,
+      "perez_parnaso_antillano_poemas": 0.5,
+      "salome_parnaso_antillano_poemas": 0.0,
+      "salome_poesias_1880#anacaona_1": 0.8181818181818182,
+      "salome_poesias_1880#anacaona_2": 0.75,
+      "salome_poesias_1880#block_1": 0.45454545454545453,
+      "salome_poesias_1880#block_2": 0.8888888888888888,
+      "salome_poesias_1880#block_3": 0.625
+     },
+     "n_folds": 22,
+     "per_author_recall": {
+      "gertrudis_gomez_de_avellaneda": 0.85,
+      "jose_gautier_benitez": 0.8974358974358975,
+      "jose_joaquin_perez": 0.9183673469387755,
+      "salome_urena": 0.6923076923076923
+     }
+    },
+    "mfw/cosine_delta": {
+     "balanced_accuracy": 0.8909177132391418,
+     "macro_f1": 0.8979259447029041,
+     "per_unit_accuracy": {
+      "avellaneda_poesias_1841#block1": 0.875,
+      "avellaneda_poesias_1841#block2": 1.0,
+      "avellaneda_poesias_1841#block3": 1.0,
+      "avellaneda_poesias_1841#block4": 0.875,
+      "avellaneda_poesias_1841#block5": 0.875,
+      "gautier_poesias#block1": 1.0,
+      "gautier_poesias#block2": 1.0,
+      "gautier_poesias#block3": 0.875,
+      "gautier_poesias#block4": 1.0,
+      "gautier_poesias#block5": 0.8571428571428571,
+      "perez_fantasias_indigenas#block1": 1.0,
+      "perez_fantasias_indigenas#block2": 1.0,
+      "perez_fantasias_indigenas#block3": 1.0,
+      "perez_fantasias_indigenas#block4": 1.0,
+      "perez_fantasias_indigenas#block5": 1.0,
+      "perez_parnaso_antillano_poemas": 0.5,
+      "salome_parnaso_antillano_poemas": 0.0,
+      "salome_poesias_1880#anacaona_1": 0.6363636363636364,
+      "salome_poesias_1880#anacaona_2": 0.8333333333333334,
+      "salome_poesias_1880#block_1": 0.5454545454545454,
+      "salome_poesias_1880#block_2": 1.0,
+      "salome_poesias_1880#block_3": 0.75
+     },
+     "n_folds": 22,
+     "per_author_recall": {
+      "gertrudis_gomez_de_avellaneda": 0.925,
+      "jose_gautier_benitez": 0.9487179487179487,
+      "jose_joaquin_perez": 0.9591836734693877,
+      "salome_urena": 0.7307692307692307
+     }
+    },
+    "handcrafted/logreg": {
+     "balanced_accuracy": 0.9156756933542648,
+     "macro_f1": 0.925078175298869,
+     "per_unit_accuracy": {
+      "avellaneda_poesias_1841#block1": 1.0,
+      "avellaneda_poesias_1841#block2": 0.75,
+      "avellaneda_poesias_1841#block3": 1.0,
+      "avellaneda_poesias_1841#block4": 1.0,
+      "avellaneda_poesias_1841#block5": 0.875,
+      "gautier_poesias#block1": 1.0,
+      "gautier_poesias#block2": 1.0,
+      "gautier_poesias#block3": 1.0,
+      "gautier_poesias#block4": 1.0,
+      "gautier_poesias#block5": 0.8571428571428571,
+      "perez_fantasias_indigenas#block1": 1.0,
+      "perez_fantasias_indigenas#block2": 1.0,
+      "perez_fantasias_indigenas#block3": 1.0,
+      "perez_fantasias_indigenas#block4": 0.8888888888888888,
+      "perez_fantasias_indigenas#block5": 1.0,
+      "perez_parnaso_antillano_poemas": 0.0,
+      "salome_parnaso_antillano_poemas": 0.0,
+      "salome_poesias_1880#anacaona_1": 1.0,
+      "salome_poesias_1880#anacaona_2": 0.9166666666666666,
+      "salome_poesias_1880#block_1": 0.6363636363636364,
+      "salome_poesias_1880#block_2": 0.8888888888888888,
+      "salome_poesias_1880#block_3": 1.0
+     },
+     "n_folds": 22,
+     "per_author_recall": {
+      "gertrudis_gomez_de_avellaneda": 0.925,
+      "jose_gautier_benitez": 0.9743589743589743,
+      "jose_joaquin_perez": 0.8979591836734694,
+      "salome_urena": 0.8653846153846154
+     }
+    },
+    "char/svm": {
+     "balanced_accuracy": 0.9948979591836735,
+     "macro_f1": 0.9942581234503458,
+     "per_unit_accuracy": {
+      "avellaneda_poesias_1841#block1": 1.0,
+      "avellaneda_poesias_1841#block2": 1.0,
+      "avellaneda_poesias_1841#block3": 1.0,
+      "avellaneda_poesias_1841#block4": 1.0,
+      "avellaneda_poesias_1841#block5": 1.0,
+      "gautier_poesias#block1": 1.0,
+      "gautier_poesias#block2": 1.0,
+      "gautier_poesias#block3": 1.0,
+      "gautier_poesias#block4": 1.0,
+      "gautier_poesias#block5": 1.0,
+      "perez_fantasias_indigenas#block1": 1.0,
+      "perez_fantasias_indigenas#block2": 1.0,
+      "perez_fantasias_indigenas#block3": 1.0,
+      "perez_fantasias_indigenas#block4": 1.0,
+      "perez_fantasias_indigenas#block5": 1.0,
+      "perez_parnaso_antillano_poemas": 0.75,
+      "salome_parnaso_antillano_poemas": 1.0,
+      "salome_poesias_1880#anacaona_1": 1.0,
+      "salome_poesias_1880#anacaona_2": 1.0,
+      "salome_poesias_1880#block_1": 1.0,
+      "salome_poesias_1880#block_2": 1.0,
+      "salome_poesias_1880#block_3": 1.0
+     },
+     "n_folds": 22,
+     "per_author_recall": {
+      "gertrudis_gomez_de_avellaneda": 1.0,
+      "jose_gautier_benitez": 1.0,
+      "jose_joaquin_perez": 0.9795918367346939,
+      "salome_urena": 1.0
+     }
+    }
+   },
+   "exact_book_permutation": [
+    {
+     "view": "fw",
+     "method": "cosine_delta",
+     "observed": 0.8395277341705913,
+     "n_assignments": 199,
+     "test": "restricted Monte Carlo (199 book-level assignments)",
+     "p": 0.065,
+     "null_mean": 0.7322937780807349
+    },
+    {
+     "view": "handcrafted",
+     "method": "logreg",
+     "observed": 0.9156756933542648,
+     "n_assignments": 199,
+     "test": "restricted Monte Carlo (199 book-level assignments)",
+     "p": 0.245,
+     "null_mean": 0.8698950309612175
+    }
+   ]
+  }
+ }
+}
