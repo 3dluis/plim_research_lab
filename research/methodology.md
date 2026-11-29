@@ -23,6 +23,9 @@ fidelidad de una imitación no tiene sentido.
 - **Material de terceros:** prólogos, notas y aparato editorial se eliminan con reglas
   explícitas y justificadas en `configs/corpus_cleaning.yaml`.
 - **Duplicados:** exactos por hash; casi duplicados por Jaccard de 5-gramas de palabras.
+- **Roles:** `primary`, `complementary`, `collation_witness`, `control` (Enmienda 1). Solo
+  `primary` entra en la evaluación principal. El *Tratado de sociología* (1904), transcrito por
+  discípulos, es `complementary`.
 
 ## 3. División de datos
 
@@ -60,6 +63,18 @@ Los prompts se generan con `plim/generation/strategies.py`; el código rechaza e
 no procedan de `train`. Cada generación queda registrada con proveedor, modelo exacto,
 fecha, parámetros, prompt completo, tokens, coste, latencia, documentos recuperados,
 errores y rechazos, y la etiqueta obligatoria de texto generado por IA.
+
+## 5 bis. Alcance de los generadores (Enmienda 1)
+
+No se modifica el peso de ningún modelo generador. Se evalúan modelos comerciales y de pesos
+abiertos tal como están disponibles, y se registran su versión exacta (identificador
+publicado o *digest* local), la fecha, los parámetros y la licencia. PLIM es una capa de
+identidad lingüística externa al modelo: el mismo perfil y el mismo índice de ejemplos se
+entregan sin cambios a todos los generadores (H8).
+
+Modelos **generadores**: los LLM evaluados. Modelos **evaluadores**: Delta, clasificadores y
+representaciones vectoriales ajustados solo con textos humanos. Un mismo modelo nunca cumple
+los dos papeles.
 
 ## 6. Evaluación
 
