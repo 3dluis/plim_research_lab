@@ -92,7 +92,7 @@ def get_provider(name: str, **options) -> LLMProvider:
     if name == "ollama":
         from plim.providers.ollama import OllamaProvider
 
-        return OllamaProvider()
+        return OllamaProvider(**options)
     if name not in PROVIDERS:
         raise NotImplementedError(
             f"provider '{name}' has no adapter yet; implement it behind LLMProvider and register it in PROVIDERS"

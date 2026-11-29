@@ -1,6 +1,8 @@
 # EXP-DIAG-G5-01 (research/failure_hypotheses.md): one-variable-at-a-time variants of G5, local, no cost.
+# v2: v1 prompts above Ollama's default context window were truncated (prompt_eval_count capped at 2050);
+# v2 sets num_ctx 8192 explicitly. v1 is kept and flagged in its run_manifest.jsonl.
 run:
-  run_id: diag_g5_qwen25_3b_v1
+  run_id: diag_g5_qwen25_3b_v2
   provider: ollama
   models:
   - qwen2.5:3b-instruct-q4_K_M
@@ -13,6 +15,8 @@ run:
     top_p: 0.9
     max_tokens: 900
     seed: 20261129
+  provider_options:
+    num_ctx: 8192
 variants:
 - name: G2
   strategy: G2

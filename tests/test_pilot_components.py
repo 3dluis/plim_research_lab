@@ -67,7 +67,7 @@ def test_ollama_provider_records_build_and_tokens(monkeypatch):
     monkeypatch.setattr(ollama, "model_digest", lambda m: "abc123")
     p = get_provider("ollama")
     r = p.generate("hola", "m:1b", GenerationParams(temperature=0.2, seed=5, max_tokens=50))
-    assert not p.paid and r.cost_usd == 0.0 and r.model_id == "m:1b@abc123"
+    assert not p.paid and r.cost_usd == 0.0 and r.model_id == "m:1b@abc123|num_ctx=default"
     assert calls["payload"]["options"] == {"temperature": 0.2, "top_p": 1.0, "num_predict": 50, "seed": 5}
     assert (r.input_tokens, r.output_tokens) == (10, 3)
 
@@ -151,3 +151,17 @@ def test_variant_plans_reject_ambiguous_names():
     cfg["variants"] = [{"name": "A", "composite": True}, {"name": "A", "composite": True}]
     with pytest.raises(ValueError):
         plan_variant_jobs(cfg)
+
+
+def test_ollama_sets_context_window(monkeypatch):
+    from plim.providers import ollama
+
+    sent = {}
+    monkeypatch.setattr(
+        ollama,
+        "_post",
+        lambda path, payload, timeout=600: sent.update(payload) or {"response": "x", "done": True},
+    )
+    monkeypatch.setattr(ollama, "model_digest", lambda m: "d")
+    r = get_provider("ollama", num_ctx=8192).generate("hola", "m", GenerationParams())
+    assert sent["options"]["num_ctx"] == 8192 and r.model_id.endswith("num_ctx=8192")

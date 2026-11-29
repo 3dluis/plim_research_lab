@@ -33,17 +33,24 @@ class OllamaProvider(LLMProvider):
     name = "ollama"
     paid = False
 
+    def __init__(self, num_ctx: int | None = None):
+        # Ollama's default context window is smaller than the model's: prompts beyond it are
+        # silently truncated (observed in EXP-PILOT-LOCAL-01 / EXP-DIAG-G5-01 v1). Always set it.
+        self.num_ctx = num_ctx
+
     def generate(self, prompt: str, model_id: str, params: GenerationParams) -> GenerationResponse:
         t0 = time.perf_counter()
         options = {"temperature": params.temperature, "top_p": params.top_p, "num_predict": params.max_tokens}
         if params.seed is not None:
             options["seed"] = params.seed
+        if self.num_ctx:
+            options["num_ctx"] = self.num_ctx
         data = _post(
             "/api/generate", {"model": model_id, "prompt": prompt, "stream": False, "options": options}
         )
         return GenerationResponse(
             provider=self.name,
-            model_id=f"{model_id}@{model_digest(model_id) or 'unknown-digest'}",
+            model_id=f"{model_id}@{model_digest(model_id) or 'unknown-digest'}|num_ctx={self.num_ctx or 'default'}",
             text=data.get("response", ""),
             input_tokens=int(data.get("prompt_eval_count", 0)),
             output_tokens=int(data.get("eval_count", 0)),
