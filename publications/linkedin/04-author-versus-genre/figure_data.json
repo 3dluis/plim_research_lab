@@ -1,0 +1,79 @@
+{
+ "data": {
+  "config": "function words / Cosine Delta",
+  "rows": [
+   {
+    "design": "phase2_three_genres",
+    "observed": 0.9521488889737163,
+    "null_mean": 0.7248021372716146,
+    "p": 0.1,
+    "test": "exact, 20 book assignments"
+   },
+   {
+    "design": "within_ensayo",
+    "observed": 0.8985281923714759,
+    "null_mean": 0.5227027492937252,
+    "p": 0.04285714285714286,
+    "test": "exact"
+   },
+   {
+    "design": "within_narrativa",
+    "observed": 0.7957095499171236,
+    "null_mean": 0.79445382985469,
+    "p": 0.5,
+    "test": "exact"
+   },
+   {
+    "design": "within_poesia",
+    "observed": 0.8395277341705913,
+    "null_mean": 0.7322937780807349,
+    "p": 0.065,
+    "test": "restricted Monte Carlo (199 book-level assignments)"
+   }
+  ]
+ },
+ "figures": [
+  {
+   "figure_id": "P04-F1",
+   "part": 4,
+   "lang": "es",
+   "kind": "data",
+   "experiment_id": "EXP-PERM-01, EXP-GENRE-01",
+   "data_source": "results/metrics/phase2b_bias_experiments.json; results/metrics/phase2c_genre_controlled.json",
+   "data_commit": "b568a9e",
+   "model": "",
+   "sample_size": "3 primary + 8 control authors; 5-7 books per design",
+   "metric": "balanced accuracy; book-level permutation p",
+   "unit": "proportion",
+   "method": "leave-one-unit-out attribution; null reassigning author labels to whole books",
+   "limitations": "few independent books per author; exploratory",
+   "generated_at": "2026-11-29T15:49:36+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/04-author-versus-genre/infographic.es.png",
+    "publications/linkedin/04-author-versus-genre/infographic.es.svg"
+   ]
+  },
+  {
+   "figure_id": "P04-F1",
+   "part": 4,
+   "lang": "en",
+   "kind": "data",
+   "experiment_id": "EXP-PERM-01, EXP-GENRE-01",
+   "data_source": "results/metrics/phase2b_bias_experiments.json; results/metrics/phase2c_genre_controlled.json",
+   "data_commit": "b568a9e",
+   "model": "",
+   "sample_size": "3 primary + 8 control authors; 5-7 books per design",
+   "metric": "balanced accuracy; book-level permutation p",
+   "unit": "proportion",
+   "method": "leave-one-unit-out attribution; null reassigning author labels to whole books",
+   "limitations": "few independent books per author; exploratory",
+   "generated_at": "2026-11-29T15:49:36+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/04-author-versus-genre/infographic.en.png",
+    "publications/linkedin/04-author-versus-genre/infographic.en.svg"
+   ]
+  }
+ ]
+}

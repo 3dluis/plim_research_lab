@@ -1,0 +1,100 @@
+{
+ "data": {
+  "run_id": "pilot_local_qwen25_3b_v1",
+  "evaluator_version": 2,
+  "rows": [
+   {
+    "strategy": "G0",
+    "n": 6,
+    "genre_controlled_char_svm": 0.5,
+    "genre_controlled_fw_cosine_delta": 0.5,
+    "verse_compliance_rate": 1.0,
+    "max_longest_shared_ngram": 5
+   },
+   {
+    "strategy": "G1",
+    "n": 6,
+    "genre_controlled_char_svm": 0.6666666666666666,
+    "genre_controlled_fw_cosine_delta": 0.3333333333333333,
+    "verse_compliance_rate": 1.0,
+    "max_longest_shared_ngram": 5
+   },
+   {
+    "strategy": "G2",
+    "n": 6,
+    "genre_controlled_char_svm": 0.8333333333333334,
+    "genre_controlled_fw_cosine_delta": 0.5,
+    "verse_compliance_rate": 1.0,
+    "max_longest_shared_ngram": 5
+   },
+   {
+    "strategy": "G3",
+    "n": 6,
+    "genre_controlled_char_svm": 0.8333333333333334,
+    "genre_controlled_fw_cosine_delta": 0.5,
+    "verse_compliance_rate": 0.5,
+    "max_longest_shared_ngram": 6
+   },
+   {
+    "strategy": "G4",
+    "n": 6,
+    "genre_controlled_char_svm": 0.8333333333333334,
+    "genre_controlled_fw_cosine_delta": 0.5,
+    "verse_compliance_rate": 1.0,
+    "max_longest_shared_ngram": 6
+   },
+   {
+    "strategy": "G5",
+    "n": 6,
+    "genre_controlled_char_svm": 0.5,
+    "genre_controlled_fw_cosine_delta": 0.3333333333333333,
+    "verse_compliance_rate": 0.0,
+    "max_longest_shared_ngram": 5
+   }
+  ]
+ },
+ "figures": [
+  {
+   "figure_id": "P06-F1",
+   "part": 6,
+   "lang": "es",
+   "kind": "data",
+   "experiment_id": "EXP-PILOT-LOCAL-01 (evaluator v2)",
+   "data_source": "results/metrics/generated_eval_pilot_local_qwen25_3b_v1_evalv2.json",
+   "data_commit": "b568a9e",
+   "model": "qwen2.5:3b-instruct-q4_K_M (Ollama digest 357c53fb…)",
+   "sample_size": "36 generations; 6 per strategy; 2 poems per strategy",
+   "metric": "share attributed to target author (genre-controlled); verse compliance",
+   "unit": "proportion; poems out of 2",
+   "method": "evaluators fitted on human texts of the same genre (target + controls)",
+   "limitations": "one 3B model, one repetition, n=6 per strategy",
+   "generated_at": "2026-11-29T15:49:36+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/06-first-llm-experiment/infographic.es.png",
+    "publications/linkedin/06-first-llm-experiment/infographic.es.svg"
+   ]
+  },
+  {
+   "figure_id": "P06-F1",
+   "part": 6,
+   "lang": "en",
+   "kind": "data",
+   "experiment_id": "EXP-PILOT-LOCAL-01 (evaluator v2)",
+   "data_source": "results/metrics/generated_eval_pilot_local_qwen25_3b_v1_evalv2.json",
+   "data_commit": "b568a9e",
+   "model": "qwen2.5:3b-instruct-q4_K_M (Ollama digest 357c53fb…)",
+   "sample_size": "36 generations; 6 per strategy; 2 poems per strategy",
+   "metric": "share attributed to target author (genre-controlled); verse compliance",
+   "unit": "proportion; poems out of 2",
+   "method": "evaluators fitted on human texts of the same genre (target + controls)",
+   "limitations": "one 3B model, one repetition, n=6 per strategy",
+   "generated_at": "2026-11-29T15:49:37+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/06-first-llm-experiment/infographic.en.png",
+    "publications/linkedin/06-first-llm-experiment/infographic.en.svg"
+   ]
+  }
+ ]
+}

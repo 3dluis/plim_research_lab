@@ -1,0 +1,87 @@
+{
+ "data": {
+  "memoir": [
+   {
+    "condition": "original_mfw",
+    "memoir_accuracy": 0.07142857142857142
+   },
+   {
+    "condition": "i_to_y_variant",
+    "memoir_accuracy": 0.14285714285714285
+   },
+   {
+    "condition": "mfw_without_orthographic_variants",
+    "memoir_accuracy": 0.17857142857142858
+   },
+   {
+    "condition": "function_words_only",
+    "memoir_accuracy": 0.32142857142857145
+   }
+  ],
+  "layers": {
+   "mfw/cosine_delta/diplomatic": 0.9463095807428662,
+   "mfw/burrows_delta/diplomatic": 0.9205736224028908,
+   "fw/cosine_delta/diplomatic": 0.9528136457835167,
+   "fw/logreg/diplomatic": 0.957844465699559,
+   "handcrafted/logreg/diplomatic": 0.9673521441096763,
+   "mfw/cosine_delta/normalized": 0.9535655058043119,
+   "mfw/burrows_delta/normalized": 0.9205422164539621,
+   "fw/cosine_delta/normalized": 0.9521488889737163,
+   "fw/logreg/normalized": 0.9559024994380186,
+   "handcrafted/logreg/normalized": 0.9737586576919325
+  },
+  "tratado_vs_essayists_share_hostos": {
+   "mfw/cosine_delta": 0.9180327868852459,
+   "mfw/burrows_delta": 0.8688524590163934,
+   "fw/cosine_delta": 0.8524590163934426,
+   "fw/logreg": 0.9672131147540983,
+   "handcrafted/logreg": 1.0,
+   "char/svm": 1.0
+  },
+  "tratado_chunks": 61
+ },
+ "figures": [
+  {
+   "figure_id": "P05-F1",
+   "part": 5,
+   "lang": "es",
+   "kind": "data",
+   "experiment_id": "EXP-ORTHO-01, EXP-TOPIC-01, EXP-LAYER-01",
+   "data_source": "results/metrics/phase2b_bias_experiments.json",
+   "data_commit": "b568a9e",
+   "model": "",
+   "sample_size": "28 memoir chunks; 321 primary chunks",
+   "metric": "share of memoir chunks attributed to Hostos; |Δ balanced accuracy|",
+   "unit": "percent; proportion",
+   "method": "leave-one-unit-out Cosine Delta; in-memory orthographic variant",
+   "limitations": "single independent work with different spelling; exploratory",
+   "generated_at": "2026-11-29T15:49:36+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/05-linguistic-identity-evolution/infographic.es.png",
+    "publications/linkedin/05-linguistic-identity-evolution/infographic.es.svg"
+   ]
+  },
+  {
+   "figure_id": "P05-F1",
+   "part": 5,
+   "lang": "en",
+   "kind": "data",
+   "experiment_id": "EXP-ORTHO-01, EXP-TOPIC-01, EXP-LAYER-01",
+   "data_source": "results/metrics/phase2b_bias_experiments.json",
+   "data_commit": "b568a9e",
+   "model": "",
+   "sample_size": "28 memoir chunks; 321 primary chunks",
+   "metric": "share of memoir chunks attributed to Hostos; |Δ balanced accuracy|",
+   "unit": "percent; proportion",
+   "method": "leave-one-unit-out Cosine Delta; in-memory orthographic variant",
+   "limitations": "single independent work with different spelling; exploratory",
+   "generated_at": "2026-11-29T15:49:36+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/05-linguistic-identity-evolution/infographic.en.png",
+    "publications/linkedin/05-linguistic-identity-evolution/infographic.en.svg"
+   ]
+  }
+ ]
+}

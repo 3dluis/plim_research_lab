@@ -1,0 +1,49 @@
+{
+ "data": {
+  "kind": "conceptual"
+ },
+ "figures": [
+  {
+   "figure_id": "P02-F1",
+   "part": 2,
+   "lang": "es",
+   "kind": "conceptual",
+   "experiment_id": "",
+   "data_source": "",
+   "data_commit": "b568a9e",
+   "model": "",
+   "sample_size": "",
+   "metric": "",
+   "unit": "",
+   "method": "",
+   "limitations": "",
+   "generated_at": "2026-11-29T15:49:23+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/02-how-llms-learn-style/infographic.es.png",
+    "publications/linkedin/02-how-llms-learn-style/infographic.es.svg"
+   ]
+  },
+  {
+   "figure_id": "P02-F1",
+   "part": 2,
+   "lang": "en",
+   "kind": "conceptual",
+   "experiment_id": "",
+   "data_source": "",
+   "data_commit": "b568a9e",
+   "model": "",
+   "sample_size": "",
+   "metric": "",
+   "unit": "",
+   "method": "",
+   "limitations": "",
+   "generated_at": "2026-11-29T15:49:23+00:00",
+   "script": "plim/publications/parts.py",
+   "files": [
+    "publications/linkedin/02-how-llms-learn-style/infographic.en.png",
+    "publications/linkedin/02-how-llms-learn-style/infographic.en.svg"
+   ]
+  }
+ ]
+}
