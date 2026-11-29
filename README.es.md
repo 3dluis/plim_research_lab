@@ -49,7 +49,7 @@ publicaciones: `research/literature_review.md`.
 | Eugenio María de Hostos | 1839–1903 | dominio público, procesado (3 obras) |
 | César Nicolás Penson | 1855–1901 | dominio público, procesado (*Cosas añejas*, 11 tradiciones) |
 | Salomé Ureña de Henríquez | 1850–1897 | dominio público, procesado (*Poesías*, 1880) |
-| Juan Pablo Duarte | 1813–1876 | dominio público; sin transcripciones fiables descargables todavía |
+| Juan Pablo Duarte | 1813–1876 | dominio público; 4 documentos transcritos en *Clío* (1935–37), pendientes de separar las notas editoriales |
 | Juan Bosch | 1909–2001 | solo catálogo; protegido (Ley 65-00, art. 21, modificado por la Ley 424-06, art. 36: vida + 70 años) |
 | Joaquín Balaguer | 1906–2002 | solo catálogo; protegido |
 
@@ -145,6 +145,20 @@ exploratoria. No se ha generado ningún texto con LLM.
 
 Con estos datos no puede atribuirse la separación entre autores a su idiolecto en lugar del
 género, la edición o la ortografía.
+
+**Fase 2b y 2c (exploratorias, Enmienda 1):**
+
+| Experimento | Resultado |
+|---|---|
+| Nula que reasigna autores a libros completos | p = 0,10–0,20: la separación deja de ser significativa |
+| Variante ortográfica *i*→*y* en la memoria de 1872 | aciertos del 7 % al 14 %: la conjunción explica poco |
+| Capa diplomática frente a normalizada | diferencias ≤ 0,008 |
+| Atribución dentro del género, con autores de control | ensayo p = 0,043 (no significativo tras Holm); narración p = 0,50–0,80; poesía p = 0,065–0,245 |
+| *Tratado de sociología* (mediación editorial) frente a ensayistas | 85–100 % de sus fragmentos atribuidos a Hostos |
+| Piloto local G0–G5 (qwen2.5 3B, 36 textos, 0 USD) | G0 ya se atribuye al autor «correcto» por el género; ninguna estrategia supera a G0; menor distancia entre autores que en los textos humanos |
+
+Informes: `results/reports/phase2b_bias_experiments.md`,
+`results/reports/phase2c_genre_controlled.md`, `results/reports/pilot_local_qwen25_3b_v1.md`.
 
 ## 12. Limitaciones
 

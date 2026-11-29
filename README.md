@@ -46,7 +46,7 @@ STAR, StyleDistance); LLM style imitation (Bhandarkar et al., 2024; Mikros, 2025
 | Eugenio María de Hostos | 1839–1903 | public domain, processed (3 works) |
 | César Nicolás Penson | 1855–1901 | public domain, processed (*Cosas añejas*, 11 tales) |
 | Salomé Ureña de Henríquez | 1850–1897 | public domain, processed (*Poesías*, 1880) |
-| Juan Pablo Duarte | 1813–1876 | public domain; reliably attributed transcriptions still being located |
+| Juan Pablo Duarte | 1813–1876 | public domain; 4 documents transcribed in *Clío* (1935–37), pending separation of editors' notes |
 | Juan Bosch | 1909–2001 | catalogued only; protected by copyright (Dominican Law 65-00, art. 21, as amended by Law 424-06, art. 36: life + 70 years) |
 | Joaquín Balaguer | 1906–2002 | catalogued only; protected by copyright |
 
@@ -145,6 +145,20 @@ No LLM text has been generated yet.
 
 With these data, the separation between authors cannot be attributed to idiolect rather than
 genre, edition or orthography.
+
+**Phases 2b and 2c (exploratory, Amendment 1):**
+
+| Experiment | Result |
+|---|---|
+| Null that reassigns authors to whole books | p = 0.10–0.20: the separation is no longer significant |
+| Orthographic variant *i*→*y* in the 1872 memoir | correct attributions from 7% to 14%: the conjunction explains little |
+| Diplomatic vs. normalised layer | differences ≤ 0.008 |
+| Within-genre attribution against control authors | essay p = 0.043 (not significant after Holm); narrative p = 0.50–0.80; poetry p = 0.065–0.245 |
+| *Tratado de sociología* (editorial mediation) vs. essayists | 85–100% of its chunks attributed to Hostos |
+| Local G0–G5 pilot (qwen2.5 3B, 36 texts, USD 0) | G0 is already attributed to the "right" author through genre; no strategy beats G0; smaller between-author distance than in human texts |
+
+Reports: `results/reports/phase2b_bias_experiments.md`,
+`results/reports/phase2c_genre_controlled.md`, `results/reports/pilot_local_qwen25_3b_v1.md`.
 
 ## 12. Limitations
 
