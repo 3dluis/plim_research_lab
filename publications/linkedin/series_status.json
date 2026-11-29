@@ -1,0 +1,117 @@
+{
+ "series": {
+  "es": "El ADN lingüístico humano en la era de la inteligencia artificial",
+  "en": "Human Linguistic DNA in the Age of Artificial Intelligence"
+ },
+ "states": [
+  "PLANNED",
+  "WAITING_FOR_EVIDENCE",
+  "RESEARCH_IN_PROGRESS",
+  "DRAFT_READY",
+  "FIGURES_READY",
+  "SCIENTIFIC_REVIEW",
+  "EDITORIAL_REVIEW",
+  "HUMAN_APPROVAL",
+  "READY_TO_PUBLISH",
+  "PUBLISHED"
+ ],
+ "rule": "PUBLISHED only after explicit confirmation by the researcher; nothing is posted automatically.",
+ "reference_commit": "b568a9e",
+ "parts": {
+  "01": {
+   "dir": "01-human-linguistic-identity",
+   "title_es": "El ADN lingüístico humano",
+   "title_en": "Human linguistic DNA",
+   "status": "DRAFT_READY",
+   "chars_es": 2120,
+   "chars_en": 2095,
+   "pending": [
+    "Tono del gancho inicial."
+   ]
+  },
+  "02": {
+   "dir": "02-how-llms-learn-style",
+   "title_es": "¿Cómo aprende un LLM nuestra forma de escribir?",
+   "title_en": "How does an LLM learn the way we write?",
+   "status": "DRAFT_READY",
+   "chars_es": 2005,
+   "chars_en": 1864,
+   "pending": [
+    "Precisión divulgativa de la explicación del transformer."
+   ]
+  },
+  "03": {
+   "dir": "03-mathematics-of-writing",
+   "title_es": "La matemática detrás de nuestra escritura",
+   "title_en": "The mathematics behind our writing",
+   "status": "FIGURES_READY",
+   "chars_es": 2014,
+   "chars_en": 1819,
+   "pending": [
+    "Selección de los dos rasgos de la figura (alternativa: MATTR)."
+   ]
+  },
+  "04": {
+   "dir": "04-author-versus-genre",
+   "title_es": "¿Estamos identificando al escritor o al género literario?",
+   "title_en": "Are we identifying the writer or the literary genre?",
+   "status": "FIGURES_READY",
+   "chars_es": 2060,
+   "chars_en": 1974,
+   "pending": [
+    "Explicación divulgativa de la «nula por libro»."
+   ]
+  },
+  "05": {
+   "dir": "05-linguistic-identity-evolution",
+   "title_es": "¿Puede cambiar nuestra identidad lingüística con el tiempo?",
+   "title_en": "Can our linguistic identity change over time?",
+   "status": "FIGURES_READY",
+   "chars_es": 2060,
+   "chars_en": 1913,
+   "pending": [
+    "Gancho de edad (33 años / quince años después): confirmar que es la lectura deseada."
+   ]
+  },
+  "06": {
+   "dir": "06-first-llm-experiment",
+   "title_es": "Nuestro primer experimento con un modelo de lenguaje",
+   "title_en": "Our first experiment with a language model",
+   "status": "FIGURES_READY",
+   "chars_es": 2103,
+   "chars_en": 1990,
+   "pending": [
+    "ACTUALIZACIÓN PENDIENTE: añadir los resultados de Gemma 4 31B (EXP-PILOT-OR-FREE-01) cuando el hilo principal los publique."
+   ],
+   "pending_update": "Gemma 4 31B free pilot (EXP-PILOT-OR-FREE-01) results"
+  },
+  "07": {
+   "dir": "07-context-and-personalization",
+   "title_es": "¿Más contexto significa una mejor personalización?",
+   "title_en": "Does more context mean better personalisation?",
+   "status": "RESEARCH_IN_PROGRESS",
+   "needs": "Ablaciones de contexto: número y calidad de ejemplos, perfil JSON frente a lenguaje natural, orden de instrucciones, longitud del prompt, recuperación semántica frente a estilística, eliminación de componentes del perfil (diagnósticos LIFA, en diseño en el hilo principal)."
+  },
+  "08": {
+   "dir": "08-linguistic-homogenization",
+   "title_es": "¿Está la IA homogeneizando nuestra forma de expresarnos?",
+   "title_en": "Is AI homogenising the way we express ourselves?",
+   "status": "WAITING_FOR_EVIDENCE",
+   "needs": "Medir la distancia entre autores en textos generados frente a humanos con suficientes generaciones por autor, estrategia y modelo; intervalos por bootstrap; contrastar con la literatura."
+  },
+  "09": {
+   "dir": "09-llm-benchmark",
+   "title_es": "¿Qué LLM puede preservar mejor nuestra identidad lingüística?",
+   "title_en": "Which LLM best preserves our linguistic identity?",
+   "status": "WAITING_FOR_EVIDENCE",
+   "needs": "Benchmark de modelos existentes (GPT, Claude, Gemini, Qwen, Llama, DeepSeek, Mistral, Gemma) en condiciones equivalentes. Requiere aprobación del presupuesto del piloto de pago (configs/experiments_pilot_openrouter_paid.yaml) y los resultados de Gemma 4 31B gratuito."
+  },
+  "10": {
+   "dir": "10-plim-framework",
+   "title_es": "PLIM: hacia una identidad lingüística independiente del modelo",
+   "title_en": "PLIM: towards a model-independent linguistic identity",
+   "status": "WAITING_FOR_EVIDENCE",
+   "needs": "Requiere los resultados de las Partes 07–09 y la evaluación de las hipótesis H2–H8."
+  }
+ }
+}

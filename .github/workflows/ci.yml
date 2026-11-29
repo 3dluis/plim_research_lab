@@ -41,6 +41,8 @@ jobs:
         run: |
           .venv/bin/python -c "import yaml,glob; [yaml.safe_load(open(f)) for f in glob.glob('configs/*.yaml')]"
           .venv/bin/python scripts/check_manifests.py
+      - name: LinkedIn drafts (length, hashtags, repository link, es/en pairs)
+        run: .venv/bin/python scripts/validate_linkedin_posts.py
       - name: Bibliography consistency
         run: .venv/bin/python scripts/check_references.py
       - name: Experimental integrity (protected files vs registry)

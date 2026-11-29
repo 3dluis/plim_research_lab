@@ -1,0 +1,17 @@
+# Editorial calendar. Dates are proposals; nothing is posted automatically and nothing moves to
+# PUBLISHED without the researcher's confirmation. Status mirrors series_status.json.
+series:
+  es: El ADN lingüístico humano en la era de la inteligencia artificial
+  en: Human Linguistic DNA in the Age of Artificial Intelligence
+cadence: one part every 7-10 days, after HUMAN_APPROVAL
+parts:
+  - {part: "01", slug: 01-human-linguistic-identity, status: DRAFT_READY, evidence: available, depends_on: []}
+  - {part: "02", slug: 02-how-llms-learn-style, status: DRAFT_READY, evidence: available (conceptual + pilot memorisation check), depends_on: []}
+  - {part: "03", slug: 03-mathematics-of-writing, status: FIGURES_READY, evidence: available, depends_on: []}
+  - {part: "04", slug: 04-author-versus-genre, status: FIGURES_READY, evidence: available (exploratory), depends_on: []}
+  - {part: "05", slug: 05-linguistic-identity-evolution, status: FIGURES_READY, evidence: available (exploratory), depends_on: []}
+  - {part: "06", slug: 06-first-llm-experiment, status: FIGURES_READY, evidence: "local pilot available; Gemma 4 31B free pilot pending update", depends_on: [EXP-PILOT-OR-FREE-01]}
+  - {part: "07", slug: 07-context-and-personalization, status: RESEARCH_IN_PROGRESS, evidence: insufficient, depends_on: [LIFA context ablations, G5 diagnostics]}
+  - {part: "08", slug: 08-linguistic-homogenization, status: WAITING_FOR_EVIDENCE, evidence: "exploratory signal only (2-text centroids)", depends_on: [larger generation set with bootstrap intervals]}
+  - {part: "09", slug: 09-llm-benchmark, status: WAITING_FOR_EVIDENCE, evidence: none, depends_on: [paid pilot budget approval, free pilot]}
+  - {part: "10", slug: 10-plim-framework, status: WAITING_FOR_EVIDENCE, evidence: none, depends_on: [parts 07-09, H2-H8 evaluation]}
