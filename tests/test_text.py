@@ -63,3 +63,14 @@ def test_paged_running_heads_removed_but_body_kept():
 def test_hyphenation_with_trailing_space():
     norm, rep = to_normalized("tenía en- \ntre manos")
     assert norm == "tenía entre manos" and rep.hyphenations_joined == 1
+
+
+def test_google_books_notice_removed_from_author_text():
+    from plim.pipeline import author_units
+
+    raw = (
+        "\nThis is a digital copy of a book that was preserved...\nUsage guidelines\n"
+        "About Google Book Search\nhttp://books.google.com/\n\nLA CAMPANA DEL HIGO\nEra una noche."
+    )
+    ((_, text),) = author_units(raw, None)
+    assert "Google" not in text and "LA CAMPANA DEL HIGO" in text and "Era una noche." in text

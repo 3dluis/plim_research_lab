@@ -60,3 +60,55 @@ documents:
     reason: >-
       Complementary corpus (editorially mediated). Starts at "1. Método y procedimientos" (line 329);
       drops the editors' note "Al lector" (lines 226-328) and, from line 11008, the index.
+  perez_fantasias_indigenas_ia_upload:
+    keep_lines: [1825, 9433]
+    reason: >-
+      Poemas y notas del autor; excluye portada (1-27), «Estudio» de M. de J. de Peña (28-1695) y el poema de Salomé Ureña dedicado al autor (1696-1824). Rangos del registro de ampliación (2026-11-29), aproximados.
+  avellaneda_poesias_1841_bpl:
+    keep_lines: [452, 8100]
+    reason: >-
+      Poemas; excluye portada y sellos (1-61) y el prólogo de Juan Nicasio Gallego (62-451). Rangos del registro de ampliación (2026-11-29), aproximados.
+  avellaneda_poesias_liricas_1877_toronto:
+    keep_lines: [1373, 19067]
+    reason: >-
+      Poemas; excluye prólogo de Gallego (39-304), «Noticia biográfica» de N. Pastor Díaz (305-807), «Adición» firmada E. G. (808-1370) e índice (19068-). Rangos del registro de ampliación (2026-11-29), aproximados.
+  gautier_poesias_1929_unc:
+    keep_lines: [1470, 7871]
+    reason: >-
+      Poemas; excluye prólogo/estudio de autor no identificado (1-1469), «Corona literaria» de homenaje (7872-10514) e índice. Rangos del registro de ampliación (2026-11-29), aproximados.
+  salome_parnaso_antillano_1918_poemas:
+    keep_lines: [18096, 18196]
+    reason: >-
+      Solo «En la investidura de las primeras maestras normales» (1887), único poema de esta sección ausente de Poesías 1880. Rangos del registro de ampliación (2026-11-29), aproximados.
+  penson_parnaso_antillano_1918_vispera_del_combate:
+    keep_lines: [16922, 17006]
+    reason: >-
+      Sección de Penson en Parnaso antillano (1918). Rangos del registro de ampliación (2026-11-29), aproximados.
+  perez_parnaso_antillano_1918_poemas:
+    keep_lines: [17041, 17499]
+    reason: >-
+      Sección de J. J. Pérez en Parnaso antillano (1918). Rangos del registro de ampliación (2026-11-29), aproximados.
+  del_monte_parnaso_antillano_1918_poemas:
+    keep_lines: [16259, 16363]
+    reason: >-
+      Sección de F. M. del Monte en Parnaso antillano (1918). Rangos del registro de ampliación (2026-11-29), aproximados.
+  deligne_parnaso_antillano_1918_poemas:
+    keep_lines: [13311, 14102]
+    reason: >-
+      Sección de G. F. Deligne en Parnaso antillano (1918). Rangos del registro de ampliación (2026-11-29), aproximados.
+  rodriguez_de_tio_parnaso_antillano_1918_poemas:
+    keep_lines: [11753, 11829]
+    reason: >-
+      Sección de Lola Rodríguez de Tió en Parnaso antillano (1918). Rangos del registro de ampliación (2026-11-29), aproximados.
+  galvan_enriquillo_1882_nypl:
+    keep_lines: [481, 21051]
+    reason: >-
+      Texto de la novela; excluye boilerplate y dedicatorias (1-301), prólogo no firmado (302-480), apéndice de cronistas (21052-21481) e índice. Rangos del registro de ampliación (2026-11-29), aproximados.
+  palma_tradiciones_1872_oxford:
+    keep_lines: [76, 12885]
+    reason: >-
+      Tradiciones; excluye portada (1-75) e índice (12886-). Rangos del registro de ampliación (2026-11-29), aproximados.
+  palma_tradiciones_peruanas_t2_1893_umich:
+    keep_lines: [181, 20613]
+    reason: >-
+      Tradiciones; excluye portada (1-180) e índice (20614-). Rangos del registro de ampliación (2026-11-29), aproximados.

@@ -28,6 +28,8 @@ from plim.schemas import DocumentRecord
 VERSE_GENRES = {"poesia", "poesia_lirica", "poesia_patriotica", "himno"}
 GUTENBERG_START = re.compile(r"\*\*\* ?START OF (THE|THIS) PROJECT GUTENBERG.*?\*\*\*", re.S | re.I)
 GUTENBERG_END = re.compile(r"\*\*\* ?END OF (THE|THIS) PROJECT GUTENBERG", re.I)
+# Google Books usage notice prepended to scans ("This is a digital copy of a book ... books.google.com/").
+GOOGLE_NOTICE = re.compile(r"This is a digital copy of a book.*?books\.google\.com/?", re.S)
 
 
 def is_verse(rec: DocumentRecord) -> bool:
@@ -70,6 +72,7 @@ def author_units(text: str, rule: dict | None) -> list[tuple[str, str]]:
         m2 = GUTENBERG_END.search(t)
         if m2:
             t = t[: m2.start()]
+        t = GOOGLE_NOTICE.sub("", t, count=1)
         if rule.get("start_after") and rule["start_after"] in t:
             t = t.split(rule["start_after"], 1)[1]
         if rule.get("end_before") and rule["end_before"] in t:

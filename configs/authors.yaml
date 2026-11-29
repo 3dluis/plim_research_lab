@@ -1,5 +1,5 @@
-# Author registry. copyright_assessment is a screening judgement under Dominican Law 65-00
-# (life + 70 years); it is not legal advice and is re-checked per edition in the manifest.
+# Author registry. copyright_assessment is a screening judgement under Dominican Law 65-00,
+# art. 21, as amended by Law 424-06, art. 36 (life + 70 years, counted from 1 January after death, art. 28); it is not legal advice and is re-checked per edition in the manifest.
 authors:
   - author_id: joaquin_balaguer
     full_name: Joaquín Balaguer
@@ -65,3 +65,20 @@ authors:
     copyright_assessment: public_domain_by_term (death 1901)
     processing_policy: allowed
     notes: Chapters of Cosas añejas share work_id and are never treated as independent works.
+
+# Control authors (corpus_role: control). They are not imitation targets: they exist to separate
+# author identity from genre, period and region. Death years match the copyright rationale in
+# the manifest; birth years come from standard biographies and should be checked before
+# publication.
+control_authors:
+  - {author_id: jose_joaquin_perez, full_name: José Joaquín Pérez, birth_year: 1845, death_year: 1900, nationality: dominicana, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: gertrudis_gomez_de_avellaneda, full_name: Gertrudis Gómez de Avellaneda, birth_year: 1814, death_year: 1873, nationality: cubana, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: jose_gautier_benitez, full_name: José Gautier Benítez, birth_year: 1848, death_year: 1880, nationality: puertorriqueña, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: gaston_fernando_deligne, full_name: Gastón Fernando Deligne, birth_year: 1861, death_year: 1913, nationality: dominicana, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: felix_maria_del_monte, full_name: Félix María del Monte, birth_year: 1819, death_year: 1899, nationality: dominicana, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: lola_rodriguez_de_tio, full_name: Lola Rodríguez de Tió, birth_year: 1843, death_year: 1924, nationality: puertorriqueña, historical_period: siglo_xix, control_for: [salome_urena], genre: poesia}
+  - {author_id: manuel_de_jesus_galvan, full_name: Manuel de Jesús Galván, birth_year: 1834, death_year: 1910, nationality: dominicana, historical_period: siglo_xix, control_for: [cesar_nicolas_penson], genre: novela}
+  - {author_id: javier_angulo_guridi, full_name: Javier Angulo Guridi, birth_year: 1816, death_year: 1884, nationality: dominicana, historical_period: siglo_xix, control_for: [cesar_nicolas_penson], genre: narrativa_costumbrista}
+  - {author_id: ricardo_palma, full_name: Ricardo Palma, birth_year: 1833, death_year: 1919, nationality: peruana, historical_period: siglo_xix, control_for: [cesar_nicolas_penson], genre: narrativa_costumbrista}
+  - {author_id: americo_lugo, full_name: Américo Lugo, birth_year: 1870, death_year: 1952, nationality: dominicana, historical_period: siglo_xix_xx, control_for: [eugenio_maria_de_hostos], genre: ensayo, notes: "disciple of Hostos; protected in Spain until 2032"}
+  - {author_id: emiliano_tejera, full_name: Emiliano Tejera, birth_year: 1841, death_year: 1923, nationality: dominicana, historical_period: siglo_xix, control_for: [eugenio_maria_de_hostos], genre: ensayo_historico}
