@@ -137,6 +137,28 @@ def authors_classify(
     )
 
 
+def total_spent_usd() -> float:
+    """Actual spend recorded by providers across all runs (append-only logs)."""
+    total = 0.0
+    for f in GENERATED.glob("*/generations.jsonl"):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                total += float(json.loads(line).get("cost_usd") or 0.0)
+    return total
+
+
+@experiment.command("spent")
+def experiment_spent() -> None:
+    """Total spend recorded so far vs. the authorized cap (configs/budget.yaml)."""
+    auth = yaml.safe_load((CONFIGS / "budget.yaml").read_text(encoding="utf-8"))["authorizations"]
+    _echo(
+        {
+            "spent_usd": round(total_spent_usd(), 6),
+            "authorized_usd": sum(a["authorized_total_usd"] for a in auth),
+        }
+    )
+
+
 @experiment.command("run")
 def experiment_run(
     config: Path = typer.Option(CONFIGS / "experiments.yaml"),
@@ -152,10 +174,25 @@ def experiment_run(
     provider = get_provider(run["provider"], **run.get("provider_options", {}))
     runner = ExperimentRunner(
         provider,
-        RunConfig(run["run_id"], run.get("allow_paid_calls", False), run.get("budget_usd", 0.0), dry_run),
+        RunConfig(
+            run["run_id"],
+            run.get("allow_paid_calls", False),
+            run.get("budget_usd", 0.0),
+            dry_run,
+            run.get("min_interval_s", 0.0),
+            run.get("max_retries_429", 0),
+        ),
         GENERATED,
     )
     jobs = plan_jobs(cfg)
+    if provider.paid:
+        auth = yaml.safe_load((CONFIGS / "budget.yaml").read_text(encoding="utf-8"))["authorizations"]
+        cap = sum(a["authorized_total_usd"] for a in auth if a["provider"] == run["provider"])
+        spent = total_spent_usd()
+        estimate = runner.estimate(jobs)
+        if spent + estimate > cap:
+            typer.echo(f"refused: spent {spent:.4f} + estimate {estimate:.4f} > authorized {cap:.2f} USD")
+            raise typer.Exit(2)
     if not dry_run:
         import hashlib
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -29,6 +30,8 @@ class RunConfig:
     allow_paid_calls: bool = False
     budget_usd: float = 0.0
     dry_run: bool = True
+    min_interval_s: float = 0.0  # spacing between calls (free tiers are rate limited)
+    max_retries_429: int = 0  # retries with exponential backoff on HTTP 429
 
 
 @dataclass
@@ -56,7 +59,19 @@ class ExperimentRunner:
         recs = [
             json.loads(line) for line in self.out.read_text(encoding="utf-8").splitlines() if line.strip()
         ]
-        return {r["key"]: r for r in recs}
+        # Only successful generations count as done; failed attempts stay in the log and the job
+        # is attempted again on resume (a new record with a higher attempt number).
+        return {r["key"]: r for r in recs if r.get("text") and not r.get("error")}
+
+    def _attempts(self) -> dict[str, int]:
+        if not self.out.exists():
+            return {}
+        counts: dict[str, int] = {}
+        for line in self.out.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                k = json.loads(line)["key"]
+                counts[k] = counts.get(k, 0) + 1
+        return counts
 
     def _already_spent(self) -> float:
         return sum(r.get("cost_usd", 0.0) for r in self._existing().values())
@@ -89,6 +104,7 @@ class ExperimentRunner:
         if self.cfg.dry_run:
             return {"planned": len(jobs), "estimated_cost_usd": estimate, "executed": 0, "skipped": 0}
         done = self._existing()
+        attempts = self._attempts()
         executed = skipped = 0
         with self.out.open("a", encoding="utf-8") as fh:
             for job in jobs:
@@ -96,17 +112,28 @@ class ExperimentRunner:
                     skipped += 1
                     continue
                 started = dt.datetime.now(dt.UTC).isoformat()
-                try:
-                    resp = self.provider.generate(job.bundle.prompt, job.model_id, job.params)
-                    error = resp.error
-                except Exception as exc:  # recorded, never hidden
-                    resp, error = None, repr(exc)
+                retries = 0
+                while True:
+                    if self.cfg.min_interval_s:
+                        time.sleep(self.cfg.min_interval_s)
+                    try:
+                        resp = self.provider.generate(job.bundle.prompt, job.model_id, job.params)
+                        error = resp.error
+                    except Exception as exc:  # recorded, never hidden
+                        resp, error = None, repr(exc)
+                    if error and "HTTP 429" in error and retries < self.cfg.max_retries_429:
+                        retries += 1
+                        time.sleep(min(300, 10 * 2**retries))
+                        continue
+                    break
+                attempts[job.key] = attempts.get(job.key, 0) + 1
                 rec = {
                     "key": job.key,
                     "run_id": self.cfg.run_id,
                     "author_id": job.author_id,
                     "task_id": job.task_id,
                     "strategy": job.bundle.strategy,
+                    "variant": job.bundle.variant,
                     "repetition": job.repetition,
                     "provider": self.provider.name,
                     "model_id": job.model_id,
@@ -126,6 +153,8 @@ class ExperimentRunner:
                     "latency_s": resp.latency_s if resp else None,
                     "refusal": resp.refusal if resp else None,
                     "error": error,
+                    "attempt": attempts[job.key],
+                    "retries_429": retries,
                     "ai_generated_label": AI_GENERATED_LABEL,
                 }
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")

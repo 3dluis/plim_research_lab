@@ -1,8 +1,10 @@
-# EXP-PILOT-OR-PAID-01 (PROPOSAL, NOT AUTHORIZED): one model per family plus two mid-tier models,
-# same 36-job design per model. Paid calls stay disabled (allow_paid_calls: false, budget 0) until
-# the researcher approves the budget shown by `plim experiment budget`.
+# EXP-PILOT-OR-PAID-01 (AUTHORIZED 2026-11-29 within the 19 USD OpenRouter allowance, cap 1.10 USD): one model per family plus two mid-tier models,
+# same 36-job design per model.
+# v2 (2026-11-29): run v1 was aborted after 8 attempts because two reasoning models spent the
+# 900-token limit on hidden reasoning (empty output). v2 uses one setting for all models:
+# max_tokens 2500 and reasoning {effort: low, exclude: true}.
 run:
-  run_id: pilot_openrouter_paid_v1
+  run_id: pilot_openrouter_paid_v2
   provider: openrouter
   models:
   - anthropic/claude-haiku-5.5
@@ -16,16 +18,21 @@ run:
   - openai/gpt-6-sol
   repetitions: 1
   n_examples: 3
-  allow_paid_calls: false
-  budget_usd: 0.0
+  allow_paid_calls: true
+  budget_usd: 3.0
   params:
     temperature: 0.7
     top_p: 0.9
-    max_tokens: 900
+    max_tokens: 2500
     seed: 20261129
   provider_options:
     provider_preferences:
       data_collection: deny
+    reasoning:
+      effort: low
+      exclude: true
+  min_interval_s: 0.3
+  max_retries_429: 4
 strategies:
 - G0
 - G1

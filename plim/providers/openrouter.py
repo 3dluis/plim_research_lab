@@ -57,8 +57,12 @@ class OpenRouterProvider(LLMProvider):
     name = "openrouter"
     paid = True
 
-    def __init__(self, provider_preferences: dict | None = None, timeout: float = 300):
+    def __init__(
+        self, provider_preferences: dict | None = None, reasoning: dict | None = None, timeout: float = 300
+    ):
         self.preferences = provider_preferences or {}
+        # Uniform reasoning control for every model in a run (ignored by non-reasoning models).
+        self.reasoning = reasoning
         self.timeout = timeout
 
     def _post(self, payload: dict) -> dict:
@@ -86,6 +90,8 @@ class OpenRouterProvider(LLMProvider):
             payload["seed"] = params.seed
         if self.preferences:
             payload["provider"] = self.preferences
+        if self.reasoning:
+            payload["reasoning"] = self.reasoning
         t0 = time.perf_counter()
         try:
             data = self._post(payload)

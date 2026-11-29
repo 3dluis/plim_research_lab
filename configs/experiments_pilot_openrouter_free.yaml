@@ -17,6 +17,8 @@ run:
     seed: 20261129
   provider_options:
     provider_preferences: {}
+  min_interval_s: 8.0
+  max_retries_429: 4
 strategies:
 - G0
 - G1

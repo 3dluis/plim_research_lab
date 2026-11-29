@@ -81,3 +81,23 @@ def test_integrity_registry_detects_modification(tmp_path):
     f.write_text("edited")
     assert registry.verify(tmp_path, reg)["modified"] == ["datasets/generated/run/g.jsonl"]
     assert registry.is_protected(f, tmp_path)
+
+
+def test_failed_generations_are_kept_and_retried_on_resume(tmp_path):
+    from plim.providers.base import GenerationResponse
+
+    class Flaky(MockProvider):
+        calls = 0
+
+        def generate(self, prompt, model_id, params):
+            Flaky.calls += 1
+            if Flaky.calls == 1:
+                return GenerationResponse("mock", model_id, "", 0, 0, 0.0, 0.0, error="HTTP 429: rate limit")
+            return super().generate(prompt, model_id, params)
+
+    jobs = [Job("k0", "a", "A01", "m", 0, build_prompt("G0", CARD), GenerationParams(seed=1))]
+    r1 = ExperimentRunner(Flaky(), RunConfig("t", dry_run=False), tmp_path).run(jobs)
+    r2 = ExperimentRunner(Flaky(), RunConfig("t", dry_run=False), tmp_path).run(jobs)
+    lines = [json.loads(x) for x in (tmp_path / "t" / "generations.jsonl").read_text().splitlines()]
+    assert r1["executed"] == 1 and r2["executed"] == 1
+    assert [x["attempt"] for x in lines] == [1, 2] and lines[0]["error"] and not lines[1]["error"]

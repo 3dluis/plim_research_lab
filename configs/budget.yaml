@@ -1,0 +1,8 @@
+# Global spending authorization for paid LLM calls. Every paid run checks:
+#   spent_so_far (sum of cost_usd in datasets/generated/*/generations.jsonl) + run estimate <= authorized_total_usd
+authorizations:
+  - date: "2026-11-29"
+    provider: openrouter
+    authorized_total_usd: 19.0
+    decided_by: researcher
+    note: "OpenRouter balance made available for benchmark and diagnostic generations"
