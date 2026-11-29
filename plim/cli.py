@@ -27,6 +27,7 @@ report = typer.Typer(help="Reports.")
 dashboard = typer.Typer(help="Dashboard.")
 integrity = typer.Typer(help="Experimental integrity registry.")
 analysis = typer.Typer(help="Bias and confound experiments (phase 2b).")
+benchmark = typer.Typer(help="PLIM Failure Benchmark (LIFA).")
 for name, sub in [
     ("research", research),
     ("corpus", corpus),
@@ -39,6 +40,7 @@ for name, sub in [
     ("dashboard", dashboard),
     ("integrity", integrity),
     ("analysis", analysis),
+    ("benchmark", benchmark),
 ]:
     app.add_typer(sub, name=name)
 
@@ -181,6 +183,8 @@ def experiment_run(
             dry_run,
             run.get("min_interval_s", 0.0),
             run.get("max_retries_429", 0),
+            run.get("max_concurrency", 1),
+            run.get("max_model_failures", 0),
         ),
         GENERATED,
     )
@@ -315,6 +319,66 @@ def analysis_genre() -> None:
 
     res = genre_controlled()
     _echo({g: {k: v["balanced_accuracy"] for k, v in i["configs"].items()} for g, i in res["groups"].items()})
+
+
+@benchmark.command("validate")
+def benchmark_validate() -> None:
+    from plim.benchmark import validate
+
+    problems = validate()
+    _echo({"problems": problems})
+    if problems:
+        raise typer.Exit(1)
+
+
+@benchmark.command("list-tasks")
+def benchmark_list_tasks() -> None:
+    from plim.benchmark import list_tasks
+
+    for t in list_tasks():
+        typer.echo(f"{t['id']}  {t['status']:<12} {t['name']}")
+
+
+@benchmark.command("list-models")
+def benchmark_list_models() -> None:
+    """Models referenced by run configs, with today's OpenRouter catalogue price when applicable."""
+    from plim.providers.openrouter import catalogue
+
+    cat = catalogue()
+    seen: dict[str, dict] = {}
+    for path in list(CONFIGS.glob("experiments*.yaml")) + list((ROOT / "experiments").rglob("*.yaml")):
+        run = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("run", {})
+        for m in run.get("models", []):
+            seen.setdefault(m, {"provider": run.get("provider"), "configs": []})["configs"].append(path.name)
+    for m, info in sorted(seen.items()):
+        price = cat.get(m, {}).get("pricing", {}) if info["provider"] == "openrouter" else {}
+        ctx = cat.get(m, {}).get("context_length") if info["provider"] == "openrouter" else None
+        typer.echo(
+            f"{m:45} {info['provider']:10} ctx={ctx} price={price.get('prompt')}/{price.get('completion')} {','.join(info['configs'])}"
+        )
+
+
+@benchmark.command("failures")
+def benchmark_failures(run_id: str, experiment_id: str, register: bool = True) -> None:
+    """Apply calibrated LIFA detectors to a run and append observed failure patterns to the registry."""
+    from plim.evaluation.failure_analysis.engine import analyze_run
+
+    res = analyze_run(run_id, experiment_id, register=register)
+    _echo({"n": res["n_generations"], "registered": len(res.get("registered_ids", []))})
+
+
+@benchmark.command("scorecard")
+def benchmark_scorecard(runs: str = typer.Option(..., help="comma-separated run ids")) -> None:
+    from plim.benchmark import leaderboard, scorecards
+
+    cards = scorecards([r.strip() for r in runs.split(",") if r.strip()])
+    leaderboard(cards)
+    _echo(
+        {
+            m: {k: c[k] for k in ("generations_ok", "technical_errors", "refusals", "cost_usd")}
+            for m, c in cards.items()
+        }
+    )
 
 
 @integrity.command("snapshot")

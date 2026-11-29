@@ -33,6 +33,8 @@ run:
       exclude: true
   min_interval_s: 0.3
   max_retries_429: 4
+  max_concurrency: 6
+  max_model_failures: 4
 strategies:
 - G0
 - G1

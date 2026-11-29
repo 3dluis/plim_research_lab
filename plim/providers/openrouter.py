@@ -103,8 +103,10 @@ class OpenRouterProvider(LLMProvider):
         choice = (data.get("choices") or [{}])[0]
         msg = choice.get("message") or {}
         usage = data.get("usage") or {}
+        reasoning_tokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0
         served = (
             f"{data.get('model', model_id)}|provider={data.get('provider', '?')}|id={data.get('id', '?')}"
+            f"|reasoning_tokens={reasoning_tokens}|finish={choice.get('finish_reason')}"
         )
         refusal = bool(msg.get("refusal")) or choice.get("finish_reason") == "content_filter"
         return GenerationResponse(

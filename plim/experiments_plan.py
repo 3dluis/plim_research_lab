@@ -138,6 +138,9 @@ def plan_variant_jobs(cfg: dict) -> list[Job]:
             if card.genre not in author.get("genres", [card.genre]):
                 continue
             for v in cfg["variants"]:
+                if v.get("composite"):
+                    jobs.extend(_composite_jobs(v, aid, name, card, cfg, index, compact, run, base))
+                    continue
                 strategy, opts = v["strategy"], dict(v.get("options", {}))
                 if opts.get("profile_format") in ("compact", "natural"):
                     opts["compact_keys"] = compact
@@ -160,6 +163,71 @@ def plan_variant_jobs(cfg: dict) -> list[Job]:
                         key = f"{aid}|{card.task_id}|{v['name']}|{model}|{rep}"
                         jobs.append(Job(key, aid, card.task_id, model, rep, bundle, params))
     return jobs
+
+
+def _composite_jobs(
+    v: dict,
+    aid: str,
+    name: str,
+    card: ContentCard,
+    cfg: dict,
+    index: StyleRAGIndex,
+    compact: list[str],
+    run: dict,
+    base: GenerationParams,
+) -> list[Job]:
+    """Composite condition: each component can come from the target author or, for
+    counterfactuals, from another author ("other" = next author in the config, cyclic)."""
+    from plim.generation.strategies import build_composite_prompt
+
+    ids = [a["author_id"] for a in cfg["authors"]]
+    other = ids[(ids.index(aid) + 1) % len(ids)]
+
+    def who(spec: str | None) -> str | None:
+        return None if spec in (None, "none") else (aid if spec == "target" else other)
+
+    prof_author = who(v.get("profile"))
+    profile = None
+    if prof_author:
+        profile = json.loads(
+            (ROOT / "profiles" / "historical_authors" / f"{prof_author}.profile.json").read_text(
+                encoding="utf-8"
+            )
+        )
+    examples: list[StyleExample] = []
+    ex_author = who(v.get("examples_author", "target" if v.get("examples") else None))
+    for src in [v["examples"]] if isinstance(v.get("examples"), str) else v.get("examples") or []:
+        mode = {"random": "random", "rag": "style"}[src]
+        hits = index.search(
+            k=v.get("k", 3), mode=mode, author_id=ex_author, seed=_seed(str(ex_author), card.task_id, src)
+        )
+        examples += [StyleExample(h.chunk_id, h.split, h.text) for h in hits]
+    bundle = build_composite_prompt(
+        card,
+        author_name=name if v.get("name") else None,
+        profile=profile,
+        profile_format=v.get("profile_format", "json"),
+        compact_keys=compact,
+        examples=examples,
+        label=v.get("label", "CX"),
+    )
+    bundle.variant = v["name"]
+    out = []
+    for model in run["models"]:
+        for rep in range(run.get("repetitions", 1)):
+            params = GenerationParams(base.temperature, base.top_p, base.max_tokens, (base.seed or 0) + rep)
+            out.append(
+                Job(
+                    f"{aid}|{card.task_id}|{v['name']}|{model}|{rep}",
+                    aid,
+                    card.task_id,
+                    model,
+                    rep,
+                    bundle,
+                    params,
+                )
+            )
+    return out
 
 
 def plan_jobs(cfg: dict) -> list[Job]:

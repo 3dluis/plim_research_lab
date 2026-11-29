@@ -18,6 +18,8 @@ run:
       data_collection: deny
   min_interval_s: 0.5
   max_retries_429: 4
+  max_concurrency: 4
+  max_model_failures: 4
 variants:
 - name: G2
   strategy: G2

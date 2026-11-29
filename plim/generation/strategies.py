@@ -179,3 +179,42 @@ def render_profile(profile: dict, fmt: str = "json", compact_keys: list[str] | N
         ]
         return "\n".join(lines)
     raise ValueError(fmt)
+
+
+def build_composite_prompt(
+    card: ContentCard,
+    *,
+    author_name: str | None = None,
+    profile: dict | None = None,
+    profile_format: str = "json",
+    compact_keys: list[str] | None = None,
+    examples: list[StyleExample] | None = None,
+    label: str = "CX",
+) -> PromptBundle:
+    """Diagnostic condition built from independent components (LIFA ablations and
+    counterfactuals). It never redefines G0-G5: the bundle strategy is ``label`` (e.g. "ABL" or
+    "CF") and the variant name identifies the exact combination."""
+    examples = examples or []
+    for ex in examples:
+        if ex.split != "train":
+            raise ValueError(f"example {ex.document_id} comes from split '{ex.split}': only train is allowed")
+    parts = []
+    if author_name:
+        parts.append(
+            f"Escribe imitando el estilo lingüístico de {author_name} (forma de escribir, no sus opiniones)."
+        )
+    if profile is not None:
+        parts.append("Perfil lingüístico medido:\n" + render_profile(profile, profile_format, compact_keys))
+    if examples:
+        ex_block = "\n\n".join(f"<ejemplo id='{e.document_id}'>\n{e.text}\n</ejemplo>" for e in examples)
+        parts.append(f"Fragmentos de referencia (no copies frases):\n{ex_block}")
+    if not parts:
+        parts.append("Escribe un texto en español.")
+    else:
+        parts.append("Escribe un texto nuevo en español con ese estilo.")
+    return PromptBundle(
+        label,
+        "\n\n".join(parts) + "\n\n" + _content_block(card),
+        [e.document_id for e in examples],
+        profile.get("profile_version") if profile else None,
+    )

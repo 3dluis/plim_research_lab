@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -32,6 +34,8 @@ class RunConfig:
     dry_run: bool = True
     min_interval_s: float = 0.0  # spacing between calls (free tiers are rate limited)
     max_retries_429: int = 0  # retries with exponential backoff on HTTP 429
+    max_concurrency: int = 1  # parallel calls (keep 1 for local models)
+    max_model_failures: int = 0  # circuit breaker: exclude a model after N technical failures (0 = off)
 
 
 @dataclass
@@ -105,27 +109,38 @@ class ExperimentRunner:
             return {"planned": len(jobs), "estimated_cost_usd": estimate, "executed": 0, "skipped": 0}
         done = self._existing()
         attempts = self._attempts()
-        executed = skipped = 0
-        with self.out.open("a", encoding="utf-8") as fh:
-            for job in jobs:
-                if job.key in done:
-                    skipped += 1
+        lock = threading.Lock()
+        failures: dict[str, int] = {}
+        excluded: set[str] = set()
+        counters = {"executed": 0, "skipped": 0}
+        pending = []
+        for job in jobs:
+            if job.key in done:
+                counters["skipped"] += 1
+            else:
+                pending.append(job)
+
+        def call(job: Job) -> None:
+            with lock:
+                if job.model_id in excluded:
+                    counters["skipped"] += 1
+                    return
+            started = dt.datetime.now(dt.UTC).isoformat()
+            retries = 0
+            while True:
+                if self.cfg.min_interval_s:
+                    time.sleep(self.cfg.min_interval_s)
+                try:
+                    resp = self.provider.generate(job.bundle.prompt, job.model_id, job.params)
+                    error = resp.error
+                except Exception as exc:  # recorded, never hidden
+                    resp, error = None, repr(exc)
+                if error and "HTTP 429" in error and retries < self.cfg.max_retries_429:
+                    retries += 1
+                    time.sleep(min(300, 10 * 2**retries))
                     continue
-                started = dt.datetime.now(dt.UTC).isoformat()
-                retries = 0
-                while True:
-                    if self.cfg.min_interval_s:
-                        time.sleep(self.cfg.min_interval_s)
-                    try:
-                        resp = self.provider.generate(job.bundle.prompt, job.model_id, job.params)
-                        error = resp.error
-                    except Exception as exc:  # recorded, never hidden
-                        resp, error = None, repr(exc)
-                    if error and "HTTP 429" in error and retries < self.cfg.max_retries_429:
-                        retries += 1
-                        time.sleep(min(300, 10 * 2**retries))
-                        continue
-                    break
+                break
+            with lock:
                 attempts[job.key] = attempts.get(job.key, 0) + 1
                 rec = {
                     "key": job.key,
@@ -160,9 +175,35 @@ class ExperimentRunner:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 fh.flush()
                 self.spent += resp.cost_usd if resp else 0.0
-                executed += 1
+                counters["executed"] += 1
+                if error:
+                    failures[job.model_id] = failures.get(job.model_id, 0) + 1
+                    if (
+                        self.cfg.max_model_failures
+                        and failures[job.model_id] >= self.cfg.max_model_failures
+                        and job.model_id not in excluded
+                    ):
+                        excluded.add(job.model_id)
+                        self.write_run_manifest(
+                            {
+                                "event": "model_excluded_circuit_breaker",
+                                "model": job.model_id,
+                                "failures": failures[job.model_id],
+                                "last_error": error[:300],
+                            }
+                        )
                 if self.provider.paid and self.spent > self.cfg.budget_usd:
-                    raise BudgetExceeded(f"budget exhausted after {executed} generations")
+                    raise BudgetExceeded(f"budget exhausted after {counters['executed']} generations")
+
+        with self.out.open("a", encoding="utf-8") as fh:
+            if self.cfg.max_concurrency <= 1:
+                for job in pending:
+                    call(job)
+            else:
+                with ThreadPoolExecutor(max_workers=self.cfg.max_concurrency) as pool:
+                    for fut in [pool.submit(call, j) for j in pending]:
+                        fut.result()
+        executed, skipped = counters["executed"], counters["skipped"]
         return {
             "planned": len(jobs),
             "estimated_cost_usd": estimate,
