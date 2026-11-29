@@ -228,6 +228,15 @@ def analysis_bias(unit_permutations: int = 999) -> None:
     _echo({k: (v.get("experiment") if isinstance(v, dict) else len(v)) for k, v in res.items()})
 
 
+@analysis.command("genre")
+def analysis_genre() -> None:
+    """EXP-GENRE-01: within-genre attribution against control authors, book-level permutation."""
+    from plim.analysis import genre_controlled
+
+    res = genre_controlled()
+    _echo({g: {k: v["balanced_accuracy"] for k, v in i["configs"].items()} for g, i in res["groups"].items()})
+
+
 @integrity.command("snapshot")
 def integrity_snapshot() -> None:
     _echo({"files": len(registry.snapshot())})

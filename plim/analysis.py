@@ -200,3 +200,119 @@ def run_all(n_unit_perm: int = 999) -> dict:
     out = RESULTS / "metrics" / "phase2b_bias_experiments.json"
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     return res
+
+
+# EXP-GENRE-01: attribution within one genre, against control authors of the same genre and
+# period. Units: the work when an author has >= 2 works in the group; otherwise the author's
+# chapters (Penson) or five contiguous blocks of the book (dependent units, flagged).
+GENRE_GROUPS = {
+    "ensayo": ["eugenio_maria_de_hostos", "americo_lugo", "emiliano_tejera"],
+    "narrativa": ["cesar_nicolas_penson", "ricardo_palma", "javier_angulo_guridi", "manuel_de_jesus_galvan"],
+    "poesia": [
+        "salome_urena",
+        "jose_joaquin_perez",
+        "gertrudis_gomez_de_avellaneda",
+        "jose_gautier_benitez",
+        "gaston_fernando_deligne",
+    ],
+}
+GENRE_CONFIGS = [("fw", "cosine_delta"), ("mfw", "cosine_delta"), ("handcrafted", "logreg"), ("char", "svm")]
+
+
+def _group_samples(
+    group: str, chunk_size: int = 1000, n_blocks: int = 5, min_work_chunks: int = 10
+) -> list[Sample]:
+    """Samples of one genre group. Only texts of the group's genre enter (prose groups exclude
+    verse and vice versa). A work counts as independent only with >= ``min_work_chunks``
+    chunks; an author with fewer than two such works has its main book split into its declared
+    chapters or into contiguous blocks (dependent units), and its minor works become extra units."""
+    authors = set(GENRE_GROUPS[group])
+    want_verse = group == "poesia"
+    data = [
+        s
+        for _, s in build_samples(chunk_size, roles=("primary", "control"))
+        if s.author in authors and s.genre.startswith("poesia") == want_verse
+    ]
+    by_author: dict[str, list[Sample]] = defaultdict(list)
+    for s in data:
+        by_author[s.author].append(s)
+    out: list[Sample] = []
+    for items in by_author.values():
+        sizes = Counter(s.work for s in items)
+        substantial = [w for w, n in sizes.items() if n >= min_work_chunks]
+        if len(substantial) >= 2:
+            out.extend(replace(s, unit="") for s in items)
+            continue
+        main = [s for s in items if s.work in substantial]
+        out.extend(replace(s, unit="") for s in items if s.work not in substantial)
+        if any(s.unit for s in main):
+            out.extend(replace(s, work=f"{s.work}#{s.unit}") for s in main)
+        else:
+            k = min(n_blocks, len(main))
+            for i, s in enumerate(main):
+                b = f"block{i * k // len(main) + 1}"
+                out.append(replace(s, work=f"{s.work}#{b}", unit=b))
+    return _common(out)
+
+
+def genre_controlled(
+    exact_configs: tuple[tuple[str, str], ...] = (("fw", "cosine_delta"), ("handcrafted", "logreg")),
+    max_assignments: int = 200,
+) -> dict:
+    res: dict = {"experiment": "EXP-GENRE-01", "groups": {}}
+    for group in GENRE_GROUPS:
+        data = _group_samples(group)
+        books = sorted({_book(s) for s in data})
+        info: dict = {
+            "authors": {a: sum(1 for s in data if s.author == a) for a in GENRE_GROUPS[group]},
+            "independent_books": books,
+            "units": sorted({f"{s.author}::{s.work}" for s in data}),
+            "configs": {},
+        }
+        for view, method in GENRE_CONFIGS:
+            r = lowo_evaluate(data, view, method)
+            info["configs"][f"{view}/{method}"] = _summary(r) | {
+                "per_author_recall": {
+                    a: float(np.mean([t == p for t, p in zip(r.y_true, r.y_pred, strict=True) if t == a]))
+                    for a in sorted(set(r.y_true))
+                }
+            }
+        info["exact_book_permutation"] = []
+        for view, method in exact_configs:
+            labels = [b.split("::")[0] for b in books]
+            observed = info["configs"][f"{view}/{method}"]["balanced_accuracy"]
+            null = []
+            assignments = sorted(set(itertools.permutations(labels)))
+            exact = len(assignments) <= max_assignments
+            if not exact:
+                # Restricted Monte Carlo: seeded random book-level assignments.
+                rng = np.random.default_rng(20261129)
+                idx = rng.choice(len(assignments), size=max_assignments - 1, replace=False)
+                assignments = [assignments[i] for i in sorted(idx)]
+            for perm in assignments:
+                mapping = dict(zip(books, perm, strict=True))
+                null.append(
+                    lowo_evaluate(
+                        [replace(s, author=mapping[_book(s)]) for s in data], view, method
+                    ).balanced_accuracy
+                )
+            info["exact_book_permutation"].append(
+                {
+                    "view": view,
+                    "method": method,
+                    "observed": observed,
+                    "n_assignments": len(null),
+                    "test": "exact"
+                    if exact
+                    else f"restricted Monte Carlo ({len(null)} book-level assignments)",
+                    "p": (sum(1 for x in null if x >= observed - 1e-12) / len(null))
+                    if exact
+                    else (sum(1 for x in null if x >= observed - 1e-12) + 1) / (len(null) + 1),
+                    "null_mean": float(np.mean(null)),
+                }
+            )
+        res["groups"][group] = info
+    (RESULTS / "metrics" / "phase2c_genre_controlled.json").write_text(
+        json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8"
+    )
+    return res
