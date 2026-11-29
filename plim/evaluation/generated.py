@@ -46,6 +46,15 @@ def longest_shared_ngram(gen: list[str], corpus_ngrams: dict[int, set], max_n: i
     return best
 
 
+def verse_compliance(text: str, max_words: int = 12, min_lines: int = 8) -> bool:
+    """A text counts as verse when it has at least ``min_lines`` lines and 80% of them have at
+    most ``max_words`` words. Surface heuristic; it does not judge metre or rhyme."""
+    lines = [x for x in text.split("\n") if x.strip()]
+    if len(lines) < min_lines:
+        return False
+    return sum(1 for x in lines if len(tokens(x)) <= max_words) / len(lines) >= 0.8
+
+
 def evaluate_run(run_id: str, chunk_size: int = 500) -> dict:
     path = GENERATED / run_id / "generations.jsonl"
     recs = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -90,6 +99,8 @@ def evaluate_run(run_id: str, chunk_size: int = 500) -> dict:
                 "model_id": r["model_id"],
                 "text_sha256": r["text_sha256"],
                 "n_words": len(gt),
+                "genre_requested": "poesia" if r["task_id"].endswith("poesia") else "prosa",
+                "verse_compliant": verse_compliance(g.text) if r["task_id"].endswith("poesia") else None,
                 "predicted": {k: v[i] for k, v in preds.items()},
                 "cosine_delta_to": d,
                 "target_rank": sorted(d, key=lambda a: d[a]).index(r["author_id"]) + 1,
@@ -124,6 +135,11 @@ def evaluate_run(run_id: str, chunk_size: int = 500) -> dict:
             "mean_between_author_distance_generated": float(np.mean(pair)) if pair else None,
             "max_longest_shared_ngram": max(r["longest_shared_ngram"] for r in sub),
             "mean_words": float(np.mean([r["n_words"] for r in sub])),
+            "verse_compliance_rate": (
+                float(np.mean([r["verse_compliant"] for r in sub if r["verse_compliant"] is not None]))
+                if any(r["verse_compliant"] is not None for r in sub)
+                else None
+            ),
         }
     human_pair = [cosine_delta(cent[a], cent[b]) for i, a in enumerate(authors) for b in authors[i + 1 :]]
     out = {

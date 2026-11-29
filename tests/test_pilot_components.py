@@ -84,3 +84,11 @@ def test_unknown_provider_has_no_silent_fallback():
     with pytest.raises(NotImplementedError):
         get_provider("openai")
     json.dumps({})  # keep json import used for parity with other tests
+
+
+def test_verse_compliance():
+    from plim.evaluation.generated import verse_compliance
+
+    poem = "\n".join(["Tierra de mis amores y de sol"] * 10)
+    prose = "Este es un párrafo largo de prosa que no tiene saltos de línea ni versos cortos."
+    assert verse_compliance(poem) and not verse_compliance(prose)
