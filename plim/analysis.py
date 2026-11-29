@@ -316,3 +316,34 @@ def genre_controlled(
         json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8"
     )
     return res
+
+
+def editorial_bias_genre_controlled() -> dict:
+    """EXP-EDIT-01b: the Tratado against the essay group only (Hostos, Lugo, Tejera), so that
+    attribution to Hostos cannot come from genre alone."""
+    essay = _common(
+        [
+            s
+            for _, s in build_samples(1000, roles=("primary", "control"))
+            if s.author in GENRE_GROUPS["ensayo"]
+        ]
+    )
+    tratado = [
+        s for _, s in build_samples(1000, roles=("complementary",)) if s.author == "eugenio_maria_de_hostos"
+    ]
+    tratado = [s for s in tratado if s.work == "hostos_tratado_sociologia"] or tratado
+    keys = set(essay[0].features)
+    tratado = [replace(s, features={k: s.features.get(k, 0.0) for k in keys}) for s in tratado]
+    out: dict = {"experiment": "EXP-EDIT-01b", "n_tratado_chunks": len(tratado), "configs": {}}
+    for view, method in FAST_CONFIGS + [("char", "svm")]:
+        pred = _fold_fn(view, method, 300)(essay, tratado)
+        c = Counter(pred)
+        out["configs"][f"{view}/{method}"] = {
+            "share_attributed_to_hostos": c["eugenio_maria_de_hostos"] / len(pred),
+            "predictions": dict(c),
+        }
+    path = RESULTS / "metrics" / "phase2b_bias_experiments.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["editorial_genre_controlled"] = out
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+    return out

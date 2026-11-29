@@ -69,3 +69,17 @@ generalizar.
 | H1 | no evaluable con el diseño registrado; evidencia exploratoria favorable con unidades dependientes y confundida con el género |
 | H9 | evidencia exploratoria a favor: la edición, la ortografía o el género alteran la atribución |
 | H2–H8 | no evaluadas: no se ha generado ningún texto con LLM |
+
+## Actualización (fase 2b y EXP-GENRE-01, 2026-11-29)
+
+Los experimentos registrados en la Enmienda 1 matizan este informe, que se conserva tal como
+se escribió:
+
+- La hipótesis ortográfica del punto 4 quedó refutada en parte. Convertir *i* en *y* solo sube
+  los aciertos de la memoria de 1872 del 7 % al 14 %
+  (`results/reports/phase2b_bias_experiments.md`).
+- Con una nula que reasigna autores a libros completos, la separación entre autores deja de
+  ser significativa (p = 0,10–0,20).
+- Frente a autores de control del mismo género, solo el ensayo muestra una señal de autor por
+  encima de la nula por libro (p = 0,043, no significativa tras Holm). En narración y poesía no
+  la muestra (`results/reports/phase2c_genre_controlled.md`).
