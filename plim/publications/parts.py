@@ -541,91 +541,586 @@ def write_figure_data(part_dir: Path, data: dict, metas: list[CardMeta]) -> None
     )
 
 
-# ---------------------------------------------------------------- Part 06 (data)
-PILOT_V2 = "results/metrics/generated_eval_pilot_local_qwen25_3b_v1_evalv2.json"
+# ---------------------------------------------------------------- Parts 06-10 (failure benchmark)
+BENCH = "results/benchmark"
+PAID_RUN = "pilot_openrouter_paid_v2"
+DETECTIONS = f"{BENCH}/metrics/detections_{PAID_RUN}.jsonl"
+PAID_EVAL = f"results/metrics/generated_eval_{PAID_RUN}_evalv2.json"
+ABL = f"{BENCH}/diagnostics/diagnostics_abl_components_v1.json"
+DIAG_GEMMA = f"{BENCH}/diagnostics/diagnostics_diag_g5_gemma4_31b_v1.json"
+CF = f"{BENCH}/diagnostics/diagnostics_cf_signals_v2.json"
+DIMS = [
+    "lexical",
+    "syntactic",
+    "punctuation",
+    "rhetorical",
+    "discourse",
+    "historical_orthography",
+    "genre_form",
+    "formulaic_or_markup",
+    "idea_coverage_proxy",
+    "literal_reproduction",
+]
+DIM_LABEL = {
+    "es": {
+        "lexical": "Léxico",
+        "syntactic": "Sintaxis",
+        "punctuation": "Puntuación",
+        "rhetorical": "Retórica",
+        "discourse": "Discurso",
+        "historical_orthography": "Ortografía\nhistórica",
+        "genre_form": "Forma del\ngénero",
+        "formulaic_or_markup": "Fórmulas o\nMarkdown",
+        "idea_coverage_proxy": "Ideas\n(proxy)",
+        "literal_reproduction": "Copia\nliteral",
+    },
+    "en": {
+        "lexical": "Lexicon",
+        "syntactic": "Syntax",
+        "punctuation": "Punctuation",
+        "rhetorical": "Rhetoric",
+        "discourse": "Discourse",
+        "historical_orthography": "Historical\nspelling",
+        "genre_form": "Genre\nform",
+        "formulaic_or_markup": "Formulaic /\nMarkdown",
+        "idea_coverage_proxy": "Ideas\n(proxy)",
+        "literal_reproduction": "Literal\ncopy",
+    },
+}
+SHORT = {
+    "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
+    "anthropic/claude-sonnet-5.5": "Claude Sonnet 5.5",
+    "deepseek/deepseek-v4-flash": "DeepSeek V4 Flash",
+    "google/gemini-3.1-flash-lite": "Gemini 3.1 Flash Lite",
+    "meta-llama/llama-3.3-70b-instruct": "Llama 3.3 70B",
+    "mistralai/mistral-small-2603": "Mistral Small 2603",
+    "openai/gpt-6-luna": "GPT-6 Luna",
+    "openai/gpt-6-sol": "GPT-6 Sol",
+    "qwen/qwen3.7-flash": "Qwen 3.7 Flash",
+    "google/gemma-4-31b-it": "Gemma 4 31B",
+}
+
+
+def _detections() -> list[dict]:
+    return [json.loads(x) for x in (ROOT / DETECTIONS).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def part06_data() -> dict:
-    v2 = json.loads((ROOT / PILOT_V2).read_text(encoding="utf-8"))
+    acc: dict = defaultdict(lambda: defaultdict(list))
+    keys: dict = defaultdict(set)
+    for d in _detections():
+        keys[d["model_id"]].add(d["key"])
+        for x in d["detections"]:
+            if x["severity"] != "N/A" and x["dimension"] in DIMS:
+                acc[d["model_id"]][x["dimension"]].append(int(x["failed"]))
     rows = []
-    for st, v in v2["by_strategy"].items():
-        gc = v["target_attribution_rate_genre_controlled"]
+    for m in sorted(acc):
+        if len(keys[m]) < 10:
+            continue  # Qwen 3.7 Flash (4 valid generations) is reported in part 09 only
         rows.append(
             {
-                "strategy": st,
-                "n": v["n"],
-                "genre_controlled_char_svm": gc["char/svm"],
-                "genre_controlled_fw_cosine_delta": gc["fw/cosine_delta"],
-                "verse_compliance_rate": v["verse_compliance_rate"],
-                "max_longest_shared_ngram": v["max_longest_shared_ngram"],
+                "model": m,
+                "n_generations": len(keys[m]),
+                **{dim: (float(np.mean(acc[m][dim])) if acc[m][dim] else None) for dim in DIMS},
+                **{f"{dim}__n": len(acc[m][dim]) for dim in DIMS},
             }
         )
-    return {"run_id": v2["run_id"], "evaluator_version": v2.get("evaluator_version"), "rows": rows}
+    return {
+        "source": DETECTIONS,
+        "experiment_id": "EXP-PILOT-OR-PAID-01",
+        "rows": rows,
+        "threshold": "human P95 within the genre group (~5% human failure by construction)",
+    }
 
 
 def part06(lang: str, data: dict) -> CardMeta:
     rows = data["rows"]
     t: Any = {
         "es": (
-            "Primer experimento: un modelo\nlocal de 3.000 millones de parámetros",
-            "qwen2.5:3b · 36 textos · n = 6 por estrategia · evaluador controlado por género",
-            "Atribución al autor objetivo (cian: n-gramas de caracteres; gris: palabras funcionales)",
-            "Poemas que respetan el verso (2 por estrategia)",
+            "¿En qué fallan los LLM?",
+            "Proporción de textos fuera del umbral humano, por modelo y dimensión",
         ),
-        "en": (
-            "First experiment: a local\n3-billion-parameter model",
-            "qwen2.5:3b · 36 texts · n = 6 per strategy · genre-controlled evaluator",
-            "Attribution to the target author (cyan: character n-grams; grey: function words)",
-            "Poems that keep verse form (2 per strategy)",
-        ),
+        "en": ("Where do LLMs fail?", "Share of texts outside the human threshold, by model and dimension"),
     }[lang]
 
     def draw(fig: Figure) -> None:
-        ax = fig.add_axes((0.14, 0.44, 0.78, 0.30))
-        style_axes(ax)
-        for i, r in enumerate(rows):
-            a, b = r["genre_controlled_char_svm"], r["genre_controlled_fw_cosine_delta"]
-            ax.plot([min(a, b), max(a, b)], [i, i], color=SLATE, lw=3)
-            ax.plot(b, i, "o", color=SLATE, markersize=13)
-            ax.plot(a, i, "o", color=CYAN, markersize=14)
-            ax.text(a + 0.035, i, num(a, lang), color=WHITE, fontsize=13, va="center")
-        ax.set_yticks(range(len(rows)), [r["strategy"] for r in rows], color=WHITE, fontsize=15)
-        ax.invert_yaxis()
-        ax.set_xlim(0, 1.05)
-        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: num(v, lang, 1)))
-        fig.text(0.06, 0.765, t[2], color=WHITE, fontsize=13.5)
-        ax2 = fig.add_axes((0.14, 0.16, 0.78, 0.18))
-        style_axes(ax2)
-        vals = [2 * r["verse_compliance_rate"] for r in rows]
-        ax2.bar(range(len(rows)), vals, color=[CYAN if v < 2 else SLATE for v in vals], width=0.55)
-        for i, v in enumerate(vals):
-            ax2.text(i, v + 0.08, f"{int(round(v))}/2", color=WHITE, fontsize=13, ha="center")
-        ax2.set_xticks(range(len(rows)), [r["strategy"] for r in rows], color=WHITE, fontsize=14)
-        ax2.set_ylim(0, 2.6)
-        ax2.set_yticks([])
-        ax2.xaxis.grid(False)
-        fig.text(0.06, 0.375, t[3], color=WHITE, fontsize=13.5)
+        import matplotlib.colors as mcolors
 
-    footer: Any = {
-        "es": f"Fuente: {PILOT_V2} (EXP-PILOT-LOCAL-01, evaluador v2). Azar medio ≈ 0,26. Una diferencia de 0,33 equivale a 2 textos. Prueba técnica, no confirmatoria; textos generados por IA para un experimento.",
-        "en": f"Source: {PILOT_V2} (EXP-PILOT-LOCAL-01, evaluator v2). Mean chance ≈ 0.26. A 0.33 difference equals 2 texts. Technical pilot, not confirmatory; AI-generated texts for an experiment.",
+        ax = fig.add_axes((0.25, 0.22, 0.70, 0.54))
+        mat = np.array([[np.nan if r[d] is None else r[d] for d in DIMS] for r in rows])
+        cmap = mcolors.LinearSegmentedColormap.from_list("plim", [NAVY, "#0E3A52", CYAN])
+        ax.imshow(np.nan_to_num(mat, nan=0), cmap=cmap, vmin=0, vmax=1, aspect="auto")
+        for i in range(mat.shape[0]):
+            for j in range(mat.shape[1]):
+                v = mat[i, j]
+                ax.text(
+                    j,
+                    i,
+                    "N/A" if np.isnan(v) else num(v, lang, 2),
+                    ha="center",
+                    va="center",
+                    fontsize=10,
+                    color=NAVY if (not np.isnan(v) and v > 0.6) else WHITE,
+                )
+        ax.set_xticks(
+            range(len(DIMS)),
+            [DIM_LABEL[lang][d] for d in DIMS],
+            rotation=60,
+            ha="right",
+            color=WHITE,
+            fontsize=11.5,
+        )
+        ax.set_yticks(
+            range(len(rows)),
+            [f"{SHORT[r['model']]} ({r['n_generations']})" for r in rows],
+            color=WHITE,
+            fontsize=12.5,
+        )
+        ax.tick_params(length=0)
+        for s_ in ax.spines.values():
+            s_.set_visible(False)
+
+    footer = {
+        "es": "Fuente: results/benchmark/metrics/detections_pilot_openrouter_paid_v2.jsonl (EXP-PILOT-OR-PAID-01, PLIM Failure Benchmark v0.1). Umbral: percentil 95 de textos humanos del mismo género, por eso un texto humano también falla ≈5 % de las veces. G0–G5 agrupadas; 6 textos por modelo y estrategia. Exploratorio; textos generados por IA para un experimento.",
+        "en": "Source: results/benchmark/metrics/detections_pilot_openrouter_paid_v2.jsonl (EXP-PILOT-OR-PAID-01, PLIM Failure Benchmark v0.1). Threshold: 95th percentile of same-genre human texts, so a human text also fails ≈5% of the time. G0–G5 pooled; 6 texts per model and strategy. Exploratory; AI-generated texts for an experiment.",
     }[lang]
     meta = CardMeta(
         "P06-F1",
         6,
         lang,
         "data",
-        experiment_id="EXP-PILOT-LOCAL-01 (evaluator v2)",
-        data_source=PILOT_V2,
+        experiment_id="EXP-PILOT-OR-PAID-01",
+        data_source=DETECTIONS,
         data_commit=head_commit(),
-        model="qwen2.5:3b-instruct-q4_K_M (Ollama digest 357c53fb…)",
-        sample_size="36 generations; 6 per strategy; 2 poems per strategy",
-        metric="share attributed to target author (genre-controlled); verse compliance",
-        unit="proportion; poems out of 2",
-        method="evaluators fitted on human texts of the same genre (target + controls)",
-        limitations="one 3B model, one repetition, n=6 per strategy",
+        model="8 models via OpenRouter (see figure_data.json)",
+        sample_size="19-36 valid generations per model",
+        metric="failure rate per dimension (LIFA detectors)",
+        unit="proportion of generations",
+        method="z-distance to author centroid > human P95; F07/F16/F21/F08/F11 rule detectors",
+        limitations="n=6 per model x strategy; human false-positive rate ~5% by construction; F08 is a lexical proxy",
         script=SCRIPT,
     )
     return render_card(
         PUB / "06-first-llm-experiment", "infographic", lang, 6, t[0], t[1], draw, footer, meta
+    )
+
+
+def part07_data() -> dict:
+    abl = json.loads((ROOT / ABL).read_text(encoding="utf-8"))
+    order = [
+        "ABL-none",
+        "ABL-examples",
+        "ABL-rag",
+        "ABL-profile",
+        "ABL-examples+rag",
+        "ABL-profile+examples",
+        "ABL-profile+rag",
+        "ABL-full",
+    ]
+    rows = []
+    for model, vs in abl["models"].items():
+        for c in order:
+            v = vs[c]
+            d = v.get("diff_vs_ref__attr_char") or {}
+            rows.append(
+                {
+                    "model": model,
+                    "condition": c,
+                    "attr_char": v["attr_char"],
+                    "input_tokens": v["input_tokens"],
+                    "n_generations": v["n_generations"],
+                    "diff_vs_none": d.get("mean"),
+                    "diff_ci95": d.get("ci95"),
+                }
+            )
+    diag = json.loads((ROOT / DIAG_GEMMA).read_text(encoding="utf-8"))["models"]["google/gemma-4-31b-it"]
+    g5 = {
+        k: {
+            "attr_char": v["attr_char"],
+            "input_tokens": v["input_tokens"],
+            "n": v["n_generations"],
+            "diff_vs_G5": (v.get("diff_vs_ref__attr_char") or {}).get("mean"),
+            "ci95": (v.get("diff_vs_ref__attr_char") or {}).get("ci95"),
+        }
+        for k, v in diag.items()
+    }
+    return {"sources": [ABL, DIAG_GEMMA, CF], "ablation": rows, "g5_variants_gemma": g5}
+
+
+def part07(lang: str, data: dict) -> CardMeta:
+    order = [
+        "ABL-none",
+        "ABL-examples",
+        "ABL-rag",
+        "ABL-profile",
+        "ABL-examples+rag",
+        "ABL-profile+examples",
+        "ABL-profile+rag",
+        "ABL-full",
+    ]
+    lab = {
+        "es": {
+            "ABL-none": "Nada",
+            "ABL-examples": "Ejemplos",
+            "ABL-rag": "RAG",
+            "ABL-profile": "Perfil",
+            "ABL-examples+rag": "Ejemplos + RAG",
+            "ABL-profile+examples": "Perfil + ejemplos",
+            "ABL-profile+rag": "Perfil + RAG",
+            "ABL-full": "Todo",
+        },
+        "en": {
+            "ABL-none": "Nothing",
+            "ABL-examples": "Examples",
+            "ABL-rag": "RAG",
+            "ABL-profile": "Profile",
+            "ABL-examples+rag": "Examples + RAG",
+            "ABL-profile+examples": "Profile + examples",
+            "ABL-profile+rag": "Profile + RAG",
+            "ABL-full": "Everything",
+        },
+    }[lang]
+    t: Any = {
+        "es": (
+            "Más contexto no siempre\nsignifica mejor resultado",
+            "Atribución al autor objetivo · cian: Gemma 4 31B · gris: GPT-6 Luna · (tokens de entrada)",
+        ),
+        "en": (
+            "More context does not always\nmean a better result",
+            "Attribution to the target author · cyan: Gemma 4 31B · grey: GPT-6 Luna · (input tokens)",
+        ),
+    }[lang]
+    rows = data["ablation"]
+
+    def draw(fig: Figure) -> None:
+        ax = fig.add_axes((0.36, 0.17, 0.56, 0.58))
+        style_axes(ax)
+        for model, color, off in (("google/gemma-4-31b-it", CYAN, -0.16), ("openai/gpt-6-luna", SLATE, 0.16)):
+            for i, c in enumerate(order):
+                r = next(x for x in rows if x["model"] == model and x["condition"] == c)
+                ax.plot(r["attr_char"], i + off, "o", color=color, markersize=14)
+                ax.text(
+                    r["attr_char"] + 0.03,
+                    i + off,
+                    num(r["attr_char"], lang),
+                    color=WHITE,
+                    fontsize=11.5,
+                    va="center",
+                )
+        toks = {c: np.mean([x["input_tokens"] for x in rows if x["condition"] == c]) for c in order}
+        sep = "." if lang == "es" else ","
+        ax.set_yticks(
+            range(len(order)),
+            [f"{lab[c]}  ({int(round(toks[c])):,})".replace(",", sep) for c in order],
+            color=WHITE,
+            fontsize=13,
+        )
+        ax.invert_yaxis()
+        ax.set_xlim(0, 1.08)
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: num(v, lang, 1)))
+
+    footer = {
+        "es": "Fuente: results/benchmark/diagnostics/diagnostics_abl_components_v1.json (EXP-ABL-01). Evaluador controlado por género (n-gramas de caracteres); 18 textos por punto (3 autores × 2 tareas × 3 repeticiones), sin nombre del autor en ningún prompt. Exploratorio: no demuestra que el contexto cause la diferencia.",
+        "en": "Source: results/benchmark/diagnostics/diagnostics_abl_components_v1.json (EXP-ABL-01). Genre-controlled evaluator (character n-grams); 18 texts per point (3 authors × 2 tasks × 3 repetitions), author name never in the prompt. Exploratory: does not show that context causes the difference.",
+    }[lang]
+    meta = CardMeta(
+        "P07-F1",
+        7,
+        lang,
+        "data",
+        experiment_id="EXP-ABL-01",
+        data_source=ABL,
+        data_commit=head_commit(),
+        model="google/gemma-4-31b-it; openai/gpt-6-luna",
+        sample_size="16-18 generations per point",
+        metric="share attributed to the target author (genre-controlled char n-gram SVM)",
+        unit="proportion",
+        method="one component added or removed per condition; paired cell bootstrap vs. no conditioning",
+        limitations="6 cells; evaluator with high baseline for GPT-6 Luna; two models only",
+        script=SCRIPT,
+    )
+    return render_card(
+        PUB / "07-context-and-personalization", "infographic", lang, 7, t[0], t[1], draw, footer, meta
+    )
+
+
+def part08_data() -> dict:
+    e = json.loads((ROOT / PAID_EVAL).read_text(encoding="utf-8"))
+    human = e["human_mean_between_author_distance"]
+    rows = [
+        {
+            "strategy": s,
+            "D_generated": v["mean_between_author_distance_generated"],
+            "D_human": human,
+            "PLIM_HI": 1 - v["mean_between_author_distance_generated"] / human,
+            "n": v["n"],
+        }
+        for s, v in e["by_strategy"].items()
+    ]
+    return {
+        "source": PAID_EVAL,
+        "experiment_id": "EXP-PILOT-OR-PAID-01",
+        "human_mean_between_author_distance": human,
+        "rows": rows,
+    }
+
+
+def part08(lang: str, data: dict) -> CardMeta:
+    rows, human = data["rows"], data["human_mean_between_author_distance"]
+    t: Any = {
+        "es": (
+            "¿Está la IA borrando\nnuestra diversidad lingüística?",
+            "Distancia media entre los tres autores (Cosine Delta): textos generados frente a textos humanos",
+        ),
+        "en": (
+            "Is AI erasing our\nlinguistic diversity?",
+            "Mean distance between the three authors (Cosine Delta): generated vs. human texts",
+        ),
+    }[lang]
+
+    def draw(fig: Figure) -> None:
+        ax = fig.add_axes((0.14, 0.2, 0.78, 0.55))
+        style_axes(ax)
+        for i, r in enumerate(rows):
+            ax.barh(i, r["D_generated"], color=CYAN, height=0.55)
+            ax.text(
+                r["D_generated"] + 0.03,
+                i,
+                f"{num(r['D_generated'], lang)}   HI {num(r['PLIM_HI'], lang)}",
+                color=WHITE,
+                fontsize=13,
+                va="center",
+            )
+        ax.axvline(human, color=WHITE, lw=2, ls="--")
+        ax.text(
+            human - 0.03,
+            -0.95,
+            {"es": f"humanos\n{num(human, lang)}", "en": f"human\n{num(human, lang)}"}[lang],
+            color=WHITE,
+            fontsize=13,
+            ha="right",
+            va="center",
+        )
+        ax.set_yticks(range(len(rows)), [r["strategy"] for r in rows], color=WHITE, fontsize=15)
+        ax.set_ylim(len(rows) - 0.5, -1.4)
+        ax.set_xlim(0, 1.6)
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: num(v, lang, 1)))
+
+    footer = {
+        "es": "Fuente: results/metrics/generated_eval_pilot_openrouter_paid_v2_evalv2.json (EXP-PILOT-OR-PAID-01). 8 modelos agrupados, 44–48 textos por estrategia. PLIM-HI = 1 − D generada / D humana (índice experimental, no validado). Los textos generados son más cortos y los centroides usan menos textos: exploratorio.",
+        "en": "Source: results/metrics/generated_eval_pilot_openrouter_paid_v2_evalv2.json (EXP-PILOT-OR-PAID-01). 8 models pooled, 44–48 texts per strategy. PLIM-HI = 1 − generated D / human D (experimental index, not validated). Generated texts are shorter and centroids use fewer texts: exploratory.",
+    }[lang]
+    meta = CardMeta(
+        "P08-F1",
+        8,
+        lang,
+        "data",
+        experiment_id="EXP-PILOT-OR-PAID-01",
+        data_source=PAID_EVAL,
+        data_commit=head_commit(),
+        model="8 models pooled",
+        sample_size="44-48 generations per strategy",
+        metric="mean Cosine Delta between author centroids; PLIM-HI",
+        unit="Cosine Delta (0-2); index",
+        method="300 MFW z-scored on human texts; centroids per author and strategy",
+        limitations="length and composition not matched; pooled models; index not validated",
+        script=SCRIPT,
+    )
+    return render_card(
+        PUB / "08-linguistic-homogenization", "infographic", lang, 8, t[0], t[1], draw, footer, meta
+    )
+
+
+def part09_data() -> dict:
+    cards = {}
+    for f in sorted((ROOT / BENCH / "scorecards").glob("*.json")):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        cards[c["model_id"]] = c
+    acc: dict = defaultdict(lambda: defaultdict(list))
+    for d in _detections():
+        for x in d["detections"]:
+            if x["severity"] != "N/A" and x["dimension"] in ("formulaic_or_markup", "historical_orthography"):
+                acc[d["model_id"]][x["dimension"]].append(int(x["failed"]))
+    rows = []
+    for m, c in cards.items():
+        rows.append(
+            {
+                "model": m,
+                "planned": 36,
+                "ok": c["generations_ok"],
+                "technical_errors": c["technical_errors"],
+                "F21_rate": float(np.mean(acc[m]["formulaic_or_markup"]))
+                if acc[m]["formulaic_or_markup"]
+                else None,
+                "F07_rate": float(np.mean(acc[m]["historical_orthography"]))
+                if acc[m]["historical_orthography"]
+                else None,
+                "cost_usd": c["cost_usd"],
+                "median_latency_s": c["median_latency_s"],
+                "output_tokens": c["output_tokens"],
+            }
+        )
+    rows.sort(key=lambda r: r["model"])
+    return {
+        "sources": [f"{BENCH}/scorecards/*.json", DETECTIONS],
+        "experiment_id": "EXP-PILOT-OR-PAID-01",
+        "rows": rows,
+        "note": "alphabetical order; no ranking",
+    }
+
+
+def part09(lang: str, data: dict) -> CardMeta:
+    rows = data["rows"]
+    t: Any = {
+        "es": (
+            "No todos los LLM fallan\nde la misma manera",
+            "Cuatro dimensiones por modelo, sin puntuación global ni ranking (orden alfabético)",
+        ),
+        "en": (
+            "Not all LLMs fail\nin the same way",
+            "Four dimensions per model, no overall score or ranking (alphabetical order)",
+        ),
+    }[lang]
+    cols = {
+        "es": [
+            "Textos válidos\n(de 36)",
+            "Fórmulas o\nMarkdown (F21)",
+            "Ortografía\nmodernizada (F07)",
+            "Coste total\n(USD)",
+        ],
+        "en": [
+            "Valid texts\n(of 36)",
+            "Formulaic or\nMarkdown (F21)",
+            "Modernised\nspelling (F07)",
+            "Total cost\n(USD)",
+        ],
+    }[lang]
+
+    def draw(fig: Figure) -> None:
+        keys = ["ok", "F21_rate", "F07_rate", "cost_usd"]
+        maxes = [36, 1, 1, max(r["cost_usd"] for r in rows)]
+        x0, w = 0.36, 0.145
+        for j, (k, mx) in enumerate(zip(keys, maxes, strict=True)):
+            ax = fig.add_axes((x0 + j * (w + 0.01), 0.2, w, 0.55))
+            style_axes(ax)
+            ax.xaxis.grid(False)
+            ax.spines["bottom"].set_visible(False)
+            for i, r in enumerate(rows):
+                v = r[k]
+                if v is None:
+                    ax.text(0.02, i, "N/A", color=GRAY, fontsize=12, va="center")
+                    continue
+                ax.barh(
+                    i, v / mx, color=CYAN if k != "ok" or r["technical_errors"] == 0 else SLATE, height=0.55
+                )
+                label = str(v) if k == "ok" else num(v, lang, 2)
+                ax.text(v / mx + 0.05, i, label, color=WHITE, fontsize=11.5, va="center")
+            ax.set_xlim(0, 1.6)
+            ax.set_xticks([])
+            ax.set_ylim(len(rows) - 0.5, -0.5)
+            if j == 0:
+                ax.set_yticks(
+                    range(len(rows)),
+                    [SHORT.get(r["model"], r["model"]) for r in rows],
+                    color=WHITE,
+                    fontsize=12.5,
+                )
+            else:
+                ax.set_yticks([])
+            ax.set_title(cols[j], color=WHITE, fontsize=11.5, pad=10)
+
+    footer = {
+        "es": "Fuente: results/benchmark/scorecards/*.json y detections_pilot_openrouter_paid_v2.jsonl (EXP-PILOT-OR-PAID-01). Gris: modelos con fallos técnicos (respuestas vacías; en Qwen 3.7 Flash y Mistral Small, por agotar el presupuesto de razonamiento oculto). F07 solo aplica a tareas históricas de Penson y Salomé Ureña. 6 textos por modelo y estrategia: no permite ordenar modelos.",
+        "en": "Source: results/benchmark/scorecards/*.json and detections_pilot_openrouter_paid_v2.jsonl (EXP-PILOT-OR-PAID-01). Grey: models with technical failures (empty outputs; for Qwen 3.7 Flash and Mistral Small, after exhausting the hidden-reasoning budget). F07 only applies to historical tasks for Penson and Salomé Ureña. 6 texts per model and strategy: not enough to rank models.",
+    }[lang]
+    meta = CardMeta(
+        "P09-F1",
+        9,
+        lang,
+        "data",
+        experiment_id="EXP-PILOT-OR-PAID-01",
+        data_source=f"{BENCH}/scorecards/*.json; {DETECTIONS}",
+        data_commit=head_commit(),
+        model="9 models via OpenRouter",
+        sample_size="4-36 valid generations per model",
+        metric="valid generations; F21 rate; F07 rate; total cost",
+        unit="count; proportion; USD",
+        method="per-model scorecards; LIFA rule detectors",
+        limitations="n=6 per cell; no ranking; F07 applies to a subset of tasks",
+        script=SCRIPT,
+    )
+    return render_card(PUB / "09-llm-benchmark", "infographic", lang, 9, t[0], t[1], draw, footer, meta)
+
+
+P10: dict[str, dict[str, Any]] = {
+    "es": {
+        "title": "Hacia una IA que preserve\nnuestra identidad",
+        "subtitle": "Arquitectura propuesta: una capa de identidad independiente del modelo y un ciclo de fallos",
+        "boxes": [
+            ("Corpus auténtico", "Procedencia, derechos,\ncapa diplomática y normalizada"),
+            ("Perfil + Style RAG", "Capa PLIM portable:\nmismo perfil para cualquier modelo"),
+            ("LLM existentes", "Comerciales y de pesos abiertos,\nsin modificar sus pesos"),
+            ("Evaluadores", "Calibrados con textos humanos,\nseparados de los generadores"),
+            ("Registro de fallos", "LIFA F01–F21: qué falla,\ndónde y por qué"),
+            ("Mitigación", "Perfil compacto, recordatorio\nde género, selección (por evaluar)"),
+        ],
+        "footer": "Propuesta arquitectónica (no es un resultado). Las mitigaciones aún no se han evaluado. Futuro: PLIM-SLM solo si los fallos de los modelos existentes lo justifican.",
+    },
+    "en": {
+        "title": "Towards AI that preserves\nour identity",
+        "subtitle": "Proposed architecture: a model-independent identity layer and a failure loop",
+        "boxes": [
+            ("Authentic corpus", "Provenance, rights,\ndiplomatic and normalised layers"),
+            ("Profile + Style RAG", "Portable PLIM layer:\nsame profile for any model"),
+            ("Existing LLMs", "Commercial and open-weight,\nweights unchanged"),
+            ("Evaluators", "Calibrated on human texts,\nseparate from generators"),
+            ("Failure registry", "LIFA F01–F21: what fails,\nwhere and why"),
+            ("Mitigation", "Compact profile, genre\nreminder, selection (to be tested)"),
+        ],
+        "footer": "Architectural proposal (not a result). Mitigations have not been evaluated yet. Future: PLIM-SLM only if the failures of existing models justify it.",
+    },
+}
+
+
+def part10(lang: str) -> CardMeta:
+    t = P10[lang]
+
+    def draw(fig: Figure) -> None:
+        ax = fig.add_axes((0, 0, 1, 1), facecolor="none")
+        ax.set_axis_off()
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ys = [0.70, 0.60, 0.50, 0.40, 0.30, 0.20]
+        for (title, body), y in zip(t["boxes"], ys, strict=True):
+            edge = CYAN if title.startswith(("Perfil", "Profile")) else SLATE
+            ax.add_patch(
+                FancyBboxPatch(
+                    (0.08, y),
+                    0.80,
+                    0.075,
+                    boxstyle="round,pad=0.006,rounding_size=0.012",
+                    fc="#111F36",
+                    ec=edge,
+                    lw=1.6,
+                )
+            )
+            ax.text(0.11, y + 0.0375, title, color=WHITE, fontsize=15.5, fontweight="bold", va="center")
+            ax.text(0.45, y + 0.0375, body, color=GRAY, fontsize=12.5, va="center", linespacing=1.4)
+        for y in ys[1:]:
+            ax.annotate(
+                "",
+                xy=(0.48, y + 0.077),
+                xytext=(0.48, y + 0.098),
+                arrowprops={"arrowstyle": "-|>", "color": GRAY, "lw": 1.6},
+            )
+        ax.annotate(
+            "",
+            xy=(0.905, 0.735),
+            xytext=(0.905, 0.24),
+            arrowprops={"arrowstyle": "-|>", "color": CYAN, "lw": 1.8, "connectionstyle": "arc3,rad=0.25"},
+        )
+
+    meta = CardMeta("P10-F1", 10, lang, "conceptual", script=SCRIPT, data_commit=head_commit())
+    return render_card(
+        PUB / "10-plim-framework", "infographic", lang, 10, t["title"], t["subtitle"], draw, t["footer"], meta
     )

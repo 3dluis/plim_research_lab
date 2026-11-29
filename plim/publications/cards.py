@@ -95,14 +95,14 @@ def render_card(
     fig.text(0.06, 0.825, subtitle, color=GRAY, fontsize=14.5, va="center", wrap=True)
     draw(fig)
     if meta.kind == "conceptual":
-        fig.text(0.06, 0.085, CONCEPTUAL[lang], color=CYAN, fontsize=12)
+        fig.text(0.06, 0.105, CONCEPTUAL[lang], color=CYAN, fontsize=12)
     fig.text(
         0.06,
-        0.058,
-        "\n".join(textwrap.wrap(footer, 118)),
+        0.018,
+        "\n".join(textwrap.wrap(footer, 122)),
         color=GRAY,
         fontsize=10.5,
-        va="top",
+        va="bottom",
         linespacing=1.4,
     )
     fig.text(0.94, 0.93, "github.com/3dluis/plim_research_lab", color=SLATE, fontsize=11, ha="right")

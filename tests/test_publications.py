@@ -30,3 +30,25 @@ def test_hashtag_count_ignores_urls_and_numbers():
 
 def test_series_drafts_respect_limits():
     assert vlp.main([]) == 0
+
+
+def test_series_has_exactly_ten_parts_with_valid_states():
+    from plim.publications.editorial import PARTS
+
+    states = {
+        "PLANNED",
+        "WAITING_FOR_EVIDENCE",
+        "RESEARCH_IN_PROGRESS",
+        "DRAFT_READY",
+        "FIGURES_READY",
+        "SCIENTIFIC_REVIEW",
+        "EDITORIAL_REVIEW",
+        "HUMAN_APPROVAL",
+        "READY_TO_PUBLISH",
+        "PUBLISHED",
+    }
+    assert [p["part"] for p in PARTS] == [f"{i:02d}" for i in range(1, 11)]
+    assert all(p["status"] in states and p["status"] != "PUBLISHED" for p in PARTS)
+    assert all(p["title_es"] and p["title_en"] for p in PARTS)
+    codes = {f"F{i:02d}" for i in range(1, 22)}
+    assert all(set(p["failure_categories"]) <= codes for p in PARTS)
