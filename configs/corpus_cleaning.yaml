@@ -1,0 +1,57 @@
+# Per-document rules that keep only the author's own text. Line numbers refer to
+# datasets/raw/<author>/<document_id>/extracted.txt (1-indexed, inclusive) and were located by
+# inspecting section headings on 2026-11-29. Every rule states its reason.
+#
+# `units` define chapter-level (or block-level) analysis units for single-work authors. They
+# are DEPENDENT units (same book, edition and OCR) and are only used in the alternative
+# leave-one-unit-out design, always reported with a dependence warning.
+documents:
+  hostos_moral_social_1906_columbia:
+    keep_lines: [237, 8630]
+    reason: >-
+      Starts at the Introducción (line 237); drops title pages and Google boilerplate before it and,
+      after line 8630, the index, the publisher's "Obras del autor" and the third-party appendix
+      "La opinión de eminentes hombres".
+  hostos_lecciones_derecho_constitucional_1908_bne:
+    keep_lines: [542, 20601]
+    reason: >-
+      Starts at Hostos' "Algunas palabras" (line 542); drops the third-party "Noticia biográfica"
+      (lines ~43-536) and, from line 20602, the index.
+  hostos_memoria_certamen_1872_chile:
+    keep_lines: [4724, 8859]
+    reason: >-
+      Mixed-authorship volume: only memoria A, signed by Hostos, is kept. Memoria B (Ambrosio Letelier)
+      starts at line ~8860; certamen documents and jury reports precede line 4724.
+  penson_cosas_anejas_1891_harvard:
+    keep_lines: [651, 12771]
+    reason: >-
+      Starts at the first tradición, "Drama horrendo" (line 651); drops the third-party prologue
+      (Manuel de J. Galván), title pages and Google boilerplate before it, and the "Notas" with archival
+      documents and popular verses from line 12772.
+    units:
+      # First occurrence of each tradición's title or running head. Starts of "¡Profanación!" and
+      # "El santo y la colmena" are approximated by their first running head (error <= 1 page).
+      - {id: drama_horrendo, start_line: 651}
+      - {id: bajo_cabello, start_line: 1441}
+      - {id: barriga_verde, start_line: 2192}
+      - {id: muerte_padre_canales, start_line: 2907}
+      - {id: profanacion, start_line: 4298}
+      - {id: entre_dos_miedos, start_line: 4662}
+      - {id: martirio_por_la_honra, start_line: 5814}
+      - {id: los_tres_que_echaron_a_pedro, start_line: 6715}
+      - {id: muerte_por_muerte, start_line: 7973}
+      - {id: santo_y_colmena, start_line: 9593}
+      - {id: virgenes_de_galindo, start_line: 9921}
+  salome_poesias_1880_ia_uc:
+    keep_lines: [346, 9023]
+    reason: >-
+      Starts after the biographical note of the Sociedad "Amigos del País" (ends line ~345); drops,
+      from line 9024, the Apéndice with the list of subscribers. Google boilerplate precedes line 288.
+    units:
+      # Contiguous blocks of the collection in book order (a block boundary can fall inside a poem);
+      # "Anacaona" (a long legend in verse) starts at line 5217 and forms its own blocks.
+      - {id: block_1, start_line: 346}
+      - {id: block_2, start_line: 2000}
+      - {id: block_3, start_line: 3600}
+      - {id: anacaona_1, start_line: 5217}
+      - {id: anacaona_2, start_line: 7100}

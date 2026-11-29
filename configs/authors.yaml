@@ -1,0 +1,67 @@
+# Author registry. copyright_assessment is a screening judgement under Dominican Law 65-00
+# (life + 70 years); it is not legal advice and is re-checked per edition in the manifest.
+authors:
+  - author_id: joaquin_balaguer
+    full_name: Joaquín Balaguer
+    birth_year: 1906
+    death_year: 2002
+    nationality: dominicana
+    historical_period: siglo_xx
+    genres_of_interest: [ensayo_historico, ensayo_literario, discurso_politico, memorias, poesia]
+    candidate_works: [La isla al revés, Memorias de un cortesano de la Era de Trujillo, El Cristo de la libertad, Literatura dominicana, Discursos]
+    copyright_assessment: protected_until_2073 (death 2002 + 70)
+    processing_policy: blocked
+    notes: Kept in the catalogue; no full text is downloaded, processed or sent to LLM providers without a licence.
+  - author_id: juan_bosch
+    full_name: Juan Bosch
+    birth_year: 1909
+    death_year: 2001
+    nationality: dominicana
+    historical_period: siglo_xx
+    genres_of_interest: [cuento, novela, ensayo_sociologico, discurso_politico]
+    candidate_works: [La Mañosa, Cuentos escritos en el exilio, Composición social dominicana, Los amos, Apuntes sobre el arte de escribir cuentos]
+    copyright_assessment: protected_until_2072 (death 2001 + 70)
+    processing_policy: blocked
+    notes: Same policy as Balaguer. Authorisation from rights holders would be needed.
+  - author_id: eugenio_maria_de_hostos
+    full_name: Eugenio María de Hostos
+    birth_year: 1839
+    death_year: 1903
+    nationality: puertorriqueña
+    historical_period: siglo_xix
+    genres_of_interest: [ensayo_filosofico, ensayo_sociologico, juridico, novela, epistolar]
+    candidate_works: [Moral social, La peregrinación de Bayoán, Lecciones de derecho constitucional, Tratado de sociología]
+    copyright_assessment: public_domain_by_term (death 1903); edition-level material checked per document
+    processing_policy: allowed
+  - author_id: juan_pablo_duarte
+    full_name: Juan Pablo Duarte
+    birth_year: 1813
+    death_year: 1876
+    nationality: dominicana
+    historical_period: siglo_xix
+    genres_of_interest: [juridico_politico, epistolar, poesia]
+    candidate_works: [Proyecto de Ley Fundamental, Correspondencia, Escritos patrióticos]
+    copyright_assessment: public_domain_by_term (death 1876); only documents with reliable attribution
+    processing_policy: allowed
+    notes: Popular quotations without documentary source are excluded.
+  - author_id: salome_urena
+    full_name: Salomé Ureña de Henríquez
+    birth_year: 1850
+    death_year: 1897
+    nationality: dominicana
+    historical_period: siglo_xix
+    genres_of_interest: [poesia, epistolar, educativo]
+    candidate_works: [Ruinas, A la patria, Sombras, El ave y el nido, Mi Pedro]
+    copyright_assessment: public_domain_by_term (death 1897)
+    processing_policy: allowed
+  - author_id: cesar_nicolas_penson
+    full_name: César Nicolás Penson
+    birth_year: 1855
+    death_year: 1901
+    nationality: dominicana
+    historical_period: siglo_xix
+    genres_of_interest: [narrativa_costumbrista, tradicion_historica, poesia, periodismo]
+    candidate_works: [Cosas añejas]
+    copyright_assessment: public_domain_by_term (death 1901)
+    processing_policy: allowed
+    notes: Chapters of Cosas añejas share work_id and are never treated as independent works.

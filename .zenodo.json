@@ -1,0 +1,9 @@
+{
+  "title": "PLIM Research Lab: Personal Linguistic Identity Modeling",
+  "upload_type": "software",
+  "description": "Reproducible research laboratory on LLM approximation of the linguistic identity of historical Dominican and Caribbean authors.",
+  "creators": [{"name": "Diaz, Luis"}],
+  "license": "Apache-2.0",
+  "keywords": ["stylometry", "idiolect", "authorship attribution", "large language models", "Dominican literature"],
+  "notes": "Prepared for future Zenodo-GitHub integration. Not yet registered; no DOI exists."
+}

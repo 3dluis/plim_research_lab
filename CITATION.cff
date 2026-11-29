@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use PLIM Research Lab, please cite it using these metadata."
+title: "PLIM Research Lab: Personal Linguistic Identity Modeling"
+abstract: >-
+  Reproducible research laboratory on whether large language models can approximate the
+  linguistic identity of historical Dominican and Caribbean authors, using stylometry,
+  structured linguistic profiles and style retrieval, with provenance and integrity controls.
+type: software
+authors:
+  - given-names: Luis
+    family-names: Diaz
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/3dluis/plim_research_lab"
+keywords:
+  - stylometry
+  - idiolect
+  - authorship attribution
+  - large language models
+  - Dominican literature
+  - Caribbean literature
+  - computational linguistics
+# date-released, doi and orcid are added only when confirmed (Zenodo archiving pending).

@@ -1,0 +1,17 @@
+stylometry:
+  mfw_n: 300
+  chunk_size_tokens: 1000
+  verse_chunk_size_tokens: 500
+  mattr_window: 50
+  mtld_threshold: 0.72
+  char_ngrams: [2, 4]
+attribution:
+  design: leave_one_work_out
+  classifiers: [burrows_delta, cosine_delta, logreg, svm, random_forest]
+  permutations: 20
+statistics:
+  bootstrap: {unit: work, n_boot: 2000, alpha: 0.05}
+  multiple_comparisons: holm
+plim_sfi:
+  status: not_validated   # weights must be fitted on validation data only (section 16)
+  components: [lexical, syntactic, discursive, vector, punctuation, human]
