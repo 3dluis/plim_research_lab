@@ -25,6 +25,7 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score, confusion_m
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
 
+from plim.linguistics.lexicons import FUNCTION_WORDS, ORTHOGRAPHIC_VARIANTS
 from plim.stylometry.delta import (
     ZScaler,
     author_centroids,
@@ -63,8 +64,15 @@ class AttributionResult:
 def _fold_fn(view: str, method: str, mfw_n: int) -> Callable[[list[Sample], list[Sample]], list[str]]:
     def run(train: list[Sample], test: list[Sample]) -> list[str]:
         y = [s.author for s in train]
-        if view == "mfw":
-            vocab = mfw_vocabulary([s.text for s in train], mfw_n)
+        if view in ("mfw", "fw", "mfw_noortho"):
+            if view == "fw":
+                # Closed-class function words only: less sensitive to topic than open MFW lists.
+                vocab = list(dict.fromkeys(FUNCTION_WORDS))
+            else:
+                vocab = mfw_vocabulary([s.text for s in train], mfw_n)
+                if view == "mfw_noortho":
+                    # Ablation: drop tokens whose spelling varies across 19th-c. editions.
+                    vocab = [w for w in vocab if w not in ORTHOGRAPHIC_VARIANTS]
             xtr = relative_frequencies([s.text for s in train], vocab)
             xte = relative_frequencies([s.text for s in test], vocab)
             sc = ZScaler.fit(xtr)

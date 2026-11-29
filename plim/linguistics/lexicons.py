@@ -192,3 +192,25 @@ PUNCTUATION = {
     "quote_angle": "«",
     "quote_double": '"',
 }
+
+
+# Function words whose spelling changes between 19th-century orthographic conventions
+# (e.g. the Chilean "ortografía de Bello" writes the conjunction "y" as "i"; Dominican
+# editions of the period alternate "mui"/"muy"). Used only for ablation and sensitivity
+# analyses; the texts themselves are never modified.
+ORTHOGRAPHIC_VARIANTS = {
+    "y",
+    "i",
+    "mui",
+    "muy",
+    "hoi",
+    "hoy",
+    "lei",
+    "ley",
+    "rei",
+    "rey",
+    "jente",
+    "gente",
+    "jeneral",
+    "general",
+}
