@@ -55,3 +55,8 @@ documents:
       - {id: block_3, start_line: 3600}
       - {id: anacaona_1, start_line: 5217}
       - {id: anacaona_2, start_line: 7100}
+  hostos_tratado_sociologia_1904_harvard:
+    keep_lines: [329, 11007]
+    reason: >-
+      Complementary corpus (editorially mediated). Starts at "1. Método y procedimientos" (line 329);
+      drops the editors' note "Al lector" (lines 226-328) and, from line 11008, the index.

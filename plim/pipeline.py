@@ -80,10 +80,20 @@ def author_units(text: str, rule: dict | None) -> list[tuple[str, str]]:
     return out
 
 
-def allowed_records() -> tuple[list[DocumentRecord], list[tuple[str, str]]]:
+PRIMARY: tuple[str, ...] = ("primary",)
+ALL_ROLES: tuple[str, ...] = ("primary", "complementary", "control")
+
+
+def allowed_records(roles: tuple[str, ...] = PRIMARY) -> tuple[list[DocumentRecord], list[tuple[str, str]]]:
+    """Documents that pass the copyright gate and belong to one of ``roles``.
+
+    The main identity evaluation uses only ``primary``; complementary and control documents
+    enter only the experiments that ask for them explicitly."""
     ok: list[DocumentRecord] = []
     skipped: list[tuple[str, str]] = []
     for r in load_manifest():
+        if r.corpus_role not in roles:
+            continue
         d = can_process_locally(r)
         if d.allowed:
             ok.append(r)
@@ -103,7 +113,7 @@ def source_text_path(rec: DocumentRecord) -> Path:
 
 
 def ingest_and_normalize() -> dict:
-    recs, skipped = allowed_records()
+    recs, skipped = allowed_records(ALL_ROLES)
     rules = load_cleaning_rules()
     reports = []
     for r in recs:
@@ -119,8 +129,11 @@ def ingest_and_normalize() -> dict:
         units = author_units(raw, rule)
         if len(units) > 1:
             udir = NORMALIZED / r.author_id / r.document_id
+            ddir = DIPLOMATIC / r.author_id / r.document_id
             udir.mkdir(parents=True, exist_ok=True)
+            ddir.mkdir(parents=True, exist_ok=True)
             for i, (uid, utext) in enumerate(units):
+                (ddir / f"{i:02d}_{uid}.txt").write_text(to_diplomatic(utext), encoding="utf-8")
                 # Running headers repeat across the whole book, so they are detected on the full
                 # text and removed from each unit with the same header list.
                 unorm, _ = to_normalized(
@@ -183,17 +196,21 @@ def run_split(seed: int = 20261129) -> dict:
     return data
 
 
-def build_samples(chunk_size: int = 1000) -> list[tuple[DocumentRecord, Sample]]:
-    recs, _ = allowed_records()
+def build_samples(
+    chunk_size: int = 1000, roles: tuple[str, ...] = PRIMARY, layer: Path = NORMALIZED
+) -> list[tuple[DocumentRecord, Sample]]:
+    """Chunk documents of the given corpus roles from a text layer (normalized by default;
+    the diplomatic layer is used to measure the effect of normalization)."""
+    recs, _ = allowed_records(roles)
     ext = LinguisticFeatureExtractor()
     out = []
     for r in recs:
-        p = NORMALIZED / r.author_id / f"{r.document_id}.txt"
+        p = layer / r.author_id / f"{r.document_id}.txt"
         if not p.exists():
             continue
         verse = is_verse(r)
         size = chunk_size // 2 if verse else chunk_size
-        udir = NORMALIZED / r.author_id / r.document_id
+        udir = layer / r.author_id / r.document_id
         if udir.is_dir():
             sources = [
                 (f.stem.split("_", 1)[1], f.read_text(encoding="utf-8")) for f in sorted(udir.glob("*.txt"))

@@ -15,6 +15,10 @@ CopyrightStatus = Literal["public_domain", "protected", "pending_verification"]
 ProcessingStatus = Literal["allowed", "blocked", "pending"]
 AuthenticationStatus = Literal["verified_repository", "attributed_secondary", "pending", "doubtful"]
 UnitType = Literal["work", "chapter", "poem", "letter", "document"]
+# primary: main identity evaluation; complementary: separate experiments (e.g. editorially
+# mediated texts); collation_witness: second copy of an edition, never an independent sample;
+# control: same-genre/same-period authors used to separate author from genre and period.
+CorpusRole = Literal["primary", "complementary", "collation_witness", "control"]
 
 
 class DocumentRecord(BaseModel):
@@ -44,6 +48,7 @@ class DocumentRecord(BaseModel):
     ocr_quality: str | None = None
     contains_third_party_material: bool | Literal["unknown"] = "unknown"
     processing_status: ProcessingStatus = "pending"
+    corpus_role: CorpusRole = "primary"
     file_path: str | None = None
     notes: str | None = None
 
