@@ -39,6 +39,7 @@ class PromptBundle:
     prompt: str
     example_ids: list[str] = field(default_factory=list)
     profile_version: str | None = None
+    variant: str = ""
 
 
 def _content_block(card: ContentCard) -> str:
@@ -56,7 +57,12 @@ def build_prompt(
     author_name: str | None = None,
     examples: list[StyleExample] | None = None,
     profile: dict | None = None,
+    options: dict | None = None,
 ) -> PromptBundle:
+    """``options`` (diagnostic variants, LIFA): profile_format = json | compact | natural;
+    compact_keys = features kept by the compact profile; profile_position = before | after
+    (relative to the examples, G5 only); genre_reminder = repeat the genre at the end."""
+    options = options or {}
     if strategy not in STRATEGIES:
         raise ValueError(strategy)
     examples = examples or []
@@ -64,6 +70,8 @@ def build_prompt(
         if ex.split != "train":
             raise ValueError(f"example {ex.document_id} comes from split '{ex.split}': only train is allowed")
     content = _content_block(card)
+    if options.get("genre_reminder"):
+        content += f"\nRecuerda: el texto debe ser {GENRE_PHRASE.get(card.genre, card.genre)}."
     if strategy == "G0":
         return PromptBundle(strategy, f"Escribe un texto en español.\n\n{content}")
     if strategy == "G1":
@@ -88,7 +96,7 @@ def build_prompt(
         )
     if profile is None:
         raise ValueError(f"{strategy} requires a profile")
-    prof = json.dumps(_profile_for_prompt(profile), ensure_ascii=False, indent=1)
+    prof = render_profile(profile, options.get("profile_format", "json"), options.get("compact_keys"))
     if strategy == "G3":
         return PromptBundle(
             strategy,
@@ -99,9 +107,14 @@ def build_prompt(
     # G5: profile + retrieved examples, no author name.
     if not examples:
         raise ValueError("G5 requires examples")
+    prof_block = f"Perfil lingüístico medido:\n{prof}"
+    ex_part = f"Fragmentos de referencia (no copies frases):\n{ex_block}"
+    first, second = (
+        (ex_part, prof_block) if options.get("profile_position") == "after" else (prof_block, ex_part)
+    )
     return PromptBundle(
         strategy,
-        f"Perfil lingüístico medido:\n{prof}\n\nFragmentos de referencia (no copies frases):\n{ex_block}\n\n"
+        f"{first}\n\n{second}\n\n"
         f"Escribe un texto nuevo que respete el perfil y el estilo de los fragmentos.\n\n{content}",
         ids,
         profile.get("profile_version"),
@@ -112,3 +125,57 @@ def _profile_for_prompt(profile: dict) -> dict:
     """Strip identifying fields (author id, document references) from the profile."""
     hidden = {"author_id", "representative_documents", "evidence", "style_embeddings"}
     return {k: v for k, v in profile.items() if k not in hidden}
+
+
+GENRE_PHRASE = {
+    "poesia": "un poema en verso, con líneas cortas",
+    "ensayo": "un ensayo en prosa",
+    "narrativa": "una narración en prosa",
+}
+
+FEATURE_LABELS = {
+    "sent_len_mean": "longitud media de la oración (palabras)",
+    "sent_len_cv": "variación relativa de la longitud de las oraciones",
+    "para_len_mean": "longitud media del párrafo (palabras)",
+    "mattr": "riqueza léxica (MATTR)",
+    "word_len_mean": "longitud media de la palabra (letras)",
+    "function_word_ratio": "proporción de palabras funcionales",
+    "commas_per_sent": "comas por oración",
+    "punct_semicolon_per_k": "punto y coma por 1.000 palabras",
+    "punct_colon_per_k": "dos puntos por 1.000 palabras",
+    "punct_exclamation_close_per_k": "exclamaciones por 1.000 palabras",
+    "punct_question_close_per_k": "interrogaciones por 1.000 palabras",
+    "subordinators_per_sent": "subordinantes por oración",
+    "verse_words_mean": "palabras por verso",
+    "verse_syll_mean": "sílabas ortográficas por verso",
+    "rhyme_assonant_rate": "proporción de versos con rima asonante",
+    "enjambment_proxy": "proporción de versos sin puntuación final",
+}
+
+
+def _flat_means(profile: dict) -> dict[str, float]:
+    out = {}
+    for group, feats in profile.items():
+        if group.endswith("_features") and isinstance(feats, dict):
+            for k, v in feats.items():
+                if isinstance(v, dict) and "mean" in v:
+                    out[k] = v["mean"]
+    return out
+
+
+def render_profile(profile: dict, fmt: str = "json", compact_keys: list[str] | None = None) -> str:
+    """Render the measured profile for a prompt: full JSON (default), compact JSON with selected
+    features only, or the same selected features written as natural-language statements."""
+    if fmt == "json":
+        return json.dumps(_profile_for_prompt(profile), ensure_ascii=False, indent=1)
+    means = _flat_means(profile)
+    keys = [k for k in (compact_keys or sorted(means)) if k in means]
+    if fmt == "compact":
+        return json.dumps({k: round(means[k], 3) for k in keys}, ensure_ascii=False, indent=1)
+    if fmt == "natural":
+        lines = [
+            f"- {FEATURE_LABELS.get(k, k.replace('_', ' '))}: alrededor de {means[k]:.2f}".replace(".", ",")
+            for k in keys
+        ]
+        return "\n".join(lines)
+    raise ValueError(fmt)

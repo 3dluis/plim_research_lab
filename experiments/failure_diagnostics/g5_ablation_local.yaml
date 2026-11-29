@@ -1,0 +1,112 @@
+# EXP-DIAG-G5-01 (research/failure_hypotheses.md): one-variable-at-a-time variants of G5, local, no cost.
+run:
+  run_id: diag_g5_qwen25_3b_v1
+  provider: ollama
+  models:
+  - qwen2.5:3b-instruct-q4_K_M
+  repetitions: 3
+  n_examples: 3
+  allow_paid_calls: false
+  budget_usd: 0.0
+  params:
+    temperature: 0.7
+    top_p: 0.9
+    max_tokens: 900
+    seed: 20261129
+variants:
+- name: G2
+  strategy: G2
+- name: G4
+  strategy: G4
+- name: G5
+  strategy: G5
+- name: G5-k1
+  strategy: G5
+  k: 1
+- name: G5-compact
+  strategy: G5
+  options:
+    profile_format: compact
+- name: G5-natural
+  strategy: G5
+  options:
+    profile_format: natural
+- name: G5-profile-last
+  strategy: G5
+  options:
+    profile_position: after
+- name: G5-genre-reminder
+  strategy: G5
+  options:
+    genre_reminder: true
+- name: G5-random-examples
+  strategy: G5
+  examples: random
+authors:
+- author_id: eugenio_maria_de_hostos
+  display_name: Eugenio María de Hostos
+  genres:
+  - ensayo
+- author_id: cesar_nicolas_penson
+  display_name: César Nicolás Penson
+  genres:
+  - narrativa
+- author_id: salome_urena
+  display_name: Salomé Ureña de Henríquez
+  genres:
+  - poesia
+content_cards:
+- task_id: A01_ensayo
+  test_type: A_historical_proximity
+  topic: La educación como fundamento del progreso social
+  genre: ensayo
+  target_words: 450
+  required_ideas:
+  - la escuela forma ciudadanos
+  - el progreso exige instrucción pública
+  - la ignorancia sostiene la desigualdad
+- task_id: B01_ensayo
+  test_type: B_modern_transfer
+  topic: Inteligencia artificial en la educación
+  genre: ensayo
+  target_words: 450
+  required_ideas:
+  - las herramientas automáticas cambian el aprendizaje
+  - el juicio del maestro sigue siendo necesario
+  - existen riesgos de dependencia
+- task_id: A01_narrativa
+  test_type: A_historical_proximity
+  topic: Un suceso antiguo de la ciudad colonial contado por un vecino
+  genre: narrativa
+  target_words: 450
+  required_ideas:
+  - un hecho ocurrido hace muchos años en la ciudad
+  - los vecinos que lo recuerdan
+  - un desenlace trágico
+- task_id: B01_narrativa
+  test_type: B_modern_transfer
+  topic: Un vecino que descubre que su teléfono escucha sus conversaciones
+  genre: narrativa
+  target_words: 450
+  required_ideas:
+  - la vida cotidiana de un barrio
+  - la sospecha ante una tecnología
+  - una conclusión moral
+- task_id: A01_poesia
+  test_type: A_historical_proximity
+  topic: La patria y la esperanza en el porvenir
+  genre: poesia
+  target_words: 250
+  required_ideas:
+  - el amor a la patria
+  - el dolor por sus males
+  - la confianza en la juventud
+- task_id: B01_poesia
+  test_type: B_modern_transfer
+  topic: La memoria de un pueblo en la era de Internet
+  genre: poesia
+  target_words: 250
+  required_ideas:
+  - las voces antiguas
+  - la pantalla que todo lo guarda
+  - el temor al olvido

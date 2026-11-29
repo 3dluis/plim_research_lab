@@ -93,7 +93,78 @@ def _seed(*parts: str) -> int:
     return int(hashlib.sha256("|".join(parts).encode()).hexdigest()[:8], 16)
 
 
+def discriminant_features(n: int = 10) -> list[str]:
+    """Features whose author means differ most relative to within-author SD, across the
+    measured profiles of the primary authors (used by the compact-profile variant)."""
+    from plim.generation.strategies import _flat_means
+
+    profs = [
+        json.loads(p.read_text(encoding="utf-8"))
+        for p in sorted((ROOT / "profiles" / "historical_authors").glob("*.profile.json"))
+    ]
+    means = [_flat_means(p) for p in profs]
+    sds = []
+    for p in profs:
+        d = {}
+        for group, feats in p.items():
+            if group.endswith("_features") and isinstance(feats, dict):
+                d.update({k: v["sd"] for k, v in feats.items() if isinstance(v, dict) and "sd" in v})
+        sds.append(d)
+    common = set.intersection(*[set(m) for m in means])
+    score = {}
+    for k in common:
+        vals = [m[k] for m in means]
+        sd = sum(s.get(k, 0.0) for s in sds) / len(sds)
+        if sd > 0:
+            score[k] = float(__import__("numpy").std(vals)) / sd
+    return [k for k, _ in sorted(score.items(), key=lambda kv: -kv[1])[:n]]
+
+
+def plan_variant_jobs(cfg: dict) -> list[Job]:
+    """Diagnostic plans (LIFA): each variant = base strategy + prompt options + example source.
+    Keys: author|task|variant|model|rep, so variants never collide with main-study keys."""
+    run = cfg["run"]
+    base = GenerationParams(**run.get("params", {}))
+    cards = [ContentCard(**{**c, "required_ideas": tuple(c["required_ideas"])}) for c in cfg["content_cards"]]
+    index = build_train_index()
+    compact = discriminant_features()
+    jobs: list[Job] = []
+    for author in cfg["authors"]:
+        aid, name = author["author_id"], author["display_name"]
+        profile = json.loads(
+            (ROOT / "profiles" / "historical_authors" / f"{aid}.profile.json").read_text(encoding="utf-8")
+        )
+        for card in cards:
+            if card.genre not in author.get("genres", [card.genre]):
+                continue
+            for v in cfg["variants"]:
+                strategy, opts = v["strategy"], dict(v.get("options", {}))
+                if opts.get("profile_format") in ("compact", "natural"):
+                    opts["compact_keys"] = compact
+                examples: list[StyleExample] = []
+                if strategy in ("G2", "G4", "G5"):
+                    mode = v.get("examples", "random" if strategy == "G2" else "style")
+                    hits = index.search(
+                        k=v.get("k", 3), mode=mode, author_id=aid, seed=_seed(aid, card.task_id)
+                    )
+                    examples = [StyleExample(h.chunk_id, h.split, h.text) for h in hits]
+                bundle = build_prompt(
+                    strategy, card, author_name=name, examples=examples, profile=profile, options=opts
+                )
+                bundle.variant = v["name"]
+                for model in run["models"]:
+                    for rep in range(run.get("repetitions", 1)):
+                        params = GenerationParams(
+                            base.temperature, base.top_p, base.max_tokens, (base.seed or 0) + rep
+                        )
+                        key = f"{aid}|{card.task_id}|{v['name']}|{model}|{rep}"
+                        jobs.append(Job(key, aid, card.task_id, model, rep, bundle, params))
+    return jobs
+
+
 def plan_jobs(cfg: dict) -> list[Job]:
+    if "variants" in cfg:
+        return plan_variant_jobs(cfg)
     run = cfg["run"]
     params = GenerationParams(**run.get("params", {}))
     k = run.get("n_examples", 3)
